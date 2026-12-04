@@ -1,0 +1,69 @@
+{
+  "method": "biencoder_cosine_smoke_ci",
+  "argv": [
+    "biencoder/train.py",
+    "--data_dir",
+    "data/lcqmc_smoke",
+    "--bert_path",
+    "pretrain_models/chinese-roberta-wwm-ext",
+    "--loss",
+    "cosine",
+    "--epochs",
+    "1",
+    "--batch_size",
+    "16",
+    "--num_hidden_layers",
+    "2",
+    "--tag",
+    "smoke_ci"
+  ],
+  "args": {
+    "bert_path": "pretrain_models/chinese-roberta-wwm-ext",
+    "data_dir": "data/lcqmc_smoke",
+    "loss": "cosine",
+    "pool": "mean",
+    "num_hidden_layers": 2,
+    "epochs": 1,
+    "batch_size": 16,
+    "max_length": 64,
+    "lr": 2e-05,
+    "head_lr_mult": 5.0,
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "margin": 0.3,
+    "balance_train": 0,
+    "tag": "smoke_ci",
+    "seed": 42,
+    "log_every": 50
+  },
+  "env": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "time": "2026-12-03 16:41:06",
+    "torch": "2.15.0+cpu",
+    "cuda_available": false,
+    "transformers": "5.24.0"
+  },
+  "params": 31388928,
+  "log_every": 50,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.300781,
+      "epoch_time_s": 44.1,
+      "val_acc": 0.7,
+      "val_f1_weighted": 0.699812,
+      "val_f1_pos": 0.692308,
+      "threshold": 0.95,
+      "lr": 0.0
+    }
+  ],
+  "total_elapsed_s": 45.5,
+  "finished": true,
+  "train_elapsed_s": 44.1,
+  "best_epoch": 1,
+  "best_val_f1": 0.6998,
+  "threshold": 0.95,
+  "ckpt": "E:\\AI_ProjectDemo\\week8-文本匹配\\code\\outputs\\checkpoints\\biencoder_cosine_smoke_ci_best.pt",
+  "peak_gpu_mb": 0.0
+}

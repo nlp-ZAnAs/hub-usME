@@ -1,0 +1,47 @@
+{
+  "method": "biencoder_cosine_roberta_lcqmc2lcqmc",
+  "argv": [
+    "biencoder/evaluate.py",
+    "--ckpt",
+    "outputs/checkpoints/biencoder_cosine_roberta_lcqmc_best.pt",
+    "--data_dir",
+    "data/lcqmc",
+    "--split",
+    "validation",
+    "--bert_path",
+    "pretrain_models/chinese-roberta-wwm-ext",
+    "--tag",
+    "roberta_lcqmc2lcqmc"
+  ],
+  "args": {
+    "ckpt": "outputs/checkpoints/biencoder_cosine_roberta_lcqmc_best.pt",
+    "data_dir": "data/lcqmc",
+    "bert_path": "pretrain_models/chinese-roberta-wwm-ext",
+    "batch_size": 64,
+    "max_length": 64,
+    "split": "validation",
+    "search_threshold": false,
+    "tag": "roberta_lcqmc2lcqmc"
+  },
+  "env": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "time": "2026-12-04 11:43:43",
+    "torch": "2.15.0+cpu",
+    "cuda_available": false,
+    "transformers": "5.24.0"
+  },
+  "runtime_s": 446.86,
+  "metrics": {
+    "accuracy": 0.763236,
+    "f1_weighted": 0.762987,
+    "f1_pos": 0.770687,
+    "auc": 0.836538,
+    "threshold": 0.88,
+    "n_samples": 8802
+  },
+  "split": "validation",
+  "ckpt": "E:\\AI_ProjectDemo\\week8-文本匹配\\code\\outputs\\checkpoints\\biencoder_cosine_roberta_lcqmc_best.pt",
+  "loss": "cosine",
+  "threshold_source": "checkpoint"
+}
