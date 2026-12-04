@@ -1,0 +1,22 @@
+设备: cuda
+加载 checkpoint: D:\BaiduNetdiskDownload\AILearningSpace\Python\hub-usME\庄群新\week08\exp_bq_mini\code\outputs\checkpoints\crossencoder_bqmini_best.pt
+训练信息: {'bert_path': 'D:\\BaiduNetdiskDownload\\AILearningSpace\\Python\\hub-usME\\庄群新\\week08\\exp_bq_mini\\pretrain_models\\bert-base-chinese', 'data_dir': 'D:\\BaiduNetdiskDownload\\AILearningSpace\\Python\\hub-usME\\庄群新\\week08\\exp_bq_mini\\data', 'num_hidden_layers': 4, 'epochs': 3, 'batch_size': 32, 'max_length': 128, 'lr': 2e-05, 'head_lr_mult': 5.0, 'warmup_ratio': 0.1, 'grad_accum': 1, 'balance_train': 0, 'tag': 'bqmini', 'select_metric': 'weighted_f1', 'seed': 42, 'log_every': 50}
+模型: CrossEncoder (layers=4)
+参数量: 45.6M  (BERT 骨干: 45.6M)
+
+==========================================================
+CrossEncoder 评估结果（test，2,000 条）
+  决策方式      : argmax（无需阈值）
+  Accuracy      : 0.7480
+  F1 (weighted) : 0.7480
+  F1 (正例)     : 0.7472
+
+              precision    recall  f1-score   support
+
+         不相似       0.75      0.75      0.75      1000
+          相似       0.75      0.74      0.75      1000
+
+    accuracy                           0.75      2000
+   macro avg       0.75      0.75      0.75      2000
+weighted avg       0.75      0.75      0.75      2000
+

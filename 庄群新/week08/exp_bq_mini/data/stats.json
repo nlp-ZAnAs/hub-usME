@@ -1,0 +1,28 @@
+{
+  "source": "D:\\BaiduNetdiskDownload\\AILearningSpace\\Python\\hub-usME\\庄群新\\week08\\code\\data\\bq_corpus",
+  "seed": 42,
+  "max_chars": 128,
+  "splits": {
+    "train": {
+      "file": "train.jsonl",
+      "n": 6000,
+      "pos_rate": 0.5,
+      "truncated_sentences": 0,
+      "source_rows": 10000
+    },
+    "validation": {
+      "file": "validation.jsonl",
+      "n": 1500,
+      "pos_rate": 0.5,
+      "truncated_sentences": 2,
+      "source_rows": 8620
+    },
+    "test": {
+      "file": "test.jsonl",
+      "n": 2000,
+      "pos_rate": 0.5,
+      "truncated_sentences": 3,
+      "source_rows": 8620
+    }
+  }
+}
