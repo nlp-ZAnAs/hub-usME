@@ -1,0 +1,47 @@
+{
+  "id": "faq",
+  "query": "花呗提额有什么办法？请先查 FAQ 再回答。",
+  "steps": [
+    {
+      "round": 1,
+      "assistant_raw": "<tool_call>\n{\"name\": \"faq_search\", \"arguments\": {\"query\": \"花呗提额有什么办法？\"}}\n</tool_call><|im_end|>",
+      "tool_calls": [
+        {
+          "name": "faq_search",
+          "arguments": {
+            "query": "花呗提额有什么办法？"
+          }
+        }
+      ],
+      "tool_results": [
+        {
+          "ok": true,
+          "tool": "faq_search",
+          "result": {
+            "query": "花呗提额有什么办法？",
+            "hits": [
+              {
+                "score": 0.9757,
+                "id": "faq_001",
+                "question": "花呗怎么提额",
+                "answer": "保持良好还款记录，提高芝麻分，并在App内申请提额评估。"
+              },
+              {
+                "score": 0.0668,
+                "id": "faq_005",
+                "question": "科技和财经新闻怎么分流",
+                "answer": "短标题可走新闻分类工具；边界样本建议人工复核。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "assistant_raw": "根据FAQ搜索结果，花呗提额的常见方法包括保持良好还款记录、提高芝麻分，并在App内申请提额评估。<|im_end|>",
+      "tool_calls": []
+    }
+  ],
+  "final": "根据FAQ搜索结果，花呗提额的常见方法包括保持良好还款记录、提高芝麻分，并在App内申请提额评估。"
+}

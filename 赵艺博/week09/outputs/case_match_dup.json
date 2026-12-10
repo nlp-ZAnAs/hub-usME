@@ -1,0 +1,38 @@
+{
+  "id": "match_dup",
+  "query": "请判断这两句是不是同一个意思：「花呗怎么提额」和「如何提高花呗额度」",
+  "steps": [
+    {
+      "round": 1,
+      "assistant_raw": "<tool_call>\n{\"name\": \"semantic_match\", \"arguments\": {\"sentence1\": \"花呗怎么提额\", \"sentence2\": \"如何提高花呗额度\"}}\n</tool_call><|im_end|>",
+      "tool_calls": [
+        {
+          "name": "semantic_match",
+          "arguments": {
+            "sentence1": "花呗怎么提额",
+            "sentence2": "如何提高花呗额度"
+          }
+        }
+      ],
+      "tool_results": [
+        {
+          "ok": true,
+          "tool": "semantic_match",
+          "result": {
+            "score": 0.857,
+            "threshold": 0.85,
+            "label": 1,
+            "label_text": "相似",
+            "backend": "week08_biencoder_cosine_lcqmc_bert"
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "assistant_raw": "这两句语义相似，属于“相似”类别。<|im_end|>",
+      "tool_calls": []
+    }
+  ],
+  "final": "这两句语义相似，属于“相似”类别。"
+}

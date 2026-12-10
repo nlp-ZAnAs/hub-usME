@@ -1,0 +1,38 @@
+{
+  "id": "match_diff",
+  "query": "比较一下：「借呗可以先息后本吗」和「今天深圳下雨吗」，相不相似？",
+  "steps": [
+    {
+      "round": 1,
+      "assistant_raw": "<tool_call>\n{\"name\": \"semantic_match\", \"arguments\": {\"sentence1\": \"借呗可以先息后本吗\", \"sentence2\": \"今天深圳下雨吗\"}}\n</tool_call><|im_end|>",
+      "tool_calls": [
+        {
+          "name": "semantic_match",
+          "arguments": {
+            "sentence1": "借呗可以先息后本吗",
+            "sentence2": "今天深圳下雨吗"
+          }
+        }
+      ],
+      "tool_results": [
+        {
+          "ok": true,
+          "tool": "semantic_match",
+          "result": {
+            "score": -0.0183,
+            "threshold": 0.85,
+            "label": 0,
+            "label_text": "不相似",
+            "backend": "week08_biencoder_cosine_lcqmc_bert"
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "assistant_raw": "不相似。<|im_end|>",
+      "tool_calls": []
+    }
+  ],
+  "final": "不相似。"
+}

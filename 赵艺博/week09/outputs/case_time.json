@@ -1,0 +1,33 @@
+{
+  "id": "time",
+  "query": "现在几点了？",
+  "steps": [
+    {
+      "round": 1,
+      "assistant_raw": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {}}\n</tool_call><|im_end|>",
+      "tool_calls": [
+        {
+          "name": "get_time",
+          "arguments": {}
+        }
+      ],
+      "tool_results": [
+        {
+          "ok": true,
+          "tool": "get_time",
+          "result": {
+            "iso": "2026-12-10T19:13:46",
+            "human": "2026年12月10日 19:13:46",
+            "weekday": "四"
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "assistant_raw": "当前时间是2026年12月10日 19:13:46，星期四。<|im_end|>",
+      "tool_calls": []
+    }
+  ],
+  "final": "当前时间是2026年12月10日 19:13:46，星期四。"
+}

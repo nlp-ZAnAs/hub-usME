@@ -1,0 +1,35 @@
+{
+  "id": "calc",
+  "query": "帮我算一下 (1200-350)*1.05 等于多少",
+  "steps": [
+    {
+      "round": 1,
+      "assistant_raw": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(1200-350)*1.05\"}}\n</tool_call><|im_end|>",
+      "tool_calls": [
+        {
+          "name": "calculator",
+          "arguments": {
+            "expression": "(1200-350)*1.05"
+          }
+        }
+      ],
+      "tool_results": [
+        {
+          "ok": true,
+          "tool": "calculator",
+          "result": {
+            "ok": true,
+            "expression": "(1200-350)*1.05",
+            "value": 892.5
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "assistant_raw": "(1200 - 350) × 1.05 = 892.5<|im_end|>",
+      "tool_calls": []
+    }
+  ],
+  "final": "(1200 - 350) × 1.05 = 892.5"
+}

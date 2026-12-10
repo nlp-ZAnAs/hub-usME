@@ -1,0 +1,47 @@
+[
+  {
+    "id": "match_dup",
+    "query": "请判断这两句是不是同一个意思：「花呗怎么提额」和「如何提高花呗额度」",
+    "n_rounds": 2,
+    "tools": [
+      "semantic_match"
+    ],
+    "final": "这两句语义相似，属于“相似”类别。"
+  },
+  {
+    "id": "faq",
+    "query": "花呗提额有什么办法？请先查 FAQ 再回答。",
+    "n_rounds": 2,
+    "tools": [
+      "faq_search"
+    ],
+    "final": "根据FAQ搜索结果，花呗提额的常见方法包括保持良好还款记录、提高芝麻分，并在App内申请提额评估。"
+  },
+  {
+    "id": "calc",
+    "query": "帮我算一下 (1200-350)*1.05 等于多少",
+    "n_rounds": 2,
+    "tools": [
+      "calculator"
+    ],
+    "final": "(1200 - 350) × 1.05 = 892.5"
+  },
+  {
+    "id": "time",
+    "query": "现在几点了？",
+    "n_rounds": 2,
+    "tools": [
+      "get_time"
+    ],
+    "final": "当前时间是2026年12月10日 19:13:46，星期四。"
+  },
+  {
+    "id": "match_diff",
+    "query": "比较一下：「借呗可以先息后本吗」和「今天深圳下雨吗」，相不相似？",
+    "n_rounds": 2,
+    "tools": [
+      "semantic_match"
+    ],
+    "final": "不相似。"
+  }
+]
