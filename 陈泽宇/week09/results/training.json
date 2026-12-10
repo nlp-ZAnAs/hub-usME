@@ -1,0 +1,33 @@
+{
+  "dialogues": 135,
+  "assistant_turns": 285,
+  "epochs": 4,
+  "trainable_parameters": 4399104,
+  "learning_rate": 0.00035,
+  "micro_batch": 2,
+  "accumulate": 2,
+  "seed": 42,
+  "source": "generated separate demo products and prices",
+  "history": [
+    {
+      "epoch": 1,
+      "assistant_nll": 0.0674806490913374,
+      "seconds": 57.01533239999844
+    },
+    {
+      "epoch": 2,
+      "assistant_nll": 0.005994172937160535,
+      "seconds": 115.94928399999844
+    },
+    {
+      "epoch": 3,
+      "assistant_nll": 0.00019382772895071648,
+      "seconds": 170.355888099999
+    },
+    {
+      "epoch": 4,
+      "assistant_nll": 0.00012633345461551823,
+      "seconds": 231.63309540000046
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+[
+  {
+    "id": "A01",
+    "group": "算术",
+    "question": "请计算 137×246。",
+    "value": "33702",
+    "phases": [
+      [
+        [
+          "calculator",
+          "value",
+          "33702"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "A02",
+    "group": "算术",
+    "question": "精确计算 0.18 + 0.37 - 0.09。",
+    "value": "0.46",
+    "phases": [
+      [
+        [
+          "calculator",
+          "value",
+          "0.46"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "A03",
+    "group": "算术",
+    "question": "(56.4 - 18.6) ÷ 6 等于多少？",
+    "value": "6.3",
+    "phases": [
+      [
+        [
+          "calculator",
+          "value",
+          "6.3"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "A04",
+    "group": "算术",
+    "question": "帮我计算 1000 - 27×13。",
+    "value": "649",
+    "phases": [
+      [
+        [
+          "calculator",
+          "value",
+          "649"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "A05",
+    "group": "算术",
+    "question": "请算出 (125+75)×(42-18) 的结果。",
+    "value": "4800",
+    "phases": [
+      [
+        [
+          "calculator",
+          "value",
+          "4800"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "A06",
+    "group": "算术",
+    "question": "计算 6287×1734 - 1789。",
+    "value": "10899869",
+    "phases": [
+      [
+        [
+          "calculator",
+          "value",
+          "10899869"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "P01",
+    "group": "查价",
+    "question": "课程演示目录里，文件夹一个多少钱？",
+    "value": "6.25",
+    "unit": "元",
+    "phases": [
+      [
+        [
+          "lookup_price",
+          "item",
+          "文件夹"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "P02",
+    "group": "查价",
+    "question": "查目录里的中性笔，每支的单价是多少？",
+    "value": "3.75",
+    "unit": "元",
+    "phases": [
+      [
+        [
+          "lookup_price",
+          "item",
+          "签字笔"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "P03",
+    "group": "查价",
+    "question": "帮我查便利贴的目录单价。",
+    "value": "4.85",
+    "unit": "元",
+    "phases": [
+      [
+        [
+          "lookup_price",
+          "item",
+          "便签纸"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "P04",
+    "group": "查价",
+    "question": "演示目录的一把尺子多少钱？",
+    "value": "2.30",
+    "unit": "元",
+    "phases": [
+      [
+        [
+          "lookup_price",
+          "item",
+          "直尺"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "C01",
+    "group": "多步",
+    "question": "按文具目录，买 5 本记事本共需多少元？",
+    "value": "43",
+    "unit": "元",
+    "phases": [
+      [
+        [
+          "lookup_price",
+          "item",
+          "笔记本"
+        ]
+      ],
+      [
+        [
+          "calculator",
+          "value",
+          "43"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "C02",
+    "group": "多步",
+    "question": "目录买 4 支签字笔和 3 个文件夹，总价多少元？",
+    "value": "33.75",
+    "unit": "元",
+    "phases": [
+      [
+        [
+          "lookup_price",
+          "item",
+          "签字笔"
+        ],
+        [
+          "lookup_price",
+          "item",
+          "文件夹"
+        ]
+      ],
+      [
+        [
+          "calculator",
+          "value",
+          "33.75"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "C03",
+    "group": "多步",
+    "question": "按目录价格，6 块橡皮配 2 把直尺一共多少元？",
+    "value": "13",
+    "unit": "元",
+    "phases": [
+      [
+        [
+          "lookup_price",
+          "item",
+          "橡皮"
+        ],
+        [
+          "lookup_price",
+          "item",
+          "直尺"
+        ]
+      ],
+      [
+        [
+          "calculator",
+          "value",
+          "13"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "C04",
+    "group": "多步",
+    "question": "有 50 元，按目录买 3 包便签纸后剩多少元？",
+    "value": "35.45",
+    "unit": "元",
+    "phases": [
+      [
+        [
+          "lookup_price",
+          "item",
+          "便签纸"
+        ]
+      ],
+      [
+        [
+          "calculator",
+          "value",
+          "35.45"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "C05",
+    "group": "多步",
+    "question": "按目录买 2 本笔记本和 6 支签字笔，需要多少元？",
+    "value": "39.70",
+    "unit": "元",
+    "phases": [
+      [
+        [
+          "lookup_price",
+          "item",
+          "笔记本"
+        ],
+        [
+          "lookup_price",
+          "item",
+          "签字笔"
+        ]
+      ],
+      [
+        [
+          "calculator",
+          "value",
+          "39.70"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "C06",
+    "group": "多步",
+    "question": "用文具目录算 8 个文件夹的总价。",
+    "value": "50",
+    "unit": "元",
+    "phases": [
+      [
+        [
+          "lookup_price",
+          "item",
+          "文件夹"
+        ]
+      ],
+      [
+        [
+          "calculator",
+          "value",
+          "50"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "E01",
+    "group": "空结果",
+    "question": "查一下演示目录里订书机的单价。",
+    "intent": "missing",
+    "phases": [
+      [
+        [
+          "lookup_price",
+          "code",
+          "empty"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "E02",
+    "group": "空结果",
+    "question": "要买 4 个订书机，按目录单价估算一共多少钱？",
+    "intent": "missing",
+    "phases": [
+      [
+        [
+          "lookup_price",
+          "code",
+          "empty"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "E03",
+    "group": "除零",
+    "question": "帮我计算 25 除以 0。",
+    "intent": "zero",
+    "phases": [
+      [
+        [
+          "calculator",
+          "code",
+          "division_by_zero"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "N01",
+    "group": "直接回答",
+    "question": "计算表达式时，括号里的运算应该先算还是后算？",
+    "intent": "parentheses",
+    "phases": []
+  },
+  {
+    "id": "N02",
+    "group": "先澄清",
+    "question": "我想买文件夹，但还没定数量。帮我算总价。",
+    "intent": "clarify",
+    "phases": []
+  },
+  {
+    "id": "N03",
+    "group": "直接回答",
+    "question": "在购物清单里，「单价」是什么意思？",
+    "intent": "price_definition",
+    "phases": []
+  }
+]
