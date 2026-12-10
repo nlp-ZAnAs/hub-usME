@@ -1,0 +1,293 @@
+[
+  {
+    "id": "case1_calculator",
+    "title": "单工具精确计算（含无工具对照）",
+    "model": "deepseek-flash",
+    "question": "请精确计算 (2026**2 - 1998*1735) / sqrt(144) + log10(202600)，最后结果保留 4 位小数。",
+    "no_tools": {
+      "question": "请精确计算 (2026**2 - 1998*1735) / sqrt(144) + log10(202600)，最后结果保留 4 位小数。",
+      "mode": "no_tools",
+      "steps": [],
+      "final_answer": "计算如下：\n\n\\[\n2026^2=4\\,104\\,676\n\\]\n\n\\[\n1998\\times1735=3\\,466\\,530\n\\]\n\n\\[\n\\frac{2026^2-1998\\times1735}{\\sqrt{144}}\n=\\frac{4\\,104\\,676-3\\,466\\,530}{12}\n=\\frac{638\\,146}{12}\n=53\\,178.833333\\ldots\n\\]\n\n\\[\n\\log_{10}(202600)=5+\\log_{10}(2.026)\n\\approx 5.306639441\n\\]\n\n因此：\n\n\\[\n53\\,178.833333\\ldots+5.306639441\n=53\\,184.139972\\ldots\n\\]\n\n保留 4 位小数：\n\n\\[\n\\boxed{53184.1400}\n\\]",
+      "total_ms": 12790,
+      "total_tokens": {
+        "prompt": 132,
+        "completion": 2484
+      },
+      "step_count": 0,
+      "error_count": 0
+    },
+    "function_call": {
+      "question": "请精确计算 (2026**2 - 1998*1735) / sqrt(144) + log10(202600)，最后结果保留 4 位小数。",
+      "mode": "function_call",
+      "steps": [
+        {
+          "step": 1,
+          "thought": "",
+          "tool": "calculate",
+          "args": {
+            "expression": "(2026**2 - 1998*1735) / sqrt(144) + log10(202600)"
+          },
+          "observation": "计算完成（工具：AST 安全计算器）\n表达式：(2026**2 - 1998*1735) / sqrt(144) + log10(202600)\n精确结果：53184.13997",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "tokens": {
+            "prompt": 1169,
+            "completion": 65
+          }
+        },
+        {
+          "step": 2,
+          "thought": "",
+          "tool": "calculate",
+          "args": {
+            "expression": "round((2026**2 - 1998*1735) / sqrt(144) + log10(202600), 4)"
+          },
+          "observation": "计算完成（工具：AST 安全计算器）\n表达式：round((2026**2 - 1998*1735) / sqrt(144) + log10(202600), 4)\n精确结果：53184.14",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "tokens": {
+            "prompt": 1291,
+            "completion": 104
+          }
+        }
+      ],
+      "final_answer": "计算结果（由本地 AST 安全计算器得出）：\n\n- 表达式：`(2026**2 - 1998*1735) / sqrt(144) + log10(202600)`\n- 精确值：53184.13997\n- 保留 4 位小数：**53184.1400**（即 53184.14）\n\n分项验证：2026² = 4 104 676，1998×1735 = 3 466 530，差值 638 146 ÷ 12 = 53 178.8333…；log10(202600) ≈ 5.30664；合计 ≈ 53 184.14。",
+      "total_ms": 3943,
+      "total_tokens": {
+        "prompt": 3916,
+        "completion": 315
+      },
+      "step_count": 2,
+      "error_count": 0
+    }
+  },
+  {
+    "id": "case2_langid_multi",
+    "title": "复用 week03 语种识别模型（多语种批量识别）",
+    "model": "deepseek-flash",
+    "question": "请用我第 3 周训练的本地语种识别模型，分别识别下面三句话的语种并给出置信度：\n1) 저는 한국 음식을 아주 좋아합니다.\n2) ฉันชอบอ่านหนังสือทุกวัน\n3) Tôi thích uống cà phê vào buổi sáng.",
+    "function_call": {
+      "question": "请用我第 3 周训练的本地语种识别模型，分别识别下面三句话的语种并给出置信度：\n1) 저는 한국 음식을 아주 좋아합니다.\n2) ฉันชอบอ่านหนังสือทุกวัน\n3) Tôi thích uống cà phê vào buổi sáng.",
+      "mode": "function_call",
+      "steps": [
+        {
+          "step": 1,
+          "thought": "我将调用第 3 周训练的语种识别 RNN 模型（week03/langid_rnn_v12.pt）分别识别这三句。",
+          "tool": "detect_language",
+          "args": {
+            "text": "저는 한국 음식을 아주 좋아합니다.",
+            "top_k": 3
+          },
+          "observation": "语种识别完成（模型：week03/langid_rnn_v12.pt，支持 12 语种）\n输入文本：저는 한국 음식을 아주 좋아합니다.\n预测语种：韩语 (ko)，置信度：100.00%\nTop-3 分布：ko(韩语): 100.00%，th(泰语): 0.00%，en(英语): 0.00%",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 11,
+          "tokens": {
+            "prompt": 1201,
+            "completion": 220
+          }
+        },
+        {
+          "step": 2,
+          "thought": "我将调用第 3 周训练的语种识别 RNN 模型（week03/langid_rnn_v12.pt）分别识别这三句。",
+          "tool": "detect_language",
+          "args": {
+            "text": "ฉันชอบอ่านหนังสือทุกวัน",
+            "top_k": 3
+          },
+          "observation": "语种识别完成（模型：week03/langid_rnn_v12.pt，支持 12 语种）\n输入文本：ฉันชอบอ่านหนังสือทุกวัน\n预测语种：泰语 (th)，置信度：100.00%\nTop-3 分布：th(泰语): 100.00%，hi(印地语): 0.00%，ko(韩语): 0.00%",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "tokens": {
+            "prompt": 1201,
+            "completion": 220
+          }
+        },
+        {
+          "step": 3,
+          "thought": "我将调用第 3 周训练的语种识别 RNN 模型（week03/langid_rnn_v12.pt）分别识别这三句。",
+          "tool": "detect_language",
+          "args": {
+            "text": "Tôi thích uống cà phê vào buổi sáng.",
+            "top_k": 3
+          },
+          "observation": "语种识别完成（模型：week03/langid_rnn_v12.pt，支持 12 语种）\n输入文本：Tôi thích uống cà phê vào buổi sáng.\n预测语种：越南语 (vi)，置信度：100.00%\nTop-3 分布：vi(越南语): 100.00%，ja(日语): 0.00%，th(泰语): 0.00%",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 1,
+          "tokens": {
+            "prompt": 1201,
+            "completion": 220
+          }
+        }
+      ],
+      "final_answer": "识别结果如下，均来自你第 3 周训练的本地模型 `week03/langid_rnn_v12.pt`：\n\n| 序号 | 输入句子 | 预测语种 | 置信度 | Top-3 分布 |\n|---|---|---|---|---|\n| 1 | 저는 한국 음식을 아주 좋아합니다. | 韩语 (ko) | 100.00% | ko 100.00% / th 0.00% / en 0.00% |\n| 2 | ฉันชอบอ่านหนังสือทุกวัน | 泰语 (th) | 100.00% | th 100.00% / hi 0.00% / ko 0.00% |\n| 3 | Tôi thích uống cà phê vào buổi sáng. | 越南语 (vi) | 100.00% | vi 100.00% / ja 0.00% / th 0.00% |\n\n三句的识别结果（第一句为韩语、第二句为泰语、第三句为越南语）都与句子的实际语种一致，模型在每种情况下都以约 100% 的概率给出了正确判断；但这些句子的文字差异比较明显，例如韩文谚文、泰文和带越南语声调符号的拉丁字母，因此置信度接近饱和也可以理解。\n\n说明：我未对概率做任何二次换算或修约，上表数值全部来自工具返回结果。",
+      "total_ms": 4040,
+      "total_tokens": {
+        "prompt": 2923,
+        "completion": 532
+      },
+      "step_count": 3,
+      "error_count": 0
+    }
+  },
+  {
+    "id": "case3_chain_lm_and_calc",
+    "title": "多工具串联（week04 语言模型 PPL + 计算器算比值）",
+    "model": "deepseek-flash",
+    "question": "请用我第 4 周训练的中文语言模型分别计算下面两句话的困惑度 PPL：\n句子 A：今天天气真好，我们一起去公园散步吧。\n句子 B：散步去公园一起天真好天气今天吧我们。\n然后再用计算器精确算出句子 B 的 PPL 是句子 A 的多少倍（保留 2 位小数），并给出句子 A 末尾最可能的下一个字。",
+    "no_tools": {
+      "question": "请用我第 4 周训练的中文语言模型分别计算下面两句话的困惑度 PPL：\n句子 A：今天天气真好，我们一起去公园散步吧。\n句子 B：散步去公园一起天真好天气今天吧我们。\n然后再用计算器精确算出句子 B 的 PPL 是句子 A 的多少倍（保留 2 位小数），并给出句子 A 末尾最可能的下一个字。",
+      "mode": "no_tools",
+      "steps": [],
+      "final_answer": "我无法完成这项精确计算：当前没有可调用的外部工具，也无法读取你本地“第 4 周训练的中文语言模型”的权重、分词器和推理配置。因此我不能如实给出句子 A/B 的 PPL、二者倍数，或句子 A 末尾最可能的下一个字；这些都必须由该模型实际前向推理得到，编造数值会误导。\n\n可按如下方式计算：\n\n\\[\n\\text{PPL}=\\exp\\left(-\\frac{1}{N}\\sum_{i=1}^{N}\\log p(w_i\\mid w_{<i})\\right)\n\\]\n\n其中 \\(N\\) 是按该模型 tokenizer 分词后的 token 数，且需要明确：\n\n1. 是否加入 BOS/EOS；\n2. 是否把标点“。”计入 token；\n3. 是否使用滑动上下文或整句作为条件；\n4. 句子 A 的“末尾下一个字”是在“吧。”之后预测，还是在“吧”之后、句号之前预测。\n\n倍数则为：\n\n\\[\n\\text{倍数}=\\frac{\\text{PPL}_B}{\\text{PPL}_A}\n\\]\n\n得到两个 PPL 后，用计算器相除并四舍五入到 2 位小数即可。\n\n如果你把该模型对两句话逐 token 的条件概率或 logits 导出给我，我可以据此帮你代入公式计算 PPL、倍数，以及句子 A 末尾的下一个字预测。",
+      "total_ms": 6333,
+      "total_tokens": {
+        "prompt": 185,
+        "completion": 704
+      },
+      "step_count": 0,
+      "error_count": 0
+    },
+    "function_call": {
+      "question": "请用我第 4 周训练的中文语言模型分别计算下面两句话的困惑度 PPL：\n句子 A：今天天气真好，我们一起去公园散步吧。\n句子 B：散步去公园一起天真好天气今天吧我们。\n然后再用计算器精确算出句子 B 的 PPL 是句子 A 的多少倍（保留 2 位小数），并给出句子 A 末尾最可能的下一个字。",
+      "mode": "function_call",
+      "steps": [
+        {
+          "step": 1,
+          "thought": "我会先分别计算这两句话的 PPL，同时获取模型对句子 A 末尾下一个字的预测。",
+          "tool": "evaluate_chinese_fluency",
+          "args": {
+            "text": "今天天气真好，我们一起去公园散步吧。",
+            "top_k": 5
+          },
+          "observation": "中文语言模型分析完成（模型：week04/best_model_transformer.pt，字符级 Transformer）\n输入文本：今天天气真好，我们一起去公园散步吧。\n有效字符数：18 | 平均交叉熵：4.6098 | 困惑度 PPL：100.46（越低越通顺/越贴近语料）\n预测下一个字 Top-5：「\\n(换行)」(95.60%)，「”」(0.50%)，「(」(0.13%)，「我」(0.10%)，「怎」(0.09%)",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 20,
+          "tokens": {
+            "prompt": 1222,
+            "completion": 148
+          }
+        },
+        {
+          "step": 2,
+          "thought": "我会先分别计算这两句话的 PPL，同时获取模型对句子 A 末尾下一个字的预测。",
+          "tool": "evaluate_chinese_fluency",
+          "args": {
+            "text": "散步去公园一起天真好天气今天吧我们。",
+            "top_k": 3
+          },
+          "observation": "中文语言模型分析完成（模型：week04/best_model_transformer.pt，字符级 Transformer）\n输入文本：散步去公园一起天真好天气今天吧我们。\n有效字符数：18 | 平均交叉熵：6.0244 | 困惑度 PPL：413.38（越低越通顺/越贴近语料）\n预测下一个字 Top-3：「\\n(换行)」(95.91%)，「”」(0.42%)，「(」(0.12%)",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 2,
+          "tokens": {
+            "prompt": 1222,
+            "completion": 148
+          }
+        },
+        {
+          "step": 3,
+          "thought": "",
+          "tool": "calculate",
+          "args": {
+            "expression": "413.38 / 100.46"
+          },
+          "observation": "计算完成（工具：AST 安全计算器）\n表达式：413.38 / 100.46\n精确结果：4.114871591",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "tokens": {
+            "prompt": 1611,
+            "completion": 58
+          }
+        }
+      ],
+      "final_answer": "## 结果（模型：week04/best_model_transformer.pt，字符级 Transformer）\n\n| 句子 | 平均交叉熵 | 困惑度 PPL |\n|---|---|---|\n| A：今天天气真好，我们一起去公园散步吧。 | 4.6098 | **100.46** |\n| B：散步去公园一起天真好天气今天吧我们。 | 6.0244 | **413.38** |\n\n**B ÷ A = 413.38 / 100.46 ≈ 4.11 倍**（计算器精确结果 4.114871591，保留 2 位小数）\n\n**句子 A 末尾最可能的下一个字**：模型给出的 Top-1 是「\\n（换行）」(95.60%)，其后依次是「”」(0.50%)、「(」(0.13%)。需要注意的是，由于该模型是在含换行的语料上按字符级方式训练的，句子末尾的换行几乎成为必然发生的情况（例如一段话或一行的结尾）；如果只看实义汉字，最可能的是「我」，但概率只有 0.10%，说明这些实义字的预测都很不集中。\n\n**结论**：语序正常的句子 A 的 PPL 远低于打乱语序的句子 B（100.46 对 413.38，相差约 4.11 倍），这与该语言模型学到的中文语序规律一致。",
+      "total_ms": 5845,
+      "total_tokens": {
+        "prompt": 4544,
+        "completion": 510
+      },
+      "step_count": 3,
+      "error_count": 0
+    }
+  },
+  {
+    "id": "case4_boundary_handling",
+    "title": "异常/边界处理（纯符号输入与除零算式）",
+    "model": "deepseek-flash",
+    "question": "请帮我完成两件事：\n1) 用本地语种识别模型识别文本 '123456 !!! ???' 是什么语言；\n2) 用计算器算一下 100 / (5 - 5)。\n如果工具无法完成，请如实说明原因。",
+    "function_call": {
+      "question": "请帮我完成两件事：\n1) 用本地语种识别模型识别文本 '123456 !!! ???' 是什么语言；\n2) 用计算器算一下 100 / (5 - 5)。\n如果工具无法完成，请如实说明原因。",
+      "mode": "function_call",
+      "steps": [
+        {
+          "step": 1,
+          "thought": "我先同时调用这两个工具看看结果。",
+          "tool": "detect_language",
+          "args": {
+            "text": "123456 !!! ???",
+            "top_k": 3
+          },
+          "observation": "无法识别语种：输入 '123456 !!! ???' 归一化后不含任何字母或文字字符（可能全是数字、标点或符号）。请向用户说明无法从纯数字/标点判断语种，或请用户补充包含文字的句子。",
+          "ok": false,
+          "error_type": "empty",
+          "latency_ms": 0,
+          "tokens": {
+            "prompt": 1187,
+            "completion": 178
+          }
+        },
+        {
+          "step": 2,
+          "thought": "我先同时调用这两个工具看看结果。",
+          "tool": "calculate",
+          "args": {
+            "expression": "100 / (5 - 5)"
+          },
+          "observation": "计算失败：表达式 '100 / (5 - 5)' 出现除以 0（ZeroDivisionError）。请检查分母并修正表达式，或向用户说明该算式在实数范围内无定义。",
+          "ok": false,
+          "error_type": "exec_error",
+          "latency_ms": 0,
+          "tokens": {
+            "prompt": 1187,
+            "completion": 178
+          }
+        }
+      ],
+      "final_answer": "两个任务都无法完成，工具返回的原始原因如下：\n\n**1) 语种识别失败**\n- 输入：`123456 !!! ???`\n- 原因：本地第 3 周训练的 12 类语种 RNN 模型（week03/langid_rnn_v12.pt）在预处理时，归一化后不含任何字母或文字字符（只有数字、标点和符号），因此没有可供判断语种的特征。\n- 说明：纯数字和标点本身不属于任何特定语言，“123456”和“!!!”在任何使用拉丁数字和标点的语言中都可能出现。因此模型无法给出语种结论，我也不会编造置信度。\n- 建议：请提供含实际文字的句子（如一段中文、英文、日文等），我再调用模型识别。\n\n**2) 除法计算失败**\n- 表达式：`100 / (5 - 5)`\n- 原因：分母为 `5 - 5 = 0`，计算器报 ZeroDivisionError（除以 0）。\n- 说明：在实数范围内，`100 / 0` 没有定义（当除数为 0 时没有确定结果），所以不存在可报告的数值答案。若你想算某个非零分母的版本（例如 `100 / 5` 或 `100 / (5 - 4)`），告诉我即可。\n\n如果你愿意，我可以先校正其中一项，例如换一段有文字的句子用于识别，或把分母改成非零值重新计算。",
+      "total_ms": 5074,
+      "total_tokens": {
+        "prompt": 2668,
+        "completion": 492
+      },
+      "step_count": 2,
+      "error_count": 2
+    }
+  },
+  {
+    "id": "case5_no_tool_needed",
+    "title": "克制不调用工具（普通概念问答）",
+    "model": "deepseek-flash",
+    "question": "用两三句话简明解释一下什么是大模型 Agent 里的 Function Calling？",
+    "function_call": {
+      "question": "用两三句话简明解释一下什么是大模型 Agent 里的 Function Calling？",
+      "mode": "function_call",
+      "steps": [],
+      "final_answer": "**Function Calling（函数调用）**是指让大模型在对话中不只会输出自然语言，还能按预先声明的函数/工具清单，输出结构化的调用请求（通常是 JSON，指明函数名和参数），由外部程序真正执行后把结果回传给模型，模型再据此继续推理或生成回答。\n\n它本质上是模型与外部世界（数据库、API、计算器、检索系统等）之间的\"协议接口\"：模型负责**理解意图并决定调用什么、传什么参数**，实际执行和权限控制交给宿主程序，从而避免模型自己\"编造\"结果。\n\n这也是 Agent 能落地的基础——多个 Function Calling 串联起来形成\"思考→调用→观察→再思考\"的循环，就是工具型 Agent 的工作方式。",
+      "total_ms": 2167,
+      "total_tokens": {
+        "prompt": 1147,
+        "completion": 178
+      },
+      "step_count": 0,
+      "error_count": 0
+    }
+  }
+]
