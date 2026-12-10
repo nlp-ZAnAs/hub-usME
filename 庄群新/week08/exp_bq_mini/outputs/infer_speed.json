@@ -1,0 +1,18 @@
+{
+  "biencoder": {
+    "ckpt": "biencoder_cosine_bqmini_best.pt",
+    "n_pairs": 2000,
+    "uniq_sentences": 3578,
+    "total_s": 4.343,
+    "ms_per_pair": 2.171,
+    "pairs_per_s": 460.6
+  },
+  "crossencoder": {
+    "ckpt": "crossencoder_bqmini_best.pt",
+    "n_pairs": 2000,
+    "uniq_sentences": null,
+    "total_s": 4.452,
+    "ms_per_pair": 2.226,
+    "pairs_per_s": 449.2
+  }
+}

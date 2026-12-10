@@ -1,0 +1,26 @@
+设备: cuda
+BERT 层数: 4  Epochs: 3  Batch size: 32
+
+DataLoader 构建中...
+  train :   6,000 条,   188 batch
+  val   :   1,500 条,    47 batch
+  test  :   2,000 条,    63 batch
+
+构建模型...
+模型: CrossEncoder (layers=4)
+参数量: 45.6M  (BERT 骨干: 45.6M)
+总训练步数: 564  Warmup 步数: 56
+Epoch 1/3 | train_loss=0.6254 train_acc=0.6387 | val_acc=0.6953 val_f1=0.6904 val_f1_pos=0.6514 | 55s
+  ✓ 新最优模型已保存 → D:\BaiduNetdiskDownload\AILearningSpace\Python\hub-usME\庄群新\week08\exp_bq_mini\code\outputs\checkpoints\crossencoder_bqmini_best.pt  (weighted_f1=0.6904)
+Epoch 2/3 | train_loss=0.5092 train_acc=0.7525 | val_acc=0.7340 val_f1=0.7321 val_f1_pos=0.7098 | 51s
+  ✓ 新最优模型已保存 → D:\BaiduNetdiskDownload\AILearningSpace\Python\hub-usME\庄群新\week08\exp_bq_mini\code\outputs\checkpoints\crossencoder_bqmini_best.pt  (weighted_f1=0.7321)
+Epoch 3/3 | train_loss=0.4390 train_acc=0.8003 | val_acc=0.7353 val_f1=0.7350 val_f1_pos=0.7260 | 52s
+  ✓ 新最优模型已保存 → D:\BaiduNetdiskDownload\AILearningSpace\Python\hub-usME\庄群新\week08\exp_bq_mini\code\outputs\checkpoints\crossencoder_bqmini_best.pt  (weighted_f1=0.7350)
+[log] 训练总结 → outputs\logs\crossencoder_bqmini_train.json
+[log] 逐步曲线 → outputs\logs\crossencoder_bqmini_steps.jsonl
+[log] 控制台日志 → outputs\logs\crossencoder_bqmini_console.log
+
+训练完成。最优 weighted_f1=0.7350（epoch 3）
+最优 checkpoint → D:\BaiduNetdiskDownload\AILearningSpace\Python\hub-usME\庄群新\week08\exp_bq_mini\code\outputs\checkpoints\crossencoder_bqmini_best.pt
+
+运行评估：python crossencoder/evaluate.py --ckpt D:\BaiduNetdiskDownload\AILearningSpace\Python\hub-usME\庄群新\week08\exp_bq_mini\code\outputs\checkpoints\crossencoder_bqmini_best.pt

@@ -1,0 +1,14 @@
+设备: cuda
+Loss 类型: cosine  池化策略: mean  BERT 层数: 4  Epochs: 1
+
+DataLoader 构建中...
+  train :  34,334 条,  1073 batch
+  val   :   4,316 条,   135 batch
+  test  :   3,861 条,   121 batch  (AFQMC test 无正样本，仅供参考)
+
+构建模型...
+模型: BiEncoder (pool=mean, layers=4)
+参数量: 45.6M  (BERT 骨干: 45.6M)
+总训练步数: 1073  Warmup 步数: 107
+Epoch 1/1 | train_loss=0.2428 | val_acc=0.6490 val_f1=0.6513 val_f1_pos=0.4477 threshold=0.54 | 303s
+  ✓ 新最优模型已保存 → D:\BaiduNetdiskDownload\AILearningSpace\Python\hub-usME\庄群新\week08\code\outputs\checkpoints\biencoder_cosine_smoke_best.pt  (val_f1=0.6513)

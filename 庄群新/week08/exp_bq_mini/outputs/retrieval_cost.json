@@ -1,0 +1,23 @@
+{
+  "corpus_size": 1868,
+  "n_query": 200,
+  "biencoder": {
+    "build_corpus_vectors_s": 1.35,
+    "encode_queries_s": 0.18,
+    "matmul_s": 0.006,
+    "incremental_per_query_ms": 0.93,
+    "note": "库建好之后，每条新 query 的成本 = 编码 1 句 + 1×N 点积"
+  },
+  "crossencoder_inferred": {
+    "n_pairs": 373600,
+    "estimated_s": 831.6,
+    "per_query_ms": 4158.2,
+    "note": "由实测 ms/对 线性外推，未实跑"
+  },
+  "retrieval_top1_hit": {
+    "hit": 12,
+    "total": 99,
+    "rate": 0.1212,
+    "note": "仅统计 label=1 的 query，看正例是否排第一"
+  }
+}

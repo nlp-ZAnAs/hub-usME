@@ -1,0 +1,18 @@
+# ── 权重 / 模型文件：不进仓库（单个 .pt 就 170 MB+）──────────────
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.msgpack
+*.h5
+
+# ── 本地权重目录（硬链接自 week4 的 bert-base-chinese）──────────
+pretrain_models/
+
+# ── Python 缓存 ──────────────────────────────────────────────
+__pycache__/
+*.pyc
+
+# ── 运行产物：只提交 json/jsonl 日志，不提交二进制 ─────────────
+**/outputs/figures/*.pt

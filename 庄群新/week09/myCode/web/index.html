@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>week09 · 我的 Agent 工具链</title>
+<style>
+  :root{
+    --bg:#080b10; --panel:rgba(18,24,33,.72); --line:rgba(120,160,200,.14);
+    --txt:#dbe6f2; --dim:#7f8ea3; --accent:#5eead4; --accent2:#7dd3fc;
+    --ok:#4ade80; --err:#f87171; --warn:#fbbf24;
+    --mono:ui-monospace,"Cascadia Code","JetBrains Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;color:var(--txt);
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+    background:
+      radial-gradient(900px 500px at 12% -10%,rgba(94,234,212,.10),transparent 60%),
+      radial-gradient(700px 420px at 100% 0%,rgba(125,211,252,.08),transparent 55%),
+      linear-gradient(rgba(120,160,200,.045) 1px,transparent 1px) 0 0/100% 28px,
+      linear-gradient(90deg,rgba(120,160,200,.045) 1px,transparent 1px) 0 0/28px 100%,
+      var(--bg);
+  }
+  header{padding:22px 28px 14px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  h1{font-size:19px;margin:0;letter-spacing:.4px;font-weight:600}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--dim);font-size:12.5px}
+  .chips{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    font-size:11.5px;padding:4px 10px;border-radius:999px;color:var(--dim);
+    border:1px solid var(--line);background:rgba(255,255,255,.02)
+  }
+  .chip b{color:var(--txt);font-weight:600}
+  main{display:grid;grid-template-columns:400px 1fr;gap:18px;padding:0 28px 28px}
+  @media (max-width:980px){main{grid-template-columns:1fr}}
+
+  .panel{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:16px;backdrop-filter:blur(10px);align-self:start;position:sticky;top:14px
+  }
+  .panel label{display:block;font-size:12px;color:var(--dim);margin-bottom:8px}
+  textarea{
+    width:100%;height:132px;resize:vertical;border-radius:12px;padding:12px;
+    background:rgba(0,0,0,.35);color:var(--txt);border:1px solid var(--line);
+    font-size:13.5px;line-height:1.65;font-family:inherit
+  }
+  textarea:focus{outline:none;border-color:rgba(94,234,212,.45)}
+  .examples{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+  .ex{
+    font-size:11.5px;color:var(--dim);border:1px dashed var(--line);background:none;
+    padding:5px 9px;border-radius:8px;cursor:pointer
+  }
+  .ex:hover{color:var(--accent);border-color:rgba(94,234,212,.4)}
+  .row{display:flex;gap:10px;align-items:center}
+  .switch{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--dim);cursor:pointer}
+  .switch input{accent-color:var(--accent)}
+  button.run{
+    margin-left:auto;border:none;border-radius:10px;padding:9px 20px;cursor:pointer;
+    font-size:13px;font-weight:600;color:#06211d;
+    background:linear-gradient(135deg,#5eead4,#7dd3fc);
+  }
+  button.run:disabled{opacity:.45;cursor:not-allowed}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+  .stat{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  .stat i{display:block;font-style:normal;font-size:10.5px;color:var(--dim);margin-bottom:3px}
+  .stat b{font-size:15px;font-family:var(--mono);color:var(--accent)}
+
+  .timeline{display:flex;flex-direction:column;gap:12px;min-height:200px}
+  .empty{color:var(--dim);font-size:13px;border:1px dashed var(--line);border-radius:14px;
+         padding:38px;text-align:center;line-height:1.9}
+  .card{
+    border:1px solid var(--line);border-radius:14px;background:var(--panel);
+    padding:13px 15px;animation:in .22s ease-out
+  }
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .card.think{border-left:3px solid rgba(125,211,252,.55);color:var(--dim);font-size:12.5px}
+  .card.tool{border-left:3px solid var(--accent)}
+  .card.tool.bad{border-left-color:var(--err)}
+  .card.final{border-color:rgba(94,234,212,.45);background:linear-gradient(180deg,rgba(94,234,212,.07),rgba(18,24,33,.75))}
+  .card.error{border-left:3px solid var(--err);color:#fecaca}
+  .head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .no{width:20px;height:20px;border-radius:6px;background:rgba(94,234,212,.14);color:var(--accent);
+      font-family:var(--mono);font-size:11px;display:grid;place-items:center}
+  .tname{font-family:var(--mono);font-size:12.5px;color:var(--accent2)}
+  .badge{font-size:10.5px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+  .badge.ok{color:var(--ok);border-color:rgba(74,222,128,.35)}
+  .badge.bad{color:var(--err);border-color:rgba(248,113,113,.35)}
+  .spacer{margin-left:auto}
+  pre{
+    margin:6px 0 0;padding:9px 11px;border-radius:9px;background:rgba(0,0,0,.32);
+    border:1px solid rgba(120,160,200,.10);font-family:var(--mono);font-size:11.5px;
+    line-height:1.6;white-space:pre-wrap;word-break:break-word;color:#b7c6d8;max-height:230px;overflow:auto
+  }
+  .label{font-size:10.5px;color:var(--dim);letter-spacing:.6px;margin-top:9px}
+  .final-txt{font-size:13.5px;line-height:1.85;white-space:pre-wrap}
+  .pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);
+         animation:pulse 1s infinite}
+  @keyframes pulse{50%{opacity:.25}}
+</style>
+</head>
+<body>
+<header>
+  <h1>week09 · <span>我的 Agent 工具链</span></h1>
+  <div class="sub">三个自训练模型 + 一个 while 循环 · 每一步都看得见</div>
+  <div class="chips">
+    <div class="chip">设备 <b id="c-device">—</b></div>
+    <div class="chip">模式 <b id="c-mode">—</b></div>
+    <div class="chip">步数 <b id="c-steps">0 / 8</b></div>
+  </div>
+</header>
+
+<main>
+  <section class="panel">
+    <label>问题（示例问题会把三条快讯全套流程跑完）</label>
+    <textarea id="q"></textarea>
+    <div class="examples">
+      <button class="ex" data-i="0">示例 · 三条快讯（完整多步）</button>
+      <button class="ex" data-i="1">自定义：只跑语种</button>
+      <button class="ex" data-i="2">自定义：只跑分类</button>
+    </div>
+    <div class="row">
+      <label class="switch"><input type="checkbox" id="mock" checked> 剧本模式（无 Key 也能跑）</label>
+      <button class="run" id="run">开始</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><i>工具调用</i><b id="s-steps">0</b></div>
+      <div class="stat"><i>失败</i><b id="s-err">0</b></div>
+      <div class="stat"><i>总耗时</i><b id="s-ms">—</b></div>
+      <div class="stat"><i>tokens</i><b id="s-tok">—</b></div>
+    </div>
+  </section>
+
+  <section class="timeline" id="tl">
+    <div class="empty">左侧点「开始」。<br>能看到：模型每次要调什么工具、参数是什么、工具返回了什么、花了多久、第几步。</div>
+  </section>
+</main>
+
+<script>
+const EXAMPLE_Q = "帮我过一下这三条快讯：1) 央行宣布下调存款准备金率0.5个百分点 2) 日経平均は一時4万円を突破した 3) 央行降准0.5个百分点，释放长期资金约1万亿元。分别属于什么领域？哪两条在讲同一件事？第2条如果不是中文，先告诉我是什么语言。";
+const SAMPLE_LANG = "先看这条是什么语言，再决定要不要处理：日経平均は一時4万円を突破した";
+const SAMPLE_CLS  = "帮我把这条快讯分类，并告诉我该进哪个队列：多家车企公布11月交付量创新高";
+
+const $ = (id) => document.getElementById(id);
+const qEl = $("q"), tl = $("tl"), runBtn = $("run");
+const pending = new Map();
+let stepCap = 8, stepCount = 0;
+
+function esc(s){ return (s ?? "").toString().replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+function add(html){ const d = document.createElement("div"); d.innerHTML = html; const el = d.firstElementChild; tl.appendChild(el); el.scrollIntoView({block:"nearest",behavior:"smooth"}); return el; }
+
+function reset(){
+  tl.innerHTML = ""; pending.clear(); stepCount = 0;
+  $("s-steps").textContent = "0"; $("s-err").textContent = "0";
+  $("s-ms").textContent = "—"; $("s-tok").textContent = "—";
+  $("c-steps").textContent = "0 / " + stepCap;
+}
+
+function onEvent(e){
+  if (e.type === "start"){
+    stepCap = e.max_steps || 8;
+    $("c-mode").textContent = e.mode === "mock" ? "剧本" : "真实模型";
+    $("c-steps").textContent = "0 / " + stepCap;
+    add(`<div class="card think"><b style="color:var(--accent2)">会话开始</b> · 可用工具 ${e.tools.length} 个：<span style="font-family:var(--mono)">${esc(e.tools.join(", "))}</span> · 上限 ${e.max_steps} 步</div>`);
+  }
+  else if (e.type === "thinking"){
+    add(`<div class="card think">💭 ${esc(e.content)}</div>`);
+  }
+  else if (e.type === "tool_start"){
+    stepCount = e.step;
+    $("c-steps").textContent = `${stepCount} / ${stepCap}`;
+    $("s-steps").textContent = stepCount;
+    const card = add(`<div class="card tool" data-step="${e.step}">
+      <div class="head"><span class="no">${e.step}</span>
+        <span class="tname">${esc(e.tool)}</span>
+        <span class="badge" data-role="st"><span class="pulse"></span> 调用中</span>
+        <span class="spacer"></span><span class="badge" data-role="lat">—</span></div>
+      <div class="label">参数</div><pre>${esc(JSON.stringify(e.args, null, 2))}</pre></div>`);
+    pending.set(e.step, card);
+  }
+  else if (e.type === "step"){
+    const s = e.step, card = pending.get(s.step);
+    if (!card) return;
+    card.classList.toggle("bad", !s.ok);
+    const st = card.querySelector('[data-role="st"]');
+    st.className = "badge " + (s.ok ? "ok" : "bad");
+    st.textContent = s.ok ? "成功" : ("失败 · " + (s.error_type || "?"));
+    card.querySelector('[data-role="lat"]').textContent = s.latency_ms + " ms";
+    const d = document.createElement("div");
+    d.innerHTML = `<div class="label">工具返回（这段就是模型看到的提示词）</div><pre>${esc(s.observation)}</pre>`;
+    card.appendChild(d.firstElementChild);
+    card.appendChild(d.lastElementChild);
+    if (!s.ok) $("s-err").textContent = (+$("s-err").textContent || 0) + 1;
+  }
+  else if (e.type === "final"){
+    add(`<div class="card final"><div class="head"><span class="badge ok">最终回答</span>${e.forced ? '<span class="badge">步数用尽 · 强制收尾</span>' : ''}</div>
+      <div class="final-txt">${esc(e.answer)}</div></div>`);
+  }
+  else if (e.type === "overview"){
+    $("s-ms").textContent = e.total_ms + "ms";
+    $("s-tok").textContent = (e.tokens.prompt + e.tokens.completion) || "0";
+  }
+  else if (e.type === "error"){
+    add(`<div class="card error">✗ ${esc(e.message)}</div>`);
+  }
+  else if (e.type === "end"){
+    runBtn.disabled = false; runBtn.textContent = "开始";
+  }
+}
+
+async function go(){
+  const question = qEl.value.trim();
+  if (!question) return;
+  reset();
+  runBtn.disabled = true; runBtn.textContent = "运行中…";
+  try{
+    const resp = await fetch("/run", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({question, mock: $("mock").checked, max_steps: 8})
+    });
+    if (!resp.ok || !resp.body) throw new Error("HTTP " + resp.status);
+
+    const reader = resp.body.getReader();
+    const dec = new TextDecoder();
+    let buf = "";
+    while (true){
+      const {value, done} = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, {stream: true});
+      let i;
+      while ((i = buf.indexOf("\n\n")) >= 0){
+        const chunk = buf.slice(0, i); buf = buf.slice(i + 2);
+        const line = chunk.split("\n").find(l => l.startsWith("data: "));
+        if (line) { try { onEvent(JSON.parse(line.slice(6))); } catch(_){} }
+      }
+    }
+  }catch(err){
+    add(`<div class="card error">✗ 连接失败：${esc(err.message)}<br>检查 web/server.py 是否在跑。</div>`);
+  }finally{
+    runBtn.disabled = false; runBtn.textContent = "开始";
+  }
+}
+
+document.querySelectorAll(".ex").forEach(b => b.onclick = () => {
+  const i = +b.dataset.i;
+  $("mock").checked = (i === 0);
+  qEl.value = i === 0 ? EXAMPLE_Q : (i === 1 ? SAMPLE_LANG : SAMPLE_CLS);
+});
+runBtn.onclick = go;
+fetch("/health").then(r => r.json()).then(h => {
+  $("c-device").textContent = h.device;
+  $("c-mode").textContent = h.llm_key ? "真实可用" : "无 Key";
+}).catch(()=>{});
+qEl.value = EXAMPLE_Q;
+</script>
+</body>
+</html>

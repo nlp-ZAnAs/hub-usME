@@ -1,0 +1,46 @@
+{
+  "method": "biencoder_cosine_bqmini",
+  "argv": [
+    "D:\\BaiduNetdiskDownload\\AILearningSpace\\Python\\hub-usME\\庄群新\\week08\\exp_bq_mini\\code\\biencoder\\evaluate.py",
+    "--ckpt",
+    "D:\\BaiduNetdiskDownload\\AILearningSpace\\Python\\hub-usME\\庄群新\\week08\\exp_bq_mini\\code\\outputs\\checkpoints\\biencoder_cosine_bqmini_best.pt",
+    "--data_dir",
+    "D:\\BaiduNetdiskDownload\\AILearningSpace\\Python\\hub-usME\\庄群新\\week08\\exp_bq_mini\\data",
+    "--split",
+    "test",
+    "--tag",
+    "bqmini"
+  ],
+  "args": {
+    "ckpt": "D:\\BaiduNetdiskDownload\\AILearningSpace\\Python\\hub-usME\\庄群新\\week08\\exp_bq_mini\\code\\outputs\\checkpoints\\biencoder_cosine_bqmini_best.pt",
+    "data_dir": "D:\\BaiduNetdiskDownload\\AILearningSpace\\Python\\hub-usME\\庄群新\\week08\\exp_bq_mini\\data",
+    "bert_path": "D:\\BaiduNetdiskDownload\\AILearningSpace\\Python\\hub-usME\\庄群新\\week08\\exp_bq_mini\\pretrain_models\\bert-base-chinese",
+    "batch_size": 64,
+    "max_length": 64,
+    "split": "test",
+    "search_threshold": false,
+    "tag": "bqmini"
+  },
+  "env": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "time": "2026-12-04 09:44:10",
+    "torch": "2.6.0+cu118",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "transformers": "4.55.0"
+  },
+  "runtime_s": 18.33,
+  "metrics": {
+    "accuracy": 0.7355,
+    "f1_weighted": 0.73456,
+    "f1_pos": 0.750354,
+    "auc": 0.805014,
+    "threshold": 0.63,
+    "n_samples": 2000
+  },
+  "split": "test",
+  "ckpt": "D:\\BaiduNetdiskDownload\\AILearningSpace\\Python\\hub-usME\\庄群新\\week08\\exp_bq_mini\\code\\outputs\\checkpoints\\biencoder_cosine_bqmini_best.pt",
+  "loss": "cosine",
+  "threshold_source": "checkpoint"
+}
