@@ -1,0 +1,12 @@
+{
+  "source": "week09 自建文具演示目录",
+  "currency": "CNY",
+  "items": {
+    "笔记本": {"price": "8.60", "unit": "本", "aliases": ["记事本"]},
+    "签字笔": {"price": "3.75", "unit": "支", "aliases": ["中性笔"]},
+    "文件夹": {"price": "6.25", "unit": "个", "aliases": []},
+    "橡皮": {"price": "1.40", "unit": "块", "aliases": ["橡皮擦"]},
+    "便签纸": {"price": "4.85", "unit": "包", "aliases": ["便利贴"]},
+    "直尺": {"price": "2.30", "unit": "把", "aliases": ["尺子"]}
+  }
+}
