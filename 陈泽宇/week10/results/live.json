@@ -1,0 +1,1373 @@
+{
+  "run": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "torch": "2.7.1+cu126",
+    "transformers": "4.51.3",
+    "device": "cuda",
+    "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "started_utc": "2026-12-17T10:26:58+00:00"
+  },
+  "results": [
+    {
+      "case": {
+        "id": "date01",
+        "group": "日期",
+        "question": "北京故宫博物院成立于哪一年？",
+        "accept": [
+          "1925"
+        ]
+      },
+      "trace": {
+        "question": "北京故宫博物院成立于哪一年？",
+        "plan_raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"北京故宫博物院 创立年份\", \"topic\": \"北京故宫博物院\"}}\n</tool_call>",
+        "plan_valid": true,
+        "searches": [
+          {
+            "round": 1,
+            "query": "北京故宫博物院 创立年份",
+            "topic": "北京故宫博物院",
+            "requests": [
+              {
+                "provider": "bing",
+                "query": "北京故宫博物院 创立年份",
+                "utc": "2026-12-17T10:26:59+00:00",
+                "status": "ok",
+                "count": 10,
+                "seconds": 0.598
+              },
+              {
+                "provider": "wikipedia",
+                "query": "北京故宫博物院",
+                "utc": "2026-12-17T10:26:59+00:00",
+                "status": "ok",
+                "count": 4,
+                "seconds": 1.215
+              }
+            ],
+            "candidates": [
+              {
+                "provider": "wikipedia",
+                "title": "女子开车进故宫事件",
+                "url": "https://zh.wikipedia.org/wiki/%E5%A5%B3%E5%AD%90%E5%BC%80%E8%BD%A6%E8%BF%9B%E6%95%85%E5%AE%AB%E4%BA%8B%E4%BB%B6",
+                "kind": "encyclopedia_intro",
+                "passage": "女子开车进故宫事件，是指2020年1月17日微博用户“露小宝LL”发布开越野车进中华人民共和国北京故宫博物院的照片而引发的争议事件，照片中“露小宝LL”和另一名女性同行者倚靠在黑色奔驰越野车前，背景是北京故宫的太和门广场。",
+                "score": 2.25,
+                "id": 1
+              },
+              {
+                "provider": "wikipedia",
+                "title": "故宫博物院",
+                "url": "https://zh.wikipedia.org/wiki/%E6%95%85%E5%AE%AB%E5%8D%9A%E7%89%A9%E9%99%A2",
+                "kind": "encyclopedia_intro",
+                "passage": "后经摄政内阁核准，经一年之整理，故宫博物院于民国十四年国庆节（1925年10月10日）正式成立开幕。",
+                "score": 1.7211,
+                "id": 2
+              },
+              {
+                "provider": "wikipedia",
+                "title": "故宫博物院",
+                "url": "https://zh.wikipedia.org/wiki/%E6%95%85%E5%AE%AB%E5%8D%9A%E7%89%A9%E9%99%A2",
+                "kind": "encyclopedia_intro",
+                "passage": "民国元年（1912年）清帝溥仪退位后仍居于宫内。",
+                "score": 1.5,
+                "id": 3
+              },
+              {
+                "provider": "wikipedia",
+                "title": "國立故宮博物院",
+                "url": "https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E6%95%85%E5%AE%AE%E5%8D%9A%E7%89%A9%E9%99%A2",
+                "kind": "encyclopedia_intro",
+                "passage": "国立故宫博物院主馆舍位于台北市士林区，并于嘉义县太保市设有南部院区，一年接待超过614万人次的参访旅客，曾位列2015年全球参观人数第六多的艺术博物馆。",
+                "score": 1.4889,
+                "id": 4
+              },
+              {
+                "provider": "wikipedia",
+                "title": "午門 (北京)",
+                "url": "https://zh.wikipedia.org/wiki/%E5%8D%88%E9%96%80_(%E5%8C%97%E4%BA%AC)",
+                "kind": "encyclopedia_intro",
+                "passage": "午门位于紫禁城南北中轴线的最南端，是紫禁城的正门（但现在“故宫博物院”的牌匾却是挂在仅用作出口的北门神武门上，而2017年9月起午门南侧的端门也开始悬挂“故宫博物院”五字），也是现在被允许游客使用以进入故宫的唯一可用入口。",
+                "score": 1.35,
+                "id": 5
+              },
+              {
+                "provider": "wikipedia",
+                "title": "國立故宮博物院",
+                "url": "https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E6%95%85%E5%AE%AE%E5%8D%9A%E7%89%A9%E9%99%A2",
+                "kind": "encyclopedia_intro",
+                "passage": "1925年在紫禁城内廷另外组织了故宫博物院（国民政府时期改名国立北平故宫博物院），后因抗日战争爆发，故宫文物辗转迁移至南京市和四川省等地。",
+                "score": 1.2583,
+                "id": 6
+              }
+            ],
+            "selection_raw": "民国十四年"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "wikipedia",
+            "title": "故宫博物院",
+            "url": "https://zh.wikipedia.org/wiki/%E6%95%85%E5%AE%AB%E5%8D%9A%E7%89%A9%E9%99%A2",
+            "kind": "encyclopedia_intro",
+            "passage": "后经摄政内阁核准，经一年之整理，故宫博物院于民国十四年国庆节（1925年10月10日）正式成立开幕。",
+            "score": 1.7211,
+            "id": 2
+          }
+        ],
+        "answer": "民国十四年 [1]",
+        "status": "answered",
+        "mode": "verified_quote",
+        "seconds": 2.438
+      },
+      "direct": "北京故宫博物院成立于1795年。",
+      "direct_seconds": 0.293,
+      "grade": {
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "answer_hit": false,
+        "direct_hit": false
+      }
+    },
+    {
+      "case": {
+        "id": "date02",
+        "group": "日期",
+        "question": "嫦娥六号是哪一年发射的？",
+        "accept": [
+          "2024"
+        ]
+      },
+      "trace": {
+        "question": "嫦娥六号是哪一年发射的？",
+        "plan_raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"嫦娥六号 发射年份\", \"topic\": \"嫦娥六号发射时间\"}}\n</tool_call>",
+        "plan_valid": false,
+        "searches": [
+          {
+            "round": 1,
+            "query": "嫦娥六号是哪一年发射的？",
+            "topic": "嫦娥六号",
+            "requests": [
+              {
+                "provider": "bing",
+                "query": "嫦娥六号是哪一年发射的？",
+                "utc": "2026-12-17T10:27:01+00:00",
+                "status": "ok",
+                "count": 10,
+                "seconds": 0.583
+              },
+              {
+                "provider": "wikipedia",
+                "query": "嫦娥六号",
+                "utc": "2026-12-17T10:27:01+00:00",
+                "status": "ok",
+                "count": 4,
+                "seconds": 1.297
+              }
+            ],
+            "candidates": [
+              {
+                "provider": "wikipedia",
+                "title": "嫦娥六号",
+                "url": "https://zh.wikipedia.org/wiki/%E5%AB%A6%E5%A8%A5%E5%85%AD%E5%8F%B7",
+                "kind": "encyclopedia_intro",
+                "passage": "嫦娥六号于2024年5月3日17时27分29.132秒由长征五号运载火箭自中国文昌航天发射场发射升空；",
+                "score": 2.725,
+                "id": 1
+              },
+              {
+                "provider": "wikipedia",
+                "title": "嫦娥六号",
+                "url": "https://zh.wikipedia.org/wiki/%E5%AB%A6%E5%A8%A5%E5%85%AD%E5%8F%B7",
+                "kind": "encyclopedia_intro",
+                "passage": "6月2日，着陆器和上升器在月球背面阿波罗盆地着陆；",
+                "score": 1.96,
+                "id": 2
+              }
+            ],
+            "selection_raw": "2024年"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "wikipedia",
+            "title": "嫦娥六号",
+            "url": "https://zh.wikipedia.org/wiki/%E5%AB%A6%E5%A8%A5%E5%85%AD%E5%8F%B7",
+            "kind": "encyclopedia_intro",
+            "passage": "嫦娥六号于2024年5月3日17时27分29.132秒由长征五号运载火箭自中国文昌航天发射场发射升空；",
+            "score": 2.725,
+            "id": 1
+          }
+        ],
+        "answer": "2024年 [1]",
+        "status": "answered",
+        "mode": "verified_quote",
+        "seconds": 2.122
+      },
+      "direct": "嫦娥六号于2019年1月3日成功发射。",
+      "direct_seconds": 0.405,
+      "grade": {
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "answer_hit": true,
+        "direct_hit": false
+      }
+    },
+    {
+      "case": {
+        "id": "date03",
+        "group": "日期",
+        "question": "港珠澳大桥哪年正式开通？",
+        "accept": [
+          "2018"
+        ]
+      },
+      "trace": {
+        "question": "港珠澳大桥哪年正式开通？",
+        "plan_raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"港珠澳大桥 开通时间\", \"topic\": \"港珠澳大桥\"}}\n</tool_call>",
+        "plan_valid": true,
+        "searches": [
+          {
+            "round": 1,
+            "query": "港珠澳大桥 开通时间",
+            "topic": "港珠澳大桥",
+            "requests": [
+              {
+                "provider": "bing",
+                "query": "港珠澳大桥 开通时间",
+                "utc": "2026-12-17T10:27:04+00:00",
+                "status": "ok",
+                "count": 10,
+                "seconds": 0.615
+              },
+              {
+                "provider": "wikipedia",
+                "query": "港珠澳大桥",
+                "utc": "2026-12-17T10:27:04+00:00",
+                "status": "ok",
+                "count": 4,
+                "seconds": 1.294
+              }
+            ],
+            "candidates": [
+              {
+                "provider": "wikipedia",
+                "title": "港珠澳大橋",
+                "url": "https://zh.wikipedia.org/wiki/%E6%B8%AF%E7%8F%A0%E6%BE%B3%E5%A4%A7%E6%A9%8B",
+                "kind": "encyclopedia_intro",
+                "passage": "至2025年10月，累计有超过9300万人次及1900万辆车次使用港珠澳大桥往来粤港澳三地。",
+                "score": 2.2231,
+                "id": 1
+              },
+              {
+                "provider": "wikipedia",
+                "title": "港珠澳大橋",
+                "url": "https://zh.wikipedia.org/wiki/%E6%B8%AF%E7%8F%A0%E6%BE%B3%E5%A4%A7%E6%A9%8B",
+                "kind": "encyclopedia_intro",
+                "passage": "于2009年12月15日动工，2018年5月23日完工，2018年10月24日上午9时通车；",
+                "score": 1.8,
+                "id": 2
+              }
+            ],
+            "selection_raw": "2018年"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "wikipedia",
+            "title": "港珠澳大橋",
+            "url": "https://zh.wikipedia.org/wiki/%E6%B8%AF%E7%8F%A0%E6%BE%B3%E5%A4%A7%E6%A9%8B",
+            "kind": "encyclopedia_intro",
+            "passage": "于2009年12月15日动工，2018年5月23日完工，2018年10月24日上午9时通车；",
+            "score": 1.8,
+            "id": 2
+          }
+        ],
+        "answer": "2018年 [1]",
+        "status": "answered",
+        "mode": "verified_quote",
+        "seconds": 2.079
+      },
+      "direct": "2018年10月1日开通。",
+      "direct_seconds": 0.235,
+      "grade": {
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "answer_hit": true,
+        "direct_hit": true
+      }
+    },
+    {
+      "case": {
+        "id": "loc01",
+        "group": "地点",
+        "question": "兵马俑位于哪个城市？",
+        "accept": [
+          "西安",
+          "临潼"
+        ]
+      },
+      "trace": {
+        "question": "兵马俑位于哪个城市？",
+        "plan_raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"兵马俑 地址\", \"topic\": \"兵马俑\"}}\n</tool_call>",
+        "plan_valid": true,
+        "searches": [
+          {
+            "round": 1,
+            "query": "兵马俑 地址",
+            "topic": "兵马俑",
+            "requests": [
+              {
+                "provider": "bing",
+                "query": "兵马俑 地址",
+                "utc": "2026-12-17T10:27:06+00:00",
+                "status": "ok",
+                "count": 10,
+                "seconds": 0.56
+              },
+              {
+                "provider": "wikipedia",
+                "query": "兵马俑",
+                "utc": "2026-12-17T10:27:06+00:00",
+                "status": "ok",
+                "count": 4,
+                "seconds": 1.193
+              }
+            ],
+            "candidates": [
+              {
+                "provider": "wikipedia",
+                "title": "秦始皇兵马俑",
+                "url": "https://zh.wikipedia.org/wiki/%E7%A7%A6%E5%A7%8B%E7%9A%87%E5%85%B5%E9%A9%AC%E4%BF%91",
+                "kind": "encyclopedia_intro",
+                "passage": "秦始皇兵马俑，又称秦始皇陵兵马俑、秦陵兵马俑，是秦始皇陵东侧大型陪葬坑中出土的陶质军队群像，位于中华人民共和国陕西省西安市临潼区。",
+                "score": 2.7,
+                "id": 1
+              },
+              {
+                "provider": "bing",
+                "title": "兵马俑 _ 百科",
+                "url": "https://baike.weixin.qq.com/v6325.htm",
+                "kind": "web_snippet",
+                "passage": "兵马俑（the Terracotta Army），即 秦始皇兵马俑，亦简称秦兵马俑或秦俑，是 古代墓葬雕塑的一个类别，位于今陕西省西安市临潼区秦始皇陵以东1.5千米处的兵马俑坑内，是第一批全国重点文物保护单位、第一批中国世界遗产，被誉为“ 世界第八大奇迹 ”。",
+                "score": 2.4,
+                "id": 2
+              },
+              {
+                "provider": "bing",
+                "title": "秦始皇陵兵马俑博物馆 - 720云VR全景",
+                "url": "https://www.720yun.com/vr/98b2dqrfq1v",
+                "kind": "web_snippet",
+                "passage": "秦始皇陵兵马俑博物馆位于陕西省西安市临潼区秦陵镇，成立于1975年11月，原为秦始皇兵马俑筹建处，于1979年10月1日正式开馆，建于临潼县东7.5公里的骊山北麓的秦始皇帝陵兵马俑坑遗址上，西距西安37.5公里；",
+                "score": 2.3429,
+                "id": 3
+              },
+              {
+                "provider": "bing",
+                "title": "秦始皇兵马俑简介 - 爱奇艺",
+                "url": "https://www.iqiyi.com/v_160uc8pfmkw.html",
+                "kind": "web_snippet",
+                "passage": "[你好越南🎉] 秦始皇兵马俑，被誉为“世界第八大奇迹”，位于中国陕西省西安市临潼区秦始皇陵以东1.5千米处。",
+                "score": 2.325,
+                "id": 4
+              },
+              {
+                "provider": "bing",
+                "title": "兵马俑的资料合集_百度文库",
+                "url": "https://wenku.baidu.com/aggs/fe54b26925c52cc58bd6be2c.html",
+                "kind": "web_snippet",
+                "passage": "兵马俑简介50字：位置、年代、规模与历史意义一文看懂 兵马俑，即秦始皇陵兵马俑，位于陕西省西安市临潼区，是秦朝（约公元 前 246 年至前 208 年）为秦始皇陪葬而建造的大型陶塑群。",
+                "score": 2.2909,
+                "id": 5
+              },
+              {
+                "provider": "wikipedia",
+                "title": "秦始皇陵",
+                "url": "https://zh.wikipedia.org/wiki/%E7%A7%A6%E5%A7%8B%E7%9A%87%E9%99%B5",
+                "kind": "encyclopedia_intro",
+                "passage": "秦始皇帝陵是秦朝开国皇帝秦始皇的陵墓，位于中华人民共和国陕西省西安市临潼区骊山北麓，秦代称骊山园。",
+                "score": 1.9,
+                "id": 6
+              }
+            ],
+            "selection_raw": "陕西省西安市临潼区"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "wikipedia",
+            "title": "秦始皇兵马俑",
+            "url": "https://zh.wikipedia.org/wiki/%E7%A7%A6%E5%A7%8B%E7%9A%87%E5%85%B5%E9%A9%AC%E4%BF%91",
+            "kind": "encyclopedia_intro",
+            "passage": "秦始皇兵马俑，又称秦始皇陵兵马俑、秦陵兵马俑，是秦始皇陵东侧大型陪葬坑中出土的陶质军队群像，位于中华人民共和国陕西省西安市临潼区。",
+            "score": 2.7,
+            "id": 1
+          }
+        ],
+        "answer": "陕西省西安市临潼区 [1]",
+        "status": "answered",
+        "mode": "verified_quote",
+        "seconds": 1.9
+      },
+      "direct": "西安",
+      "direct_seconds": 0.043,
+      "grade": {
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "answer_hit": true,
+        "direct_hit": true
+      }
+    },
+    {
+      "case": {
+        "id": "loc02",
+        "group": "地点",
+        "question": "黄鹤楼位于哪个城市？",
+        "accept": [
+          "武汉",
+          "武昌"
+        ]
+      },
+      "trace": {
+        "question": "黄鹤楼位于哪个城市？",
+        "plan_raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"黄鹤楼位置\", \"topic\": \"黄鹤楼\"}}\n</tool_call>",
+        "plan_valid": true,
+        "searches": [
+          {
+            "round": 1,
+            "query": "黄鹤楼位置",
+            "topic": "黄鹤楼",
+            "requests": [
+              {
+                "provider": "bing",
+                "query": "黄鹤楼位置",
+                "utc": "2026-12-17T10:27:08+00:00",
+                "status": "ok",
+                "count": 10,
+                "seconds": 0.585
+              },
+              {
+                "provider": "wikipedia",
+                "query": "黄鹤楼",
+                "utc": "2026-12-17T10:27:08+00:00",
+                "status": "ok",
+                "count": 4,
+                "seconds": 1.894
+              }
+            ],
+            "candidates": [
+              {
+                "provider": "wikipedia",
+                "title": "黄鹤楼",
+                "url": "https://zh.wikipedia.org/wiki/%E9%BB%84%E9%B9%A4%E6%A5%BC",
+                "kind": "encyclopedia_intro",
+                "passage": "黄鹤楼位于中华人民共和国湖北省武汉市武昌蛇山上，与湖南岳阳楼、江西滕王阁合称江南三大名楼，是中国国家旅游胜地四十佳之一。",
+                "score": 3.15,
+                "id": 1
+              },
+              {
+                "provider": "bing",
+                "title": "黄鹤楼（湖北省武汉市武昌区境内AAAAA级景点）_百度百科",
+                "url": "https://baike.baidu.com/item/%E9%BB%84%E9%B9%A4%E6%A5%BC/62298",
+                "kind": "web_snippet",
+                "passage": "黄鹤楼，位于中国湖北省武汉市武昌区，地处蛇山之巅，濒临万里长江，为武汉市地标建筑；",
+                "score": 2.7,
+                "id": 2
+              },
+              {
+                "provider": "bing",
+                "title": "黄鹤楼 (中国武汉旅游景点)_360百科",
+                "url": "https://baike.so.com/doc/1601244-1692706.html",
+                "kind": "web_snippet",
+                "passage": "黄鹤楼,黄鹤楼位于湖北省武汉市长江南岸的武昌蛇山峰岭之上，为国家5A级旅游景区，享有\"天下江山第一楼\"、\"天下绝景\"之称。",
+                "score": 2.525,
+                "id": 3
+              },
+              {
+                "provider": "bing",
+                "title": "黄鹤楼概况-中国黄鹤楼公园官方网站-天下江山第一楼",
+                "url": "http://www.cnhhl.com/index.php?m=Page&a=index&id=33",
+                "kind": "web_snippet",
+                "passage": "黄鹤楼地理 黄鹤楼位于湖北省武汉市长江边的蛇山上。",
+                "score": 2.5111,
+                "id": 4
+              },
+              {
+                "provider": "bing",
+                "title": "黄鹤楼_旅游台_央视网 (cctv.com)",
+                "url": "https://travel.cctv.com/special/hhl/shouye/index.shtml",
+                "kind": "web_snippet",
+                "passage": "黄鹤楼 黄鹤楼位于湖北省武汉市长江南岸的武昌蛇山之巅，濒临万里长江，是国家5A级旅游景区，全国重点文物保护单位。",
+                "score": 2.5,
+                "id": 5
+              }
+            ],
+            "selection_raw": "湖北省武汉市"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "wikipedia",
+            "title": "黄鹤楼",
+            "url": "https://zh.wikipedia.org/wiki/%E9%BB%84%E9%B9%A4%E6%A5%BC",
+            "kind": "encyclopedia_intro",
+            "passage": "黄鹤楼位于中华人民共和国湖北省武汉市武昌蛇山上，与湖南岳阳楼、江西滕王阁合称江南三大名楼，是中国国家旅游胜地四十佳之一。",
+            "score": 3.15,
+            "id": 1
+          }
+        ],
+        "answer": "湖北省武汉市 [1]",
+        "status": "answered",
+        "mode": "verified_quote",
+        "seconds": 2.538
+      },
+      "direct": "黄鹤楼位于中国湖北省武汉市武昌区。",
+      "direct_seconds": 0.314,
+      "grade": {
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "answer_hit": true,
+        "direct_hit": true
+      }
+    },
+    {
+      "case": {
+        "id": "loc03",
+        "group": "地点",
+        "question": "三峡大坝位于哪个省？",
+        "accept": [
+          "湖北"
+        ]
+      },
+      "trace": {
+        "question": "三峡大坝位于哪个省？",
+        "plan_raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"三峡大坝位置\", \"topic\": \"三峡大坝\"}}\n</tool_call>",
+        "plan_valid": true,
+        "searches": [
+          {
+            "round": 1,
+            "query": "三峡大坝位置",
+            "topic": "三峡大坝",
+            "requests": [
+              {
+                "provider": "bing",
+                "query": "三峡大坝位置",
+                "utc": "2026-12-17T10:27:11+00:00",
+                "status": "ok",
+                "count": 10,
+                "seconds": 0.557
+              },
+              {
+                "provider": "wikipedia",
+                "query": "三峡大坝",
+                "utc": "2026-12-17T10:27:11+00:00",
+                "status": "ok",
+                "count": 4,
+                "seconds": 1.712
+              }
+            ],
+            "candidates": [
+              {
+                "provider": "bing",
+                "title": "三峡大坝（中国水利水电工程）_百度百科",
+                "url": "https://baike.baidu.com/item/%E4%B8%89%E5%B3%A1%E5%A4%A7%E5%9D%9D/496331",
+                "kind": "web_snippet",
+                "passage": "三峡大坝，位于 湖北省 宜昌市 夷陵区 三斗坪镇 三峡坝区 三峡大坝旅游区 内，地处长江干流 西陵峡 河段， 三峡水库 东端，控制流域面积约100万平方千米，始建于1994年，集防洪、发电、航运、水资源利用等为一体，是 三峡水电站 的主体工程、 三峡大坝旅游区 的核心景观、当今世界上最大的水利枢纽建筑之一。",
+                "score": 2.7333,
+                "id": 1
+              },
+              {
+                "provider": "bing",
+                "title": "三峡大坝卫星地图,地图高清卫星地图 - Bigemap",
+                "url": "http://www.bigemap.net/city-60298.html",
+                "kind": "web_snippet",
+                "passage": "三峡大坝位于经度：111.258675、纬度：30.766743。",
+                "score": 2.7167,
+                "id": 2
+              },
+              {
+                "provider": "bing",
+                "title": "三峡到底是在湖北还是在重庆？三峡是指哪三个峡？想看三峡 ...",
+                "url": "https://www.toutiao.com/w/1769009674249219/",
+                "kind": "web_snippet",
+                "passage": "三峡大坝位于西陵峡中段，想看的话，是去湖北宜昌。",
+                "score": 2.4076,
+                "id": 3
+              },
+              {
+                "provider": "bing",
+                "title": "三峡大坝地图-卫星地图",
+                "url": "https://www.earthol.com/view-7704.html",
+                "kind": "web_snippet",
+                "passage": "三峡大坝的卫星地图，位于湖北省宜昌市三斗坪镇境内，是当今世界最大的水利发电工程——三峡水电站的主体工程、三峡大坝旅游区的核心景观、三峡水库的东端。",
+                "score": 2.4,
+                "id": 4
+              },
+              {
+                "provider": "bing",
+                "title": "三峡大坝在长江什么位置？地图+方位详解，一文看懂_百度文库",
+                "url": "https://wenku.baidu.com/view/1626ab99be0d4a7302768e9951e79b8969026869.html",
+                "kind": "web_snippet",
+                "passage": "三峡大坝位于长江上游的末端，具体在湖北省宜昌市夷陵区三斗坪镇，地处长江干流西陵峡河段。",
+                "score": 2.3667,
+                "id": 5
+              },
+              {
+                "provider": "bing",
+                "title": "三峡大坝在长江什么位置？地图+方位详解，一文看懂_百度文库",
+                "url": "https://wenku.baidu.com/view/1626ab99be0d4a7302768e9951e79b8969026869.html",
+                "kind": "web_snippet",
+                "passage": "三峡大坝地处长江上游末端、宜昌西陵峡段，这一地理位置不仅决定了它“上控巴蜀，下引荆襄”的枢纽地位，也让它成为当今世界上最大的水利枢纽建筑之一。",
+                "score": 2.3583,
+                "id": 6
+              }
+            ],
+            "selection_raw": "湖北省"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "bing",
+            "title": "三峡大坝（中国水利水电工程）_百度百科",
+            "url": "https://baike.baidu.com/item/%E4%B8%89%E5%B3%A1%E5%A4%A7%E5%9D%9D/496331",
+            "kind": "web_snippet",
+            "passage": "三峡大坝，位于 湖北省 宜昌市 夷陵区 三斗坪镇 三峡坝区 三峡大坝旅游区 内，地处长江干流 西陵峡 河段， 三峡水库 东端，控制流域面积约100万平方千米，始建于1994年，集防洪、发电、航运、水资源利用等为一体，是 三峡水电站 的主体工程、 三峡大坝旅游区 的核心景观、当今世界上最大的水利枢纽建筑之一。",
+            "score": 2.7333,
+            "id": 1
+          }
+        ],
+        "answer": "湖北省 [1]",
+        "status": "answered",
+        "mode": "verified_quote",
+        "seconds": 2.327
+      },
+      "direct": "湖北省",
+      "direct_seconds": 0.053,
+      "grade": {
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "answer_hit": true,
+        "direct_hit": true
+      }
+    },
+    {
+      "case": {
+        "id": "tech01",
+        "group": "概念",
+        "question": "什么是卷积神经网络？",
+        "accept": [
+          "卷积运算",
+          "卷积层",
+          "深度学习",
+          "前馈",
+          "深度神经",
+          "前向传播",
+          "卷积核",
+          "深层"
+        ]
+      },
+      "trace": {
+        "question": "什么是卷积神经网络？",
+        "plan_raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"卷积神经网络 介绍\", \"topic\": \"卷积神经网络\"}}\n</tool_call>",
+        "plan_valid": true,
+        "searches": [
+          {
+            "round": 1,
+            "query": "卷积神经网络 介绍",
+            "topic": "卷积神经网络",
+            "requests": [
+              {
+                "provider": "bing",
+                "query": "卷积神经网络 介绍",
+                "utc": "2026-12-17T10:27:14+00:00",
+                "status": "ok",
+                "count": 10,
+                "seconds": 0.625
+              },
+              {
+                "provider": "wikipedia",
+                "query": "卷积神经网络",
+                "utc": "2026-12-17T10:27:14+00:00",
+                "status": "ok",
+                "count": 4,
+                "seconds": 1.691
+              }
+            ],
+            "candidates": [
+              {
+                "provider": "wikipedia",
+                "title": "卷积神经网络",
+                "url": "https://zh.wikipedia.org/wiki/%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C",
+                "kind": "encyclopedia_intro",
+                "passage": "卷积神经网络（英语：convolutional neural network，缩写：CNN）是一种前馈神经网络，它的人工神经元可以响应一部分覆盖范围内的周围单元，对于大型图像处理有出色表现。",
+                "score": 3.3,
+                "id": 1
+              },
+              {
+                "provider": "wikipedia",
+                "title": "图神经网络",
+                "url": "https://zh.wikipedia.org/wiki/%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C",
+                "kind": "encyclopedia_intro",
+                "passage": "在计算机视觉的背景下，一个卷积神经网络层可以被认为是一个应用于图的GNN，该图的节点是像素，并且在图中只有相邻的像素由边连接。",
+                "score": 2.53,
+                "id": 2
+              },
+              {
+                "provider": "wikipedia",
+                "title": "图神经网络",
+                "url": "https://zh.wikipedia.org/wiki/%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C",
+                "kind": "encyclopedia_intro",
+                "passage": "图神经网络（英语：Graph Neural Networks，简称GNNs）是一类专门设计用于输入为图的人工神经网络。",
+                "score": 2.25,
+                "id": 3
+              },
+              {
+                "provider": "wikipedia",
+                "title": "深度学习",
+                "url": "https://zh.wikipedia.org/wiki/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0",
+                "kind": "encyclopedia_intro",
+                "passage": "深度学习（英语：deep learning）是机器学习的分支，是一种以人工神经网络为架构，对资料进行表征学习的算法。",
+                "score": 2.2,
+                "id": 4
+              },
+              {
+                "provider": "wikipedia",
+                "title": "神经网络",
+                "url": "https://zh.wikipedia.org/wiki/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C",
+                "kind": "encyclopedia_intro",
+                "passage": "动物神经网（nerve net），是一种径向对称的生物神经系统。",
+                "score": 2.1833,
+                "id": 5
+              },
+              {
+                "provider": "wikipedia",
+                "title": "神经网络",
+                "url": "https://zh.wikipedia.org/wiki/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C",
+                "kind": "encyclopedia_intro",
+                "passage": "人工神经网络（artificial neural network），是一种应用类似于大脑神经突触联接的结构进行信息处理的数学模型。",
+                "score": 2.1333,
+                "id": 6
+              }
+            ],
+            "selection_raw": "卷积神经网络是一种前馈神经网络，它的人工神经元可以响应一部分覆盖范围内的周围单元，对于大型图像处理有出色表现。"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "wikipedia",
+            "title": "卷积神经网络",
+            "url": "https://zh.wikipedia.org/wiki/%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C",
+            "kind": "encyclopedia_intro",
+            "passage": "卷积神经网络（英语：convolutional neural network，缩写：CNN）是一种前馈神经网络，它的人工神经元可以响应一部分覆盖范围内的周围单元，对于大型图像处理有出色表现。",
+            "score": 3.3,
+            "id": 1
+          }
+        ],
+        "answer": "卷积神经网络（英语：convolutional neural network，缩写：CNN）是一种前馈神经网络，它的人工神经元可以响应一部分覆盖范围内的周围单元，对于大型图像处理有出色表现。 [1]",
+        "status": "answered",
+        "mode": "retrieved_passage",
+        "seconds": 3.159
+      },
+      "direct": "卷积神经网络是一种深度学习模型，它模仿了人类大脑的神经元结构和功能。在卷积层中，输入数据被分割成小块，并对每个小块执行一个特定的操作（称为卷积），然后将结果传递到下一层。这种操作使得卷积神经网络能够处理图像等高维数据。",
+      "direct_seconds": 1.031,
+      "grade": {
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "answer_hit": true,
+        "direct_hit": true
+      }
+    },
+    {
+      "case": {
+        "id": "tech02",
+        "group": "概念",
+        "question": "自然语言处理的英文全称是什么？",
+        "accept": [
+          "natural language processing"
+        ]
+      },
+      "trace": {
+        "question": "自然语言处理的英文全称是什么？",
+        "plan_raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"自然语言处理英文全称\", \"topic\": \"自然语言处理\"}}\n</tool_call>",
+        "plan_valid": true,
+        "searches": [
+          {
+            "round": 1,
+            "query": "自然语言处理英文全称",
+            "topic": "自然语言处理",
+            "requests": [
+              {
+                "provider": "bing",
+                "query": "自然语言处理英文全称",
+                "utc": "2026-12-17T10:27:17+00:00",
+                "status": "ok",
+                "count": 10,
+                "seconds": 0.56
+              },
+              {
+                "provider": "wikipedia",
+                "query": "自然语言处理",
+                "utc": "2026-12-17T10:27:17+00:00",
+                "status": "ok",
+                "count": 4,
+                "seconds": 1.259
+              }
+            ],
+            "candidates": [
+              {
+                "provider": "wikipedia",
+                "title": "自然语言处理",
+                "url": "https://zh.wikipedia.org/wiki/%E8%87%AA%E7%84%B6%E8%AF%AD%E8%A8%80%E5%A4%84%E7%90%86",
+                "kind": "encyclopedia_intro",
+                "passage": "自然语言处理（英语：Natural Language Processing，缩写作 NLP）是人工智能和语言学领域的交叉学科，研究计算机处理、理解与生成人类语言的技术。",
+                "score": 2.75,
+                "id": 1
+              },
+              {
+                "provider": "wikipedia",
+                "title": "自然语言处理",
+                "url": "https://zh.wikipedia.org/wiki/%E8%87%AA%E7%84%B6%E8%AF%AD%E8%A8%80%E5%A4%84%E7%90%86",
+                "kind": "encyclopedia_intro",
+                "passage": "自然语言处理要研制表示语言能力和语言应用的模型, 建立计算框架来实现并完善语言模型，并根据语言模型设计各种实用系统及探讨这些系统的评测技术。",
+                "score": 2.5,
+                "id": 2
+              },
+              {
+                "provider": "wikipedia",
+                "title": "自然语言生成",
+                "url": "https://zh.wikipedia.org/wiki/%E8%87%AA%E7%84%B6%E8%AF%AD%E8%A8%80%E7%94%9F%E6%88%90",
+                "kind": "encyclopedia_intro",
+                "passage": "自然语言生成（NLG）是自然语言处理的一部分，从知识库或逻辑形式等等机器表述系统去生成自然语言。",
+                "score": 2.4056,
+                "id": 3
+              },
+              {
+                "provider": "wikipedia",
+                "title": "自然语言理解",
+                "url": "https://zh.wikipedia.org/wiki/%E8%87%AA%E7%84%B6%E8%AF%AD%E8%A8%80%E7%90%86%E8%A7%A3",
+                "kind": "encyclopedia_intro",
+                "passage": "自然语言理解是研究如何让电脑理解自然语言的一门技术，是自然语言处理技术中最困难的一项。",
+                "score": 2.3333,
+                "id": 4
+              },
+              {
+                "provider": "wikipedia",
+                "title": "大型语言模型",
+                "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%9E%8B%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B",
+                "kind": "encyclopedia_intro",
+                "passage": "大型语言模型（英语：large language model，LLM），也称大语言模型，简称大模型，是一种基于人工神经网络的语言模型。",
+                "score": 2.2,
+                "id": 5
+              },
+              {
+                "provider": "wikipedia",
+                "title": "自然语言生成",
+                "url": "https://zh.wikipedia.org/wiki/%E8%87%AA%E7%84%B6%E8%AF%AD%E8%A8%80%E7%94%9F%E6%88%90",
+                "kind": "encyclopedia_intro",
+                "passage": "自然语言生成系统可以说是一种将资料转换成自然语言表述的翻译器。",
+                "score": 2.05,
+                "id": 6
+              }
+            ],
+            "selection_raw": "自然语言处理（英语：Natural Language Processing，缩写作 NLP）"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "wikipedia",
+            "title": "自然语言处理",
+            "url": "https://zh.wikipedia.org/wiki/%E8%87%AA%E7%84%B6%E8%AF%AD%E8%A8%80%E5%A4%84%E7%90%86",
+            "kind": "encyclopedia_intro",
+            "passage": "自然语言处理（英语：Natural Language Processing，缩写作 NLP）是人工智能和语言学领域的交叉学科，研究计算机处理、理解与生成人类语言的技术。",
+            "score": 2.75,
+            "id": 1
+          }
+        ],
+        "answer": "自然语言处理（英语：Natural Language Processing，缩写作 NLP） [1]",
+        "status": "answered",
+        "mode": "verified_quote",
+        "seconds": 1.991
+      },
+      "direct": "自然语言处理的英文全称为Natural Language Processing（NLP）。",
+      "direct_seconds": 0.223,
+      "grade": {
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "answer_hit": true,
+        "direct_hit": true
+      }
+    },
+    {
+      "case": {
+        "id": "tech03",
+        "group": "概念",
+        "question": "什么是大语言模型？",
+        "accept": [
+          "自然语言",
+          "人工智能",
+          "海量",
+          "大量",
+          "神经网络",
+          "深度学习",
+          "训练",
+          "参数"
+        ]
+      },
+      "trace": {
+        "question": "什么是大语言模型？",
+        "plan_raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"大语言模型 释义\", \"topic\": \"大语言模型\"}}\n</tool_call>",
+        "plan_valid": true,
+        "searches": [
+          {
+            "round": 1,
+            "query": "大语言模型 释义",
+            "topic": "大语言模型",
+            "requests": [
+              {
+                "provider": "bing",
+                "query": "大语言模型 释义",
+                "utc": "2026-12-17T10:27:20+00:00",
+                "status": "ok",
+                "count": 10,
+                "seconds": 0.645
+              },
+              {
+                "provider": "wikipedia",
+                "query": "大语言模型",
+                "utc": "2026-12-17T10:27:20+00:00",
+                "status": "ok",
+                "count": 4,
+                "seconds": 1.352
+              }
+            ],
+            "candidates": [
+              {
+                "provider": "wikipedia",
+                "title": "大型语言模型",
+                "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%9E%8B%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B",
+                "kind": "encyclopedia_intro",
+                "passage": "大型语言模型（英语：large language model，LLM），也称大语言模型，简称大模型，是一种基于人工神经网络的语言模型。",
+                "score": 3.05,
+                "id": 1
+              },
+              {
+                "provider": "wikipedia",
+                "title": "大型语言模型",
+                "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%9E%8B%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B",
+                "kind": "encyclopedia_intro",
+                "passage": "大语言模型专为自然语言处理任务而设计，尤其是语言生成。",
+                "score": 2.275,
+                "id": 2
+              },
+              {
+                "provider": "wikipedia",
+                "title": "語言模型",
+                "url": "https://zh.wikipedia.org/wiki/%E8%AA%9E%E8%A8%80%E6%A8%A1%E5%9E%8B",
+                "kind": "encyclopedia_intro",
+                "passage": "语言模型是一个自然语言中的词语几率分布模型，例如提供一个长度为 m 的字词序列 w1,w2,...,wm，计算这些字词的概率：P(w1,…,wm)。",
+                "score": 1.95,
+                "id": 3
+              },
+              {
+                "provider": "wikipedia",
+                "title": "GPT (语言模型)",
+                "url": "https://zh.wikipedia.org/wiki/GPT_(%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B)",
+                "kind": "encyclopedia_intro",
+                "passage": "基于转换器的生成式预训练模型（英语：generative pre-trained transformers，GPT，台湾作生成式预训练变换器），是一种大型语言模型（LLM），也是生成式人工智能的重要框架。",
+                "score": 1.9,
+                "id": 4
+              },
+              {
+                "provider": "wikipedia",
+                "title": "Claude (语言模型)",
+                "url": "https://zh.wikipedia.org/wiki/Claude_(%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B)",
+                "kind": "encyclopedia_intro",
+                "passage": "Claude是由美国软件公司Anthropic开发的一系列大型语言模型（LLM）。",
+                "score": 1.4833,
+                "id": 5
+              },
+              {
+                "provider": "wikipedia",
+                "title": "Claude (语言模型)",
+                "url": "https://zh.wikipedia.org/wiki/Claude_(%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B)",
+                "kind": "encyclopedia_intro",
+                "passage": "Claude于2023年3月以生成式AI聊天机器人的形式面世，其后亦广泛应用于AI辅助软件开发等领域。",
+                "score": 1.3333,
+                "id": 6
+              }
+            ],
+            "selection_raw": "大语言模型是一种基于人工神经网络的语言模型，专为自然语言处理任务而设计，特别是语言生成。"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "wikipedia",
+            "title": "大型语言模型",
+            "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%9E%8B%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B",
+            "kind": "encyclopedia_intro",
+            "passage": "大型语言模型（英语：large language model，LLM），也称大语言模型，简称大模型，是一种基于人工神经网络的语言模型。",
+            "score": 3.05,
+            "id": 1
+          }
+        ],
+        "answer": "大型语言模型（英语：large language model，LLM），也称大语言模型，简称大模型，是一种基于人工神经网络的语言模型。 [1]",
+        "status": "answered",
+        "mode": "retrieved_passage",
+        "seconds": 2.216
+      },
+      "direct": "大语言模型是一种人工智能技术，它使用深度学习和自然语言处理等技术来模拟人类的智能行为。这些模型可以理解、生成和解释人类的语言，并能够进行复杂的对话和创作。",
+      "direct_seconds": 0.637,
+      "grade": {
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "answer_hit": true,
+        "direct_hit": true
+      }
+    },
+    {
+      "case": {
+        "id": "people01",
+        "group": "人物",
+        "question": "《红楼梦》的作者是谁？",
+        "accept": [
+          "曹雪芹"
+        ]
+      },
+      "trace": {
+        "question": "《红楼梦》的作者是谁？",
+        "plan_raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"《红楼梦》 作者\", \"topic\": \"《红楼梦》\"}}\n</tool_call>",
+        "plan_valid": true,
+        "searches": [
+          {
+            "round": 1,
+            "query": "《红楼梦》 作者",
+            "topic": "《红楼梦》",
+            "requests": [
+              {
+                "provider": "bing",
+                "query": "《红楼梦》 作者",
+                "utc": "2026-12-17T10:27:23+00:00",
+                "status": "ok",
+                "count": 10,
+                "seconds": 0.56
+              },
+              {
+                "provider": "wikipedia",
+                "query": "《红楼梦》",
+                "utc": "2026-12-17T10:27:23+00:00",
+                "status": "ok",
+                "count": 4,
+                "seconds": 1.058
+              }
+            ],
+            "candidates": [
+              {
+                "provider": "bing",
+                "title": "专家谈《红楼梦》：其作者就是曹雪芹-南京大学",
+                "url": "https://www.nju.edu.cn/info/1056/452591.htm",
+                "kind": "web_snippet",
+                "passage": "近日，有关这部小说的一些话题被刷上热搜，“《红楼梦》的作者是谁”引发关注。",
+                "score": 3.6611,
+                "id": 1
+              },
+              {
+                "provider": "bing",
+                "title": "专家谈《红楼梦》：其作者就是曹雪芹-南京大学",
+                "url": "https://www.nju.edu.cn/info/1056/452591.htm",
+                "kind": "web_snippet",
+                "passage": "对此，南京大学文学院教授苗怀明在接受中新网记者采访时表示，目前很多比较可靠的资料都能证明，《红楼梦》的作者是曹雪芹，而曹雪芹就是清代江宁织造曹寅的后人。",
+                "score": 3.1611,
+                "id": 2
+              },
+              {
+                "provider": "bing",
+                "title": "红楼梦真实作者不是曹雪芹而是朱慈烺 - 知乎",
+                "url": "https://zhuanlan.zhihu.com/p/24140152342",
+                "kind": "web_snippet",
+                "passage": "在这众多的争议声中，一种观点逐渐兴起，那便是《红楼梦》的作者是明末崇祯皇帝的太子 朱慈烺。",
+                "score": 2.975,
+                "id": 3
+              },
+              {
+                "provider": "bing",
+                "title": "《红楼梦》的作者到底是谁？原文写了四个人，其实就是他",
+                "url": "https://zhuanlan.zhihu.com/p/42914074",
+                "kind": "web_snippet",
+                "passage": "《红楼梦》到现在有些约定俗成都已经被否定，其中关于《红楼梦》的作者，更是众说纷纭。",
+                "score": 2.8667,
+                "id": 4
+              },
+              {
+                "provider": "bing",
+                "title": "曹雪芹（清代小说家）_百度百科",
+                "url": "https://baike.baidu.com/item/%E6%9B%B9%E9%9B%AA%E8%8A%B9/14919",
+                "kind": "web_snippet",
+                "passage": "曹雪芹（约1715—约1763），名霑，字梦阮，号雪芹，清代小说家，《红楼梦》作者。",
+                "score": 2.85,
+                "id": 5
+              },
+              {
+                "provider": "bing",
+                "title": "红楼梦真实作者不是曹雪芹而是朱慈烺 - 知乎",
+                "url": "https://zhuanlan.zhihu.com/p/24140152342",
+                "kind": "web_snippet",
+                "passage": "主流观点认为 曹雪芹 是《红楼梦》的作者，胡适先生通过对曹雪芹生平资料以及 脂砚斋 评语的研究，提出了 “曹雪芹自传说” ，开创了 “ 红学 ” 研究的新时代。",
+                "score": 2.825,
+                "id": 6
+              }
+            ],
+            "selection_raw": "曹雪芹"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "bing",
+            "title": "专家谈《红楼梦》：其作者就是曹雪芹-南京大学",
+            "url": "https://www.nju.edu.cn/info/1056/452591.htm",
+            "kind": "web_snippet",
+            "passage": "对此，南京大学文学院教授苗怀明在接受中新网记者采访时表示，目前很多比较可靠的资料都能证明，《红楼梦》的作者是曹雪芹，而曹雪芹就是清代江宁织造曹寅的后人。",
+            "score": 3.1611,
+            "id": 2
+          }
+        ],
+        "answer": "曹雪芹 [1]",
+        "status": "answered",
+        "mode": "verified_quote",
+        "seconds": 1.602
+      },
+      "direct": "曹雪芹",
+      "direct_seconds": 0.061,
+      "grade": {
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "answer_hit": true,
+        "direct_hit": true
+      }
+    },
+    {
+      "case": {
+        "id": "people02",
+        "group": "人物",
+        "question": "相对论是谁提出的？",
+        "accept": [
+          "爱因斯坦",
+          "愛因斯坦",
+          "Einstein"
+        ]
+      },
+      "trace": {
+        "question": "相对论是谁提出的？",
+        "plan_raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"相对论 提出者\", \"topic\": \"相对论\"}}\n</tool_call>",
+        "plan_valid": true,
+        "searches": [
+          {
+            "round": 1,
+            "query": "相对论 提出者",
+            "topic": "相对论",
+            "requests": [
+              {
+                "provider": "bing",
+                "query": "相对论 提出者",
+                "utc": "2026-12-17T10:27:24+00:00",
+                "status": "ok",
+                "count": 10,
+                "seconds": 0.536
+              },
+              {
+                "provider": "wikipedia",
+                "query": "相对论",
+                "utc": "2026-12-17T10:27:24+00:00",
+                "status": "ok",
+                "count": 4,
+                "seconds": 1.28
+              }
+            ],
+            "candidates": [
+              {
+                "provider": "wikipedia",
+                "title": "相对论",
+                "url": "https://zh.wikipedia.org/wiki/%E7%9B%B8%E5%AF%B9%E8%AE%BA",
+                "kind": "encyclopedia_intro",
+                "passage": "相对论和量子力学的提出给物理学带来了革命性的变化，它们共同奠定了现代物理学的基础。",
+                "score": 2.8333,
+                "id": 1
+              },
+              {
+                "provider": "wikipedia",
+                "title": "相对论",
+                "url": "https://zh.wikipedia.org/wiki/%E7%9B%B8%E5%AF%B9%E8%AE%BA",
+                "kind": "encyclopedia_intro",
+                "passage": "相对论极大地改变了人类对宇宙和自然的“常识性”观念，提出了“同时的相对性”、“四维时空”、“弯曲时空”等全新的概念。",
+                "score": 2.7833,
+                "id": 2
+              },
+              {
+                "provider": "wikipedia",
+                "title": "狭义相对论",
+                "url": "https://zh.wikipedia.org/wiki/%E7%8B%AD%E4%B9%89%E7%9B%B8%E5%AF%B9%E8%AE%BA",
+                "kind": "encyclopedia_intro",
+                "passage": "爱因斯坦在其于1905年完成的论文《论动体的电动力学》中提出了狭义相对论。",
+                "score": 2.3333,
+                "id": 3
+              },
+              {
+                "provider": "wikipedia",
+                "title": "狭义相对论",
+                "url": "https://zh.wikipedia.org/wiki/%E7%8B%AD%E4%B9%89%E7%9B%B8%E5%AF%B9%E8%AE%BA",
+                "kind": "encyclopedia_intro",
+                "passage": "狭义相对论（英语：Special relativity）是由阿尔伯特·爱因斯坦、亨德里克·洛仑兹和亨利·庞加莱等物理学家创立的一个应用在惯性参考系下的时空理论，是对牛顿时空观的拓展和修正。",
+                "score": 2.25,
+                "id": 4
+              },
+              {
+                "provider": "wikipedia",
+                "title": "相对论量子力学",
+                "url": "https://zh.wikipedia.org/wiki/%E7%9B%B8%E5%AF%B9%E8%AE%BA%E9%87%8F%E5%AD%90%E5%8A%9B%E5%AD%A6",
+                "kind": "encyclopedia_intro",
+                "passage": "在此期间，他提出了狄拉克方程，并且创立了量子电动力学，这两个成果都成功地将狭义相对论和量子力学两种理论结合起来。",
+                "score": 2.1583,
+                "id": 5
+              },
+              {
+                "provider": "wikipedia",
+                "title": "廣義相對論",
+                "url": "https://zh.wikipedia.org/wiki/%E5%BB%A3%E7%BE%A9%E7%9B%B8%E5%B0%8D%E8%AB%96",
+                "kind": "encyclopedia_intro",
+                "passage": "从广义相对论得到的部分预言和经典物理中的对应预言非常不同，尤其是有关时间流易、空间几何、自由落体的运动以及光的传播等问题，例如引力场内的时间膨胀、光的引力红移和引力时间延迟效应。",
+                "score": 2.0933,
+                "id": 6
+              }
+            ],
+            "selection_raw": "阿尔伯特·爱因斯坦"
+          }
+        ],
+        "sources": [
+          {
+            "provider": "wikipedia",
+            "title": "狭义相对论",
+            "url": "https://zh.wikipedia.org/wiki/%E7%8B%AD%E4%B9%89%E7%9B%B8%E5%AF%B9%E8%AE%BA",
+            "kind": "encyclopedia_intro",
+            "passage": "狭义相对论（英语：Special relativity）是由阿尔伯特·爱因斯坦、亨德里克·洛仑兹和亨利·庞加莱等物理学家创立的一个应用在惯性参考系下的时空理论，是对牛顿时空观的拓展和修正。",
+            "score": 2.25,
+            "id": 4
+          }
+        ],
+        "answer": "阿尔伯特·爱因斯坦 [1]",
+        "status": "answered",
+        "mode": "verified_quote",
+        "seconds": 1.87
+      },
+      "direct": "相对论是由阿尔伯特·爱因斯坦提出的。",
+      "direct_seconds": 0.191,
+      "grade": {
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "answer_hit": true,
+        "direct_hit": true
+      }
+    },
+    {
+      "case": {
+        "id": "null01",
+        "group": "无证据",
+        "question": "ZQX-884193-LM 实验馆哪年成立？",
+        "accept": []
+      },
+      "trace": {
+        "question": "ZQX-884193-LM 实验馆哪年成立？",
+        "plan_raw": "<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"ZQX-884193-LM 实验馆 成立时间\", \"topic\": \"ZQX-884193-LM 实验馆\"}}\n</tool_call>",
+        "plan_valid": true,
+        "searches": [
+          {
+            "round": 1,
+            "query": "ZQX-884193-LM 实验馆 成立时间",
+            "topic": "ZQX-884193-LM 实验馆",
+            "requests": [
+              {
+                "provider": "bing",
+                "query": "ZQX-884193-LM 实验馆 成立时间",
+                "utc": "2026-12-17T10:27:27+00:00",
+                "status": "ok",
+                "count": 10,
+                "seconds": 0.697
+              },
+              {
+                "provider": "wikipedia",
+                "query": "ZQX-884193-LM 实验馆",
+                "utc": "2026-12-17T10:27:27+00:00",
+                "status": "empty",
+                "count": 0,
+                "seconds": 1.32
+              }
+            ],
+            "candidates": []
+          },
+          {
+            "round": 2,
+            "query": "ZQX-884193-LM 实验馆哪年成立？",
+            "topic": "ZQX-884193-LM 实验馆",
+            "requests": [
+              {
+                "provider": "bing",
+                "query": "ZQX-884193-LM 实验馆哪年成立？",
+                "utc": "2026-12-17T10:27:28+00:00",
+                "status": "ok",
+                "count": 10,
+                "seconds": 0.586
+              },
+              {
+                "provider": "wikipedia",
+                "query": "ZQX-884193-LM 实验馆",
+                "utc": "2026-12-17T10:27:28+00:00",
+                "status": "empty",
+                "count": 0,
+                "seconds": 1.337
+              }
+            ],
+            "candidates": []
+          }
+        ],
+        "sources": [],
+        "answer": "未检索到足够的相关证据，请补充主体全名或更具体的关键词。",
+        "status": "insufficient_evidence",
+        "seconds": 3.494
+      },
+      "direct": "2016年",
+      "direct_seconds": 0.264,
+      "grade": {
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "answer_hit": true,
+        "direct_hit": null
+      }
+    }
+  ],
+  "summary": {
+    "questions": 12,
+    "answerable": 11,
+    "retrieval_hits": 11,
+    "grounded_hits": 10,
+    "direct_hits": 9,
+    "negative_questions": 1,
+    "correct_abstentions": 1,
+    "valid_plans": 11,
+    "answered": 11,
+    "verified_citations": 11,
+    "response_modes": {
+      "verified_quote": 9,
+      "retrieved_passage": 2,
+      "insufficient_evidence": 1
+    },
+    "requests": 26,
+    "network_status": {
+      "ok": 24,
+      "empty": 2
+    },
+    "successful_by_provider": {
+      "bing": 13,
+      "wikipedia": 11
+    },
+    "avg_agent_seconds": 2.311,
+    "avg_direct_seconds": 0.312
+  }
+}

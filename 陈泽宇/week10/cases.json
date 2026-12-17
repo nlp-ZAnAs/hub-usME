@@ -1,0 +1,114 @@
+[
+  {
+    "id": "date01",
+    "group": "日期",
+    "question": "北京故宫博物院成立于哪一年？",
+    "accept": [
+      "1925"
+    ]
+  },
+  {
+    "id": "date02",
+    "group": "日期",
+    "question": "嫦娥六号是哪一年发射的？",
+    "accept": [
+      "2024"
+    ]
+  },
+  {
+    "id": "date03",
+    "group": "日期",
+    "question": "港珠澳大桥哪年正式开通？",
+    "accept": [
+      "2018"
+    ]
+  },
+  {
+    "id": "loc01",
+    "group": "地点",
+    "question": "兵马俑位于哪个城市？",
+    "accept": [
+      "西安",
+      "临潼"
+    ]
+  },
+  {
+    "id": "loc02",
+    "group": "地点",
+    "question": "黄鹤楼位于哪个城市？",
+    "accept": [
+      "武汉",
+      "武昌"
+    ]
+  },
+  {
+    "id": "loc03",
+    "group": "地点",
+    "question": "三峡大坝位于哪个省？",
+    "accept": [
+      "湖北"
+    ]
+  },
+  {
+    "id": "tech01",
+    "group": "概念",
+    "question": "什么是卷积神经网络？",
+    "accept": [
+      "卷积运算",
+      "卷积层",
+      "深度学习",
+      "前馈",
+      "深度神经",
+      "前向传播",
+      "卷积核",
+      "深层"
+    ]
+  },
+  {
+    "id": "tech02",
+    "group": "概念",
+    "question": "自然语言处理的英文全称是什么？",
+    "accept": [
+      "natural language processing"
+    ]
+  },
+  {
+    "id": "tech03",
+    "group": "概念",
+    "question": "什么是大语言模型？",
+    "accept": [
+      "自然语言",
+      "人工智能",
+      "海量",
+      "大量",
+      "神经网络",
+      "深度学习",
+      "训练",
+      "参数"
+    ]
+  },
+  {
+    "id": "people01",
+    "group": "人物",
+    "question": "《红楼梦》的作者是谁？",
+    "accept": [
+      "曹雪芹"
+    ]
+  },
+  {
+    "id": "people02",
+    "group": "人物",
+    "question": "相对论是谁提出的？",
+    "accept": [
+      "爱因斯坦",
+      "愛因斯坦",
+      "Einstein"
+    ]
+  },
+  {
+    "id": "null01",
+    "group": "无证据",
+    "question": "ZQX-884193-LM 实验馆哪年成立？",
+    "accept": []
+  }
+]
