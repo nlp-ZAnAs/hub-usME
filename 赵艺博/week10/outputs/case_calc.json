@@ -1,0 +1,35 @@
+{
+  "id": "calc",
+  "query": "帮我算一下 128*7+36",
+  "steps": [
+    {
+      "round": 1,
+      "assistant_raw": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"128*7+36\"}}\n</tool_call><|im_end|>",
+      "tool_calls": [
+        {
+          "name": "calculator",
+          "arguments": {
+            "expression": "128*7+36"
+          }
+        }
+      ],
+      "tool_results": [
+        {
+          "ok": true,
+          "tool": "calculator",
+          "result": {
+            "ok": true,
+            "expression": "128*7+36",
+            "value": 932
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "assistant_raw": "128 × 7 + 36 = 932<|im_end|>",
+      "tool_calls": []
+    }
+  ],
+  "final": "128 × 7 + 36 = 932"
+}

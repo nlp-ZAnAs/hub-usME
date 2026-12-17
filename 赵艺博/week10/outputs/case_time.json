@@ -1,0 +1,33 @@
+{
+  "id": "time",
+  "query": "请用工具查询：现在几点了？",
+  "steps": [
+    {
+      "round": 1,
+      "assistant_raw": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {}}\n</tool_call><|im_end|>",
+      "tool_calls": [
+        {
+          "name": "get_time",
+          "arguments": {}
+        }
+      ],
+      "tool_results": [
+        {
+          "ok": true,
+          "tool": "get_time",
+          "result": {
+            "iso": "2026-12-17T19:02:36",
+            "human": "2026年12月17日 19:02:36",
+            "weekday": "四"
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "assistant_raw": "2026年12月17日 19:02:36。<|im_end|>",
+      "tool_calls": []
+    }
+  ],
+  "final": "2026年12月17日 19:02:36。"
+}
