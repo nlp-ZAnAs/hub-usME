@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>week10 · RAG 知识问答 Agent</title>
+<style>
+  :root{
+    --bg:#070a10; --panel:rgba(17,23,32,.72); --line:rgba(120,160,200,.14);
+    --txt:#dbe6f2; --dim:#7f8ea3; --accent:#5eead4; --accent2:#7dd3fc;
+    --ok:#4ade80; --err:#f87171; --warn:#fbbf24;
+    --mono:ui-monospace,"Cascadia Code","JetBrains Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;color:var(--txt);
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+    background:
+      radial-gradient(900px 520px at 10% -12%,rgba(94,234,212,.10),transparent 60%),
+      radial-gradient(760px 440px at 100% 0%,rgba(125,211,252,.09),transparent 55%),
+      linear-gradient(rgba(120,160,200,.04) 1px,transparent 1px) 0 0/100% 28px,
+      linear-gradient(90deg,rgba(120,160,200,.04) 1px,transparent 1px) 0 0/28px 100%,
+      var(--bg);
+  }
+  header{padding:22px 28px 12px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  h1{font-size:19px;margin:0;letter-spacing:.4px;font-weight:600}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--dim);font-size:12.5px}
+  .chips{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:11.5px;padding:4px 10px;border-radius:999px;color:var(--dim);
+        border:1px solid var(--line);background:rgba(255,255,255,.02)}
+  .chip b{color:var(--txt);font-weight:600}
+  main{display:grid;grid-template-columns:400px 1fr;gap:18px;padding:0 28px 28px}
+  @media (max-width:980px){main{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+         padding:16px;backdrop-filter:blur(10px);align-self:start;position:sticky;top:14px}
+  .panel > label{display:block;font-size:12px;color:var(--dim);margin-bottom:8px}
+
+  .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+  .mode{
+    border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--dim);
+    border-radius:10px;padding:8px 6px;cursor:pointer;font-size:12px;text-align:center;
+    transition:.15s;line-height:1.5
+  }
+  .mode small{display:block;font-size:10px;opacity:.75;margin-top:2px}
+  .mode.on{color:#06211d;font-weight:700;border-color:transparent;
+           background:linear-gradient(135deg,#5eead4,#7dd3fc)}
+  .mode.on small{opacity:.8}
+
+  textarea{width:100%;height:120px;resize:vertical;border-radius:12px;padding:12px;
+    background:rgba(0,0,0,.35);color:var(--txt);border:1px solid var(--line);
+    font-size:13.5px;line-height:1.65;font-family:inherit}
+  textarea:focus{outline:none;border-color:rgba(94,234,212,.45)}
+  .examples{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+  .ex{font-size:11.5px;color:var(--dim);border:1px dashed var(--line);background:none;
+      padding:5px 9px;border-radius:8px;cursor:pointer}
+  .ex:hover{color:var(--accent);border-color:rgba(94,234,212,.4)}
+  .row{display:flex;gap:10px;align-items:center}
+  .hint{font-size:11px;color:var(--dim);line-height:1.7}
+  button.run{margin-left:auto;border:none;border-radius:10px;padding:9px 20px;cursor:pointer;
+    font-size:13px;font-weight:600;color:#06211d;
+    background:linear-gradient(135deg,#5eead4,#7dd3fc)}
+  button.run:disabled{opacity:.45;cursor:not-allowed}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+  .stat{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  .stat i{display:block;font-style:normal;font-size:10.5px;color:var(--dim);margin-bottom:3px}
+  .stat b{font-size:15px;font-family:var(--mono);color:var(--accent)}
+
+  .timeline{display:flex;flex-direction:column;gap:12px;min-height:200px}
+  .empty{color:var(--dim);font-size:13px;border:1px dashed var(--line);border-radius:14px;
+         padding:38px;text-align:center;line-height:1.9}
+  .card{border:1px solid var(--line);border-radius:14px;background:var(--panel);
+        padding:13px 15px;animation:in .22s ease-out}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .card.think{border-left:3px solid rgba(125,211,252,.55);color:#9fb0c4;font-size:12.5px;
+              white-space:pre-wrap;line-height:1.7}
+  .card.tool{border-left:3px solid var(--accent)}
+  .card.tool.bad{border-left-color:var(--err)}
+  .card.final{border-color:rgba(94,234,212,.45);
+              background:linear-gradient(180deg,rgba(94,234,212,.07),rgba(18,24,33,.75))}
+  .card.error{border-left:3px solid var(--err);color:#fecaca}
+  .head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .no{width:20px;height:20px;border-radius:6px;background:rgba(94,234,212,.14);color:var(--accent);
+      font-family:var(--mono);font-size:11px;display:grid;place-items:center}
+  .tname{font-family:var(--mono);font-size:12.5px;color:var(--accent2)}
+  .badge{font-size:10.5px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+  .badge.ok{color:var(--ok);border-color:rgba(74,222,128,.35)}
+  .badge.bad{color:var(--err);border-color:rgba(248,113,113,.35)}
+  .spacer{margin-left:auto}
+  pre{margin:6px 0 0;padding:9px 11px;border-radius:9px;background:rgba(0,0,0,.32);
+      border:1px solid rgba(120,160,200,.10);font-family:var(--mono);font-size:11.5px;
+      line-height:1.6;white-space:pre-wrap;word-break:break-word;color:#b7c6d8;
+      max-height:260px;overflow:auto}
+  .label{font-size:10.5px;color:var(--dim);letter-spacing:.6px;margin-top:9px}
+  .final-txt{font-size:13.5px;line-height:1.9;white-space:pre-wrap}
+  .hits{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .hit{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);
+       color:#9fb0c4;background:rgba(125,211,252,.06)}
+  .hit b{color:var(--accent);font-family:var(--mono);font-weight:600;margin-left:5px}
+  .src{font-size:11px;color:var(--dim);margin-top:6px;word-break:break-all;line-height:1.7}
+  .src a{color:var(--accent2);text-decoration:none}
+  .pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);
+         animation:pulse 1s infinite}
+  @keyframes pulse{50%{opacity:.25}}
+</style>
+</head>
+<body>
+<header>
+  <h1>week10 · <span>RAG 知识问答 Agent</span></h1>
+  <div class="sub">本地千问 embedding 检索自己的概念笔记 · 联网走 DeepSeek 网页搜索</div>
+  <div class="chips">
+    <div class="chip">模型 <b id="c-model">—</b></div>
+    <div class="chip">词库 <b id="c-kb">—</b></div>
+    <div class="chip">步数 <b id="c-steps">0 / 6</b></div>
+  </div>
+</header>
+
+<main>
+  <section class="panel">
+    <label>问答模式</label>
+    <div class="modes">
+      <div class="mode on" data-mode="local">本地知识<small>查笔记本</small></div>
+      <div class="mode" data-mode="web">联网搜索<small>查互联网</small></div>
+      <div class="mode" data-mode="auto">自动<small>先本地后联网</small></div>
+    </div>
+
+    <label>问题</label>
+    <textarea id="q"></textarea>
+    <div class="examples" id="ex"></div>
+
+    <div class="row">
+      <span class="hint" id="mode-hint"></span>
+      <button class="run" id="run">提问</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><i>工具调用</i><b id="s-steps">0</b></div>
+      <div class="stat"><i>失败</i><b id="s-err">0</b></div>
+      <div class="stat"><i>总耗时</i><b id="s-ms">—</b></div>
+      <div class="stat"><i>tokens</i><b id="s-tok">—</b></div>
+    </div>
+  </section>
+
+  <section class="timeline" id="tl">
+    <div class="empty">左侧选模式、写问题，点「提问」。<br>
+      能看到：模型决定查什么、检索到哪几条（带相似度）、工具返回了什么、最后的答案与依据。</div>
+  </section>
+</main>
+
+<script>
+const EXAMPLES = {
+  local: [
+    "BiEncoder 和 CrossEncoder 有什么区别？",
+    "Hit@K 和 MRR 分别衡量什么？",
+    "为什么句向量要做 L2 归一化？",
+  ],
+  web: [
+    "DeepSeek 网页搜索 API 现在怎么收费？",
+    "Python 3.13 有什么新特性？",
+  ],
+  auto: [
+    "RAG 和 Agent 有什么区别？",
+    "langchain 最新版本更新了什么？",
+  ],
+};
+const HINTS = {
+  local: "只查本地 82 条笔记；词库里没有就直说没有",
+  web: "只走 DeepSeek 网页搜索，答案带 [序号] 引用",
+  auto: "先查笔记本，没命中才联网（会告诉你是哪一种）",
+};
+
+const $ = (id) => document.getElementById(id);
+const tl = $("tl"), runBtn = $("run"), qEl = $("q");
+let mode = "local", stepCap = 6, pending = new Map();
+
+function esc(s){
+  return (s ?? "").toString().replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+}
+function add(html){
+  const d = document.createElement("div"); d.innerHTML = html;
+  const el = d.firstElementChild; tl.appendChild(el);
+  el.scrollIntoView({block:"nearest",behavior:"smooth"}); return el;
+}
+
+function setMode(m){
+  mode = m;
+  document.querySelectorAll(".mode").forEach(el => el.classList.toggle("on", el.dataset.mode === m));
+  $("mode-hint").textContent = HINTS[m];
+  const box = $("ex"); box.innerHTML = "";
+  EXAMPLES[m].forEach(text => {
+    const b = document.createElement("button");
+    b.className = "ex"; b.textContent = text.length > 18 ? text.slice(0, 18) + "…" : text;
+    b.title = text; b.onclick = () => { qEl.value = text; };
+    box.appendChild(b);
+  });
+  qEl.value = EXAMPLES[m][0];
+}
+
+function reset(){
+  tl.innerHTML = ""; pending.clear();
+  $("s-steps").textContent = "0"; $("s-err").textContent = "0";
+  $("s-ms").textContent = "—"; $("s-tok").textContent = "—";
+  $("c-steps").textContent = "0 / " + stepCap;
+}
+
+function hitsHtml(step){
+  const d = step.data || {};
+  if (Array.isArray(d.hits) && d.hits.length){
+    const chips = d.hits.map(h => `<span class="hit">${esc(h.term)}<b>${(h.score ?? 0).toFixed(2)}</b></span>`).join("");
+    return `<div class="label">检索到的条目（本地词库 ${d.hits.length} 条）</div><div class="hits">${chips}</div>`;
+  }
+  if (Array.isArray(d.items) && d.items.length){
+    const lines = d.items.map((it, i) =>
+      `<div class="src">[${i + 1}] <a href="${esc(it.url)}" target="_blank" rel="noreferrer">${esc(it.title || it.url)}</a>
+       · ${esc(it.site_name || "")} ${esc((it.date || "").slice(0, 10))}</div>`).join("");
+    return `<div class="label">命中的网页</div>${lines}`;
+  }
+  return "";
+}
+
+function onEvent(e){
+  if (e.type === "start"){
+    stepCap = e.max_steps || 6;
+    $("c-model").textContent = e.model || "—";
+    $("c-steps").textContent = "0 / " + stepCap;
+    add(`<div class="card think">模式 <b style="color:var(--accent)">${esc(e.mode)}</b>
+      · 可用工具：<span style="font-family:var(--mono)">${esc(e.tools.join(", "))}</span>
+      · 上限 ${e.max_steps} 步</div>`);
+  }
+  else if (e.type === "thinking"){
+    add(`<div class="card think">💭 ${esc(e.content)}</div>`);
+  }
+  else if (e.type === "tool_start"){
+    $("c-steps").textContent = `${e.step} / ${stepCap}`;
+    $("s-steps").textContent = e.step;
+    const card = add(`<div class="card tool">
+      <div class="head"><span class="no">${e.step}</span>
+        <span class="tname">${esc(e.tool)}</span>
+        <span class="badge" data-role="st"><span class="pulse"></span> 调用中</span>
+        <span class="spacer"></span><span class="badge" data-role="lat">—</span></div>
+      <div class="label">参数</div><pre>${esc(JSON.stringify(e.args, null, 2))}</pre></div>`);
+    pending.set(e.step, card);
+  }
+  else if (e.type === "step"){
+    const s = e.step, card = pending.get(s.step);
+    if (!card) return;
+    card.classList.toggle("bad", !s.ok);
+    const st = card.querySelector('[data-role="st"]');
+    st.className = "badge " + (s.ok ? "ok" : "bad");
+    st.textContent = s.ok ? "成功" : ("失败 · " + (s.error_type || "?"));
+    card.querySelector('[data-role="lat"]').textContent = s.latency_ms + " ms";
+    if (!s.ok) $("s-err").textContent = (+$("s-err").textContent || 0) + 1;
+    const h = hitsHtml(s);
+    const d = document.createElement("div");
+    d.innerHTML = `${h}
+      <div class="label">工具返回（这段就是模型看到的提示词）</div><pre>${esc(s.observation)}</pre>`;
+    while (d.firstElementChild) card.appendChild(d.firstElementChild);
+  }
+  else if (e.type === "final"){
+    add(`<div class="card final"><div class="head"><span class="badge ok">回答</span>
+      ${e.forced ? '<span class="badge">步数用尽 · 强制收尾</span>' : ''}</div>
+      <div class="final-txt">${esc(e.answer)}</div></div>`);
+  }
+  else if (e.type === "overview"){
+    $("s-ms").textContent = e.total_ms + "ms";
+    $("s-tok").textContent = (e.tokens.prompt + e.tokens.completion) || "0";
+  }
+  else if (e.type === "error"){
+    add(`<div class="card error">✗ ${esc(e.message)}</div>`);
+  }
+  else if (e.type === "end"){
+    runBtn.disabled = false; runBtn.textContent = "提问";
+  }
+}
+
+async function go(){
+  const question = qEl.value.trim();
+  if (!question) return;
+  reset();
+  runBtn.disabled = true; runBtn.textContent = "思考中…";
+  try{
+    const resp = await fetch("/run", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({question, mode, max_steps: 6})
+    });
+    if (!resp.ok || !resp.body) throw new Error("HTTP " + resp.status);
+
+    const reader = resp.body.getReader();
+    const dec = new TextDecoder();
+    let buf = "";
+    while (true){
+      const {value, done} = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, {stream: true});
+      let i;
+      while ((i = buf.indexOf("\n\n")) >= 0){
+        const chunk = buf.slice(0, i); buf = buf.slice(i + 2);
+        const line = chunk.split("\n").find(l => l.startsWith("data: "));
+        if (line){ try { onEvent(JSON.parse(line.slice(6))); } catch(_){} }
+      }
+    }
+  }catch(err){
+    add(`<div class="card error">✗ 连接失败：${esc(err.message)}<br>检查 web/server.py 是否在跑。</div>`);
+  }finally{
+    runBtn.disabled = false; runBtn.textContent = "提问";
+  }
+}
+
+document.querySelectorAll(".mode").forEach(el => el.onclick = () => setMode(el.dataset.mode));
+runBtn.onclick = go;
+qEl.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") go(); });
+setMode("local");
+fetch("/health").then(r => r.json()).then(h => {
+  $("c-model").textContent = h.model || "—";
+  $("c-kb").textContent = (h.index && h.index.count ? h.index.count + " 条" : "未建");
+}).catch(()=>{});
+</script>
+</body>
+</html>

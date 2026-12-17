@@ -1,0 +1,8 @@
+# week10 · RAG 知识问答 Agent
+# 只列真正用到的；这台机器上已装好的版本注释在后面
+
+requests>=2.28          # 调 DeepSeek 的 chat/completions 与 /v1/tools/search
+numpy>=1.24             # 向量矩阵与余弦
+torch>=2.1              # 本地 embedding 推理
+transformers>=4.40      # 加载 Qwen3-Embedding-0.6B（不依赖 sentence-transformers）
+jieba>=0.42             # 可选：只在做中文分词实验时用到

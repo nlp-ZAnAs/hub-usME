@@ -1,0 +1,28 @@
+{
+  "_note": "本地知识问答的评测集。gold 用「可接受的术语集合」而不是单一术语：同一个概念在这份语料里可能既有单条定义、又有一组易混辨析，两种都算答对。negatives 是词库里根本没有的问题，用来量阈值判得对不对。",
+  "positives": [
+    {"q": "BiEncoder 和 CrossEncoder 有什么区别", "gold": ["BiEncoder vs CrossEncoder", "BiEncoder（双塔）", "CrossEncoder（交叉）"]},
+    {"q": "RAG 和 Agent 有什么区别", "gold": ["RAG vs Agent", "RAG"]},
+    {"q": "向量库和 FAISS 是不是一回事", "gold": ["FAISS vs 向量数据库", "FAISS", "向量库"]},
+    {"q": "微调的 SFT 是什么意思", "gold": ["SFT（监督微调）"]},
+    {"q": "困惑度 PPL 是什么意思", "gold": ["PPL（困惑度）"]},
+    {"q": "自注意力是怎么算的", "gold": ["自注意力（Self-Attention）"]},
+    {"q": "Hit@K 和 MRR 是什么指标", "gold": ["Hit@K / MRR"]},
+    {"q": "三元组损失怎么训练", "gold": ["triplet_margin_loss"]},
+    {"q": "BERT 的预训练任务是什么", "gold": ["MLM（掩码填空）"]},
+    {"q": "混合专家模型 MoE 是什么", "gold": ["MoE"]},
+    {"q": "工具注册表 Registry 是干什么的", "gold": ["Registry（工具注册表）"]},
+    {"q": "什么是难负样本挖掘", "gold": ["难负样本挖掘"]},
+    {"q": "余弦相似度和内积什么关系", "gold": ["余弦相似度", "Embedding（句向量）"]},
+    {"q": "过拟合是什么现象", "gold": ["过拟合"]},
+    {"q": "位置编码为什么要加", "gold": ["位置编码"]},
+    {"q": "知识图谱适合什么样的查询", "gold": ["知识图谱 / Neo4j / Cypher", "GraphRAG"]}
+  ],
+  "negatives": [
+    "今天深圳天气怎么样",
+    "帮我写一封辞职邮件",
+    "2026年世界杯冠军是谁",
+    "晚饭吃什么好",
+    "苹果手机多少钱"
+  ]
+}
