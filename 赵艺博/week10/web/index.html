@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>投研助手</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:#10151c; --panel:#182029; --line:#2c3848; --text:#eef3f8; --muted:#93a1b3;
+      --accent:#4db6a5; --warn:#e8a54b; --danger:#e36d6d; --ok:#6bcf8e; --radius:14px;
+      --font:"DM Sans","Segoe UI",sans-serif; --display:"Noto Serif SC","Songti SC",serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;font-family:var(--font);color:var(--text);
+      background:radial-gradient(1100px 520px at 8% -8%,#1a3a36 0%,transparent 55%),
+                 radial-gradient(800px 420px at 100% 0%,#1e2c44 0%,transparent 48%),var(--bg)}
+    .wrap{max-width:720px;margin:0 auto;padding:36px 20px 56px}
+    header h1{margin:0;font-family:var(--display);font-size:clamp(2rem,5vw,2.6rem)}
+    header p{margin:12px 0 0;color:var(--muted);font-size:1.05rem;line-height:1.6;max-width:34rem}
+    .status{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:6px 12px;
+      border:1px solid var(--line);border-radius:999px;font-size:.85rem;color:var(--muted);background:rgba(24,32,41,.85)}
+    .status .dot{width:8px;height:8px;border-radius:50%;background:var(--warn)}
+    .status.ready .dot{background:var(--ok)} .status.busy .dot{background:var(--accent);animation:pulse 1s infinite}
+    .status.err .dot{background:var(--danger)} @keyframes pulse{50%{opacity:.35}}
+    .caps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:28px 0 18px}
+    @media (max-width:560px){.caps{grid-template-columns:1fr}}
+    .cap{border:1px solid var(--line);border-radius:12px;padding:14px;background:rgba(24,32,41,.72)}
+    .cap b{display:block;margin-bottom:4px} .cap span{color:var(--muted);font-size:.86rem;line-height:1.45}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+    .chip{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:8px 14px;font-size:.86rem;cursor:pointer}
+    .chip:hover{border-color:var(--accent);color:var(--accent)}
+    .composer{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:14px;display:grid;gap:12px}
+    textarea{width:100%;min-height:110px;resize:vertical;border:none;outline:none;background:transparent;color:var(--text);font:1.05rem/1.55 var(--font)}
+    .actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .hint{color:var(--muted);font-size:.82rem}
+    button.ask{border:none;background:var(--accent);color:#06221e;font-weight:700;font-family:var(--font);border-radius:10px;padding:11px 20px;cursor:pointer}
+    button.ask:disabled{opacity:.45;cursor:not-allowed}
+    .result{margin-top:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:18px;display:none}
+    .result.show{display:block}
+    .result .label{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+    .result .answer{font-size:1.15rem;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+    .used{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}
+    .empty{margin-top:22px;color:var(--muted);text-align:center;padding:26px 12px;border:1px dashed var(--line);border-radius:var(--radius)}
+    .empty.hide{display:none}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>投研助手</h1>
+      <p>可以联网查公司新闻，也能在本课年报库里查数字，顺带做简单计算、看现在几点。</p>
+      <div id="status" class="status"><span class="dot"></span><span id="statusText">正在连接…</span></div>
+    </header>
+    <section class="caps">
+      <div class="cap"><b>联网查新闻</b><span>东方财富公开报道标题与摘要</span></div>
+      <div class="cap"><b>查年报数字</b><span>本课中电科系年报本地检索</span></div>
+      <div class="cap"><b>算一下</b><span>加减乘除等简单算术</span></div>
+      <div class="cap"><b>现在几点</b><span>本机当前时间</span></div>
+    </section>
+    <div class="chips" id="chips"></div>
+    <div class="composer">
+      <textarea id="q" placeholder="例如：海康威视最近有什么新闻？"></textarea>
+      <div class="actions">
+        <span class="hint">联网查询会稍慢，请稍候。</span>
+        <button class="ask" id="runBtn" type="button">发送</button>
+      </div>
+    </div>
+    <div id="empty" class="empty">还没有提问，点上方快捷问题试试。</div>
+    <div id="result" class="result">
+      <div class="label">回答</div>
+      <div class="answer" id="answer"></div>
+      <div class="used" id="used"></div>
+    </div>
+  </div>
+  <script>
+    const samples = [
+      { label: "海康新闻", q: "海康威视最近有什么新闻？请先联网搜索再回答。" },
+      { label: "萤石新闻", q: "萤石网络最近有什么公开报道？请联网查一下。" },
+      { label: "查年报营收", q: "请在年报里查：萤石网络2024年的营业收入大概是多少？" },
+      { label: "帮我算一下", q: "帮我算一下 128*7+36" },
+      { label: "现在几点", q: "请用工具查询：现在几点了？" }
+    ];
+    const TOOL_LABEL = {
+      search_news: "联网新闻",
+      search_report: "年报检索",
+      calculator: "计算器",
+      get_time: "时间查询"
+    };
+    const statusEl=document.getElementById("status"), statusText=document.getElementById("statusText");
+    const qEl=document.getElementById("q"), runBtn=document.getElementById("runBtn");
+    const empty=document.getElementById("empty"), result=document.getElementById("result");
+    const answer=document.getElementById("answer"), used=document.getElementById("used");
+    const chips=document.getElementById("chips");
+    samples.forEach(s=>{
+      const b=document.createElement("button"); b.className="chip"; b.type="button"; b.textContent=s.label;
+      b.onclick=()=>{qEl.value=s.q; qEl.focus()}; chips.appendChild(b);
+    });
+    function setStatus(k,t){statusEl.className="status "+k; statusText.textContent=t}
+    async function refreshMeta(){
+      try{
+        const j=await (await fetch("/api/health")).json();
+        if(!j.ok) return setStatus("err","服务暂不可用");
+        setStatus(j.model_loaded?"ready":"busy", j.model_loaded?"可以提问":"助手准备中…");
+      }catch{ setStatus("err","连不上助手，请先启动本地服务"); }
+    }
+    function collectUsed(steps){
+      const names=[];
+      (steps||[]).forEach(s=>(s.tool_calls||[]).forEach(c=>{
+        const label=TOOL_LABEL[c.name]||c.name; if(!names.includes(label)) names.push(label);
+      }));
+      return names;
+    }
+    function showAnswer(log){
+      empty.classList.add("hide"); result.classList.add("show");
+      answer.textContent=log.final||"暂时没有得到回答，请换个问法试试。";
+      const names=collectUsed(log.steps);
+      used.textContent=names.length?("本次用到："+names.join("、")):"本次直接回答。";
+    }
+    async function ask(){
+      const query=qEl.value.trim(); if(!query) return;
+      runBtn.disabled=true; setStatus("busy","正在处理…");
+      try{
+        const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query})});
+        const j=await r.json();
+        if(!r.ok||!j.ok) throw new Error(j.error||("请求失败 "+r.status));
+        showAnswer(j); setStatus("ready","可以继续提问");
+      }catch(e){
+        empty.classList.add("hide"); result.classList.add("show");
+        answer.textContent="抱歉，这次没能完成。请稍后再试。";
+        used.textContent=String(e.message||e); setStatus("err","处理失败");
+      }finally{ runBtn.disabled=false; refreshMeta(); }
+    }
+    runBtn.onclick=ask;
+    qEl.addEventListener("keydown",e=>{ if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)) ask(); });
+    refreshMeta(); setInterval(refreshMeta,5000);
+  </script>
+</body>
+</html>
