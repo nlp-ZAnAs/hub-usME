@@ -1,0 +1,363 @@
+[
+  {
+    "id": "case1_realtime_news",
+    "title": "实时新闻联网检索（含无工具对照）",
+    "model": "deepseek-flash",
+    "question": "请帮我联网查一下最近关于 DeepSeek 或人工智能大模型的 3 条最新新闻，按条列出标题、来源媒体、发布时间、一句话摘要以及真实原文链接。",
+    "no_tools": {
+      "question": "请帮我联网查一下最近关于 DeepSeek 或人工智能大模型的 3 条最新新闻，按条列出标题、来源媒体、发布时间、一句话摘要以及真实原文链接。",
+      "mode": "no_tools",
+      "steps": [],
+      "final_answer": "抱歉，这个请求我无法按要求完成：我当前处于离线环境，没有任何联网搜索或网页抓取工具可用；同时你的时间点是 2026-12-16，而我掌握的信息远早于此。因此：\n\n**为什么不能勉强作答**\n\n- **链接无法保证真实**：如果仅凭记忆给出“DeepSeek 最新新闻”的 URL，几乎一定是拼凑或臆造的（甚至可能是失效链接或错误页面），这正好违背你“真实原文链接”的要求。\n- **发布时间无法保证**：我无法核实最近几天的发布日期，只能给出过时信息，或编造看起来合理的日期。\n- **标题无法保证**：任何“最新新闻标题”都会是我编的，而不是真实报道。\n\n**建议你通过以下方式自行获取（几分钟内可完成）**\n\n1. 使用 Bing 新闻或 Google News，检索关键词：`DeepSeek`、`DeepSeek 大模型`、`DeepSeek V4`（或其他版本号）、`AI 大模型 发布`，并把时间范围限定为“过去 7 天”。\n2. 直接查看官方渠道的第一手信息：DeepSeek 官网及其官方 X 账号、GitHub、Hugging Face，API 公告页；这类来源能最快确认模型版本、定价和开源情况。\n3. 交叉核对至少两家媒体（例如 Reuters、Bloomberg、机器之心、量子位、36氪等），避免单一来源的标题党或转述失真。\n4. 若需要更全面的行业动态，可添加 `LLM`、`OpenAI`、`Anthropic`、`Gemini`、`开源模型` 等关键词。\n\n**我可以帮的部分**\n\n- 如果你把搜索到的几篇文章标题、来源、时间、正文或链接**粘贴给我**，我可以帮你核验要点是否自洽，改写一句话摘要，并对比各条报道是否其实是同一件事的转发。\n- 如果你把时间范围放宽到我的信息截止之前，我可以基于已知情况介绍 DeepSeek 的模型演进脉络（如 V2、V3、R1 系列的技术路线与影响），并明确标注哪些内容可能已过时。\n- 也可以帮你起草检索计划或整理成新闻追踪表格模板。\n\n你更倾向哪一种？如果方便，把你搜到的原文发来，我立刻整理成你要的五项格式。",
+      "total_ms": 4583,
+      "total_tokens": {
+        "prompt": 142,
+        "completion": 752
+      },
+      "step_count": 0,
+      "error_count": 0
+    },
+    "function_call": {
+      "question": "请帮我联网查一下最近关于 DeepSeek 或人工智能大模型的 3 条最新新闻，按条列出标题、来源媒体、发布时间、一句话摘要以及真实原文链接。",
+      "mode": "function_call",
+      "steps": [
+        {
+          "step": 1,
+          "thought": "",
+          "tool": "search_news",
+          "args": {
+            "query": "DeepSeek",
+            "max_results": 10
+          },
+          "observation": "实时新闻检索完成（来源：Bing News RSS，查询时间：2026-12-16 07:59，共返回 10 条）\n查询词：DeepSeek\n\n[1] [2026-12-16 04:56 | ITBear科技资讯 on MSN] 茶饮巨头5亿元间接入股DeepSeek，蜜雪冰城图什么\n    链接：https://www.msn.cn/zh-cn/money/通用/茶饮巨头5亿元间接入股deepseek-蜜雪冰城图什么/ar-AA2jGJYc\n    摘要：DeepSeek在12月14日更新了V4.1-Flash-1214版本，官方说明提到，该版本由英伟达芯片和华为昇腾950DT联合训练。这是DeepSeek首次明确披露国产算力参与模型训练。\n[2] [2026-12-16 00:08 | 极客公园 on MSN] DeepSeek 模型上新，能力加强还要用国产卡做 RSI\n    链接：https://www.msn.cn/zh-cn/技术/硬件和设备/deepseek-模型上新-能力加强还要用国产卡做-rsi/ar-AA2jExp9\n    摘要：作者｜Wildcard 编辑｜靖宇 小模型学会后台干活，还给自己写算子。 DeepSeek 更新了，不过，不是并不是人们期待的 DeepSeek V 4.2。 12 月 14 日晚，DeepSeek 更新了轻量级模型 DeepSeek-V4.1-Flash-1214。 以往各家做 Flash 级别的模型，核心诉求是便宜和快，能把问答和简单代码跑顺就算及格。\n[3] [2026-12-16 04:01 | 搜狐] 梁圣牛逼！又把自己的纪录给破了，据 OpenRouter 数据，DeepSeek V4.1 Flash ...\n    链接：https://www.sohu.com/a/1115532315_122546101\n    摘要：十二个小时，2.06 万亿个付费 token。在十二月十四日晚上挂上 OpenRouter 的 DeepSeek V4.1-Flash-1214 之后，仅仅用了九个小时便打破了该平台上所有付费模型的首发记录，是上一版 1017 留下的 1.37 万亿的 5 倍。 记录是真实的，但是它所衡量的是另外一种情况：在第三方路由平台上，一个刚刚上线12个小时的模型就…\n[4] [2026-12-15 02:33 | 倍可亲] DeepSeek最新发布亮出底牌:谁都休想挡住中国的路\n    链接：https://www.backchina.com/news/2026/12/15/1061492.html\n    摘要：DeepSeek14日晚发布DeepSeek V4.1 Flash 1214。就在三天前，OpenAI 推出了相当轰动的 GPT-6.3 Astra。美国大模型迭代演进的速度相当快，然而中国公司在美国加强芯片管制的情况下，同样没有停止进步。DeepSeek 这次更新意义重大。它在官方更新说明里第一次写明， ...\n[5] [2026-12-15 10:17 | 搜狐] DeepSeek新模型训练，英伟达GPU和华为昇腾950DT一起上\n    链接：https://www.sohu.com/a/1115215107_122654121\n    摘要：12月15日，中国人工智能领域出现了一个值得关注的消息。 DeepSeek发布新版本模型V4.1-Flash-1214，并公开透露，这个模型是通过英伟达GPU和华为昇腾950DT芯片共同训练、迭代出来的。 华为昇腾950DT芯片 这句话看起来并不复杂，但背后的意义不小。 过去，外界讨论中国AI产业，经常把重点放在两个问题上：一是中国能不能做出先进的大模型，…\n[6] [2026-12-15 01:34 | 凤凰网科技] 英伟达20年筑起CUDA高墙，DeepSeek用这个方法给华为芯片抄近道\n    链接：https://tech.ifeng.com/c/8yq8erolbRd\n    摘要：DeepSeek发布V4.1 Flash的1214版本，该版本由英伟达GPU与华为昇腾950DT联合训练。其内部评测显示，模型给昇腾950DT编写复杂算子的任务解决率从50.0%提高到65.3%，生成算子效率加速比为两个月前版本的3.57倍，思路是让AI分担过去依赖底层工程师的算子开发与适配工作。\n[7] [2026-12-15 09:09 | 腾讯网] DeepSeek的“一小步”，梁文锋的“一大步”\n    链接：https://news.qq.com/rain/a/20261215A08KZ600\n    摘要：年末年初一向是DeepSeek“整活儿”的高发期。12月14日晚，这家“最不追求迭代速度”的前沿模型厂商，时隔近两个月再次更新了DeepSeek-V4.1-Flash。官方通告强调1214版模型Agent能力全面提升，并强化了长程复杂任务执行能力，在各项基准测试中得分显著提升，端到端任务耗时大幅缩短，且API价格保持不变。公开资料显示，这已 ...\n[8] [2026-12-15 02:29 | 凤凰网科技] 梁文锋憋了两个月，用1214重新划定“DeepSeek斩杀线”\n    链接：https://tech.ifeng.com/c/8yq8erolbRq\n    摘要：梁文锋当时说：“CUDA的护城河在快速被瓦解，因为AI可以写代码。用AI来构建这个生态，就可以把跟英伟达一模一样的生态构建出来。”他还说，未来一年之内，“国产芯片的生态完全没有问题”会被验证。\n[9] [2026-12-14 14:55 | 新浪财经] DeepSeek概念火热需辨真伪：有的间接参股 有的已公开辟谣划清界限\n    链接：https://finance.sina.com.cn/roll/2026-12-14/doc-inkecpyf2272666.shtml\n    摘要：相比间接参股的公司，更多DeepSeek概念股来自其开源模型生态。14日，涨幅20%的康力源在异动公告中表示，公司此前已在投资者互动平台回复，部分产品已与DeepSeek连接，优化了产品智能化水平。虽然公司部分产品实现接入DeepSeek大语言模型，但当前对业绩影响有限，与DeepSeek公司没有任何业务合作，请审慎决策。\n[10] [2026-12-14 13:07 | 新浪财经] DeepSeek V4.1 Flash 1214发布：通过英伟达和昇腾950DT联合训练\n    链接：https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-14/doc-inkecisk7789553.shtml\n    摘要：12月14日，DeepSeek 宣布，DeepSeek V4.1 Flash通过英伟达和昇腾 950DT 联合训练，现已迭代至最新版本 DeepSeek-V4.1-Flash-1214，官方网页端、App 与 API 模型已同步变更为新模型。API 调用方式与价格保持不变，仍使用 deepseek-flash 即可访问最新模型。\n\n提示：仅返回标题与摘要，如需核对报道细节请调用 fetch_webpage；回答时请注明来源媒体、时间与链接。",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 1082,
+          "tokens": {
+            "prompt": 1196,
+            "completion": 128
+          }
+        },
+        {
+          "step": 2,
+          "thought": "",
+          "tool": "search_news",
+          "args": {
+            "query": "人工智能 大模型",
+            "max_results": 10
+          },
+          "observation": "实时新闻检索完成（来源：Bing News RSS，查询时间：2026-12-16 07:59，共返回 10 条）\n查询词：人工智能 大模型\n\n[1] [2026-12-15 11:12 | 凤凰网资讯频道] AI如何走进真实业务场景？第四届“大模型·大未来”人工智能发展 ...\n    链接：https://news.ifeng.com/c/8ysfygKxMuX\n    摘要：人工智能的产业价值，正在真实业务场景中逐步得到验证。从创新药研发、智能制造到保险服务、黄金珠宝，人工智能不断深入企业研发、生产、经营及服务等核心环节，在提升业务效率的同时，也为产品创新、服务模式变革及产业转型打开新的空间。\n[2] [2026-12-15 01:17 | 搜狐] 韩国推出“AI for All”计划：主打国产大模型与免费普惠服务 ｜#AI ...\n    链接：https://www.sohu.com/a/1114908474_122396381\n    摘要：韩国总统李在明（Lee Jae-myung）近日在社交平台宣布，韩国自主研发的人工智能模型“AI for All”于当地时间12月15日上午10点正式上线。该项目旨在通过政府推动的国产大模型，让全体国民能够以低门槛、低成本的方式体验人工智能服务。 核心目标与服务模式 “AI for All”的核心愿景是实现“触手可及的AI，人人享有的机会”。为了降低普通民…\n[3] [2026-12-15 16:46 | 中国共产党新闻网 on MSN] 一张AI账单，折射人工智能消费新趋势（新视窗）\n    链接：https://www.msn.cn/zh-cn/news/other/一张ai账单-折射人工智能消费新趋势-新视窗/ar-AA2jDomK\n    摘要：“生成一张幼儿园作业海报，主题是明日天气播报，童趣风格 ...\n[4] [2026-12-04 07:10 | 搜狐] 山东省旅游业发展“十五五”规划：用好齐鲁文化大模型、孔子数智 ...\n    链接：https://www.sohu.com/a/1110346900_121218495\n    摘要：12月4日，山东省人民政府新闻办公室举行新闻发布会，邀请省文化和旅游厅主要负责同志等解读《山东省旅游业发展“十五五”规划》（以下简称《规划》）。 《规划》原文提到，培育旅游发展新动能，深化“人工智能+旅游”应用。因地制宜发展新质生产力，构建“人工智能+旅游”发展生态，推动人工智能与齐鲁文化资源深度融合，用好齐鲁文化大模型、孔子数智大模型技术引擎，推进跨部门…\n[5] [2026-09-02 21:55 | 新浪网] 人工智能大模型发展迈入新阶段\n    链接：https://finance.sina.com.cn/jjxw/2026-09-03/doc-iniqntuk7267346.shtml\n    摘要：作者：李辉 侯元元（系北京市习近平新时代中国特色社会主义思想研究中心特约研究员，分别系北京市科学技术研究院研究员、副所长） 当前，全球人工智能大模型发展正经历深刻变革。从ChatGPT全球市场份额首度跌破五成，到多国密集出台人工智能战略规划 ...\n[6] [2026-11-26 16:00 | 智能制造网] 发力新一代智能制造！河南印发三年行动计划\n    链接：https://www.gkzhan.com/news/detail/198562.html\n    摘要：近日，省政府办公厅印发《河南省加快发展新一代智能制造行动计划 (2026—2028年)》 (以下简称《行动计划》)，旨在全面提升制造业智能化、绿色化、融合化水平，为加快建设制造强省和数智强省提供有力支撑。\n[7] [2026-12-07 05:34 | cri] 共探人工智能发展与治理 携手把握智能时代机遇 ——多国人士热议 ...\n    链接：https://news.cri.cn/2026-12-07/1654af24-d69a-4de7-b0ef-8825b710d760.html\n    摘要：国际在线报道（记者 于淼、黄佳烨）：当前，全球人工智能（AI）技术创新进入前所未有的活跃期。面对不断涌现的人工智能新应用，人类不得不直面时代之问：当机器开始思考，人类如何与之相处？当算法参与决策，安全如何保障？当技术挑战伦理，治理如何跟上？当发展鸿沟不断拉大，普惠如何实现？12月1日至3日，在广州举行的2026年“读懂中国”国际会议上，与会中外嘉宾围绕以上…\n[8] [2026-12-08 05:03 | 腾讯网] DeepSeek再投一家机器人公司，大模型厂商集体盯上具身智能\n    链接：https://news.qq.com/rain/a/20261208A08ULW00\n    摘要：《科创板日报》12月8日讯（记者 徐赐豪）DeepSeek在具身智能领域的第三次出手浮出水面。 据科创日报——企查查信息显示，上海温宇瓦力科技有限公司近日发生工商变更，新增DeepSeek运营主体杭州深度求索人工智能基础技术研究有限公司为股东。该公司成立于2026年8月，法定代表人罗锟，经营范围涵盖人工智能软件开发、大数据服务及智能机器人研发等。 这是继1…\n[9] [2025-09-28 13:31 | 腾讯网] 报告丨人工智能大模型在医疗领域发展态势\n    链接：https://news.qq.com/rain/a/20250928A07LH300\n    摘要：前言： 医疗健康行业正经历着人工智能技术革命带来的深刻变革，作为国计民生紧密相关的关键领域，医疗健康领域已成为人工智能应用最具潜力和创新活力的重要赛道之一。 人工智能大模型凭借其强大的多模态数据理解能力、知识推理能力和智能生成能力 ...\n[10] [2026-12-15 16:00 | 新华网] 北京备案生成式人工智能大模型超300款\n    链接：https://www.xinhuanet.com/tech/20261216/e270168cde004a99a915a699c5b7a4d3/c.html\n    摘要：新华社北京12月15日电（记者阳娜）在15日北京市人民政府新闻办公室举行的首都开局起步“十五五”系列主题新闻发布会上，北京市经济和信息化局副局长唐建国介绍，今年前三季度，北京市数字经济增加值同比增长7.7%，累计完成336款生成式人工智能大模型备案。\n\n提示：仅返回标题与摘要，如需核对报道细节请调用 fetch_webpage；回答时请注明来源媒体、时间与链接。",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 1072,
+          "tokens": {
+            "prompt": 1196,
+            "completion": 128
+          }
+        },
+        {
+          "step": 3,
+          "thought": "",
+          "tool": "fetch_webpage",
+          "args": {
+            "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-14/doc-inkecisk7789553.shtml",
+            "max_chars": 1500
+          },
+          "observation": "网页正文抓取完成（耗时：1749 ms，原文提取 3334 字，已截取前 1500 字）\n标题：DeepSeek V4.1 Flash 1214发布：通过英伟达和昇腾950DT联合训练_新浪财经_新浪网\n最终链接：https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-14/doc-inkecisk7789553.shtml\n--- 正文内容 ---\n新浪首页\n新闻\n体育\n财经\n娱乐\n科技\n博客\n图片\n专栏\n更多\n汽车\n教育\n时尚\n女性\n星座\n健康\n房产\n历史\n视频\n收藏\n育儿\n读书\n佛学\n游戏\n旅游\n邮箱\n导航\n移动客户端\n新浪微博\n新浪新闻\n新浪财经\n新浪体育\n新浪众测\n新浪博客\n新浪视频\n新浪游戏\n天气通\n我的收藏\n注册\n登录\n港股\n正文\nDeepSeek V4.1 Flash 1214发布：通过英伟达和昇腾950DT联合训练\nDeepSeek V4.1 Flash 1214发布：通过英伟达和昇腾950DT联合训练\n2026年12月14日 21:08\n智通财经网\n新浪财经APP\n缩小字体\n放大字体\n收藏\n微博\n分享\nMD\n微信\n腾讯QQ\nQQ空间\n12月14日，DeepSeek 宣布，DeepSeek V4.1 Flash通过英伟达和昇腾 950DT 联合训练，现已迭代至最新版本 DeepSeek-V4.1-Flash-1214，官方网页端、App 与 API 模型已同步变更为新模型。API 调用方式与价格保持不变，仍使用 deepseek-flash 即可访问最新模型。\n相比 DeepSeek-V4.1-Flash-1017，新模型在各基准测试中取得了显著提升：\nTerminal Bench 4.1: 61.1\nTerminal Bench Science 0.1: 46.5\nSWE-sweep: 13.1\nOSWorld V2.1: 83.3\nTHU-ResearchMath: 65.7\nDeepSeek 提到，在总输出长度与前代相近的情况下，新模型借助并行工具调用显著减少等待工具返回的次数与时间，大幅缩短端到端任务耗时。\nDeepSeek-V4.1-Flash-1214 重点强化了自主使用电脑执行长程复杂任务的能力。\n借助 Agent 框架，用户只需授予相应权限并给出明确指令，模型即可在后台操作电脑、读取屏幕信息并完成一系列操作，达成任务目标。新模型的 CUA 能力可在 DeepSeek Harness、Codex、Claude Code、OpenCode 等框架中调用，并适配 DSH CUA、Trycua、Codex CUA 等 Computer Use 后端组合。\n项目构建与自我改进能力增强。\n模型以较少的提示和素材参考从零构建完整项目的能力持续提升，包括 3D 建模与视频动态场景重建;模型自我训练所需的算子编写、基础设施与框架设计等能力也得到增强。\n海量资讯、精准解读，尽在新浪财经APP\nVIP课程推荐\n加载中...\n新浪直播\n百位牛人在线解读股市热点，带你挖掘板块龙头\n收起\n@@title@@\n@@status_text@@\n@@program_title@@\nAPP专享直播\n上一页\n下一页\n10\n热门推荐\n收起\n新浪财经公众号\n24小时滚动播报最新的财经资讯和视频，更多粉丝福利扫描二维码关注（sinafinance）\n相关新闻\n财经头条作者库\n股市直播\n图文直播间\n视频直播间\n最近访问\n我的自选\n01\n习近平抵达迈阿密，特朗普第一时间发文称“很荣幸有他到场”，随后更新帖文补充专机抵达画面\n02\n资本市场何以事关经济发展大局？\n03\n多国网络攻击事件频发 AI安全引关注\n04\n视频丨习近平抵达迈阿密出席二十国集团领导人第二十一次峰会\n05\n恐慌情绪持续缓和！外围风险资产全线上涨 伊朗股市创历史新高\n06\n一个必答题：2027年，还缺算力吗？\n07\n甘肃会宁5.8级地震已致39人遇难\n08\n全球限量三台！李斌：没抢到打算高价收\n09\n魏建军炮轰私家车年检：建议私家车10年后再\n……（正文已截断）",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 1749,
+          "tokens": {
+            "prompt": 4415,
+            "completion": 178
+          }
+        }
+      ],
+      "final_answer": "我检索了 DeepSeek 与人工智能大模型两个方向的最新报道，并核对了其中一篇原文的细节；下面按时间从新到旧列出 3 条：\n\n---\n\n**1. DeepSeek 模型上新，能力加强还要用国产卡做 RSI**\n- 来源媒体：极客公园（经 MSN 转载）\n- 发布时间：2026-12-16 00:08\n- 一句话摘要：DeepSeek 于 12 月 14 日晚更新了轻量级模型 DeepSeek-V4.1-Flash-1214，这款小模型不仅能“在后台干活”，还具备给自己编写算子的自我改进能力。\n- 链接：https://www.msn.cn/zh-cn/技术/硬件和设备/deepseek-模型上新-能力加强还要用国产卡做-rsi/ar-AA2jExp9\n\n**2. DeepSeek V4.1 Flash 1214 发布：通过英伟达和昇腾 950DT 联合训练**\n- 来源媒体：新浪财经（转载自智通财经网）\n- 发布时间：2026-12-14 21:08\n- 一句话摘要：新版模型由英伟达 GPU 与华为昇腾 950DT 联合训练，网页端、App 与 API 的模型已同步更新，API 调用方式与价格保持不变（仍用 deepseek-flash）；官方提到，该模型重点强化了自主操作电脑、执行长程复杂任务的能力，Terminal Bench 4.1、OSWorld V2.1 等基准得分均有提升。\n- 链接：https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-14/doc-inkecisk7789553.shtml\n\n**3. 北京备案生成式人工智能大模型超 300 款**\n- 来源媒体：新华网（新华社北京 12 月 15 日电，记者阳娜）\n- 发布时间：2026-12-15 16:00\n- 一句话摘要：北京市经信局副局长唐建国在首都“十五五”系列新闻发布会上介绍，今年前三季度北京数字经济增加值同比增长 7.7%，累计完成 336 款生成式人工智能大模型备案。\n- 链接：https://www.xinhuanet.com/tech/20261216/e270168cde004a99a915a699c5b7a4d3/c.html\n\n---\n\n补充线索（同样来自上述检索结果，供参考）：\n- 《茶饮巨头 5 亿元间接入股 DeepSeek，蜜雪冰城图什么》（ITBear科技资讯，2026-12-16 04:56）：https://www.msn.cn/zh-cn/money/通用/茶饮巨头5亿元间接入股deepseek-蜜雪冰城图什么/ar-AA2jGJYc\n- 《英伟达 20 年筑起 CUDA 高墙，DeepSeek 用这个方法给华为芯片抄近道》（凤凰网科技，2026-12-15 01:34，提到模型编写昇腾算子任务解决率由 50.0% 升至 65.3%）：https://tech.ifeng.com/c/8yq8erolbRd\n\n说明：上述内容都来自 Bing News RSS 的检索摘要，其中第 2 条我还抓取了原文正文进行核对；Mozilla 或 MSN 的链接为聚合转载页，原始出处已在各条中标注。",
+      "total_ms": 8994,
+      "total_tokens": {
+        "prompt": 11174,
+        "completion": 1210
+      },
+      "step_count": 3,
+      "error_count": 0
+    }
+  },
+  {
+    "id": "case2_search_and_fetch",
+    "title": "搜索 + 网页正文精读（两步 Deep Search）",
+    "model": "deepseek-flash",
+    "question": "请先联网搜索 Python 3.13 或 3.14 的官方文档新特性页面，再从中挑选 1 个真实搜索结果调用 fetch_webpage 抓取网页正文，基于抓到的正文内容总结 3 条具体新特性，并附上抓取的参考链接。",
+    "function_call": {
+      "question": "请先联网搜索 Python 3.13 或 3.14 的官方文档新特性页面，再从中挑选 1 个真实搜索结果调用 fetch_webpage 抓取网页正文，基于抓到的正文内容总结 3 条具体新特性，并附上抓取的参考链接。",
+      "mode": "function_call",
+      "steps": [
+        {
+          "step": 1,
+          "thought": "我先搜索 Python 3.13 / 3.14 的官方 “What's New” 文档页面。",
+          "tool": "web_search",
+          "args": {
+            "query": "Python 3.14 What's New 官方文档",
+            "max_results": 6
+          },
+          "observation": "联网搜索完成（来源：Yahoo Search，查询时间：2026-12-16 07:59，共返回 6 条）\n查询词：Python 3.14 What's New 官方文档\n\n[1] What’s new in Python 3.14 — Python 3.15.3 documentation\n    链接：https://docs.python.org/3/whatsnew/3.14.html\n    摘要：Python 3 . 14 is a stable release of the Python programming language, with a mix of changes to the language, the implementation, and the standard library. The biggest changes incl…\n[2] Python 3.14.11 documentation\n    链接：https://docs.python.org/3.14/\n    摘要：Mar 14 , 2011 · What's new in Python 3.14 ? Or all \" What's new \" documents since Python 2.0 Tutorial Start here: a tour of Python 's syntax and features Built-ins reference Built…\n[3] Python Release Python 3.14.0 | Python.org\n    链接：https://www.python.org/downloads/release/python-3140/\n    摘要：Mar 14 , 2011 · This is the stable release of Python 3 . 14 . 0 Python 3 . 14 . 0 is the newest major release of the Python programming language, and it contains many new features…\n[4] Python Release Python 3.14.11 | Python.org\n    链接：https://www.python.org/downloads/release/python-31411/\n    摘要：Mar 14 , 2011 · Python 3 . 14 .11 is the 11th maintenance release of 3 . 14 , containing around 362 bugfixes, build improvements and documentation changes from 155 contributors si…\n[5] What's New in Python 3.14\n    链接：https://realpython.com/courses/whats-new-python-314/\n    摘要：Oct 7, 2025 · Covers Python 3 . 14 ' s key changes: free-threading, subinterpreters, t-strings, lazy annotations, new REPL features, and improved error messages.\n[6] Python 3.14: What's New and Should You Upgrade?\n    链接：https://pythonresources.com/guides/python-3-14-whats-new/\n    摘要：Nov 4, 2026 · Python 3 . 14 : What ’ s New and Should You Upgrade? What is new in Python 3 . 14 : template strings, deferred annotations, supported free threading, multiple interp…\n\n提示：如需核验某条结果的完整细节，可把对应链接传给 fetch_webpage 抓取正文；回答时请注明参考链接。",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 3897,
+          "tokens": {
+            "prompt": 1222,
+            "completion": 191
+          }
+        },
+        {
+          "step": 2,
+          "thought": "我先搜索 Python 3.13 / 3.14 的官方 “What's New” 文档页面。",
+          "tool": "web_search",
+          "args": {
+            "query": "docs.python.org what's new in Python 3.13",
+            "max_results": 6
+          },
+          "observation": "联网搜索完成（来源：Yahoo Search，查询时间：2026-12-16 07:59，共返回 6 条）\n查询词：docs.python.org what's new in Python 3.13\n\n[1] What’s New in Python — Python 3.13.18 documentation\n    链接：https://docs.python.org/3.13/whatsnew/\n    摘要：Mar 13 , 2018 · The “ What ’ s New in Python ” series of essays takes tours through the most important changes between major Python versions. They are a “must read” for anyone wis…\n[2] What’s New In Python 3.13 — Python 3.15.3 documentation\n    链接：https://docs.python.org/3/whatsnew/3.13.html\n    摘要：1 day ago · Python 3 . 13 was released on October 7, 2024. For full details, see the changelog. Python 3 . 13 is a stable release of the Python programming language, with a mix of…\n[3] Python Release Python 3.13.0 | Python.org\n    链接：https://www.python.org/downloads/release/python-3130/?featured_on=pythonbytes\n    摘要：Oct 7, 2024 · Python 3 . 13 . 0 is the newest major release of the Python programming language, and it contains many new features and optimizations compared to Python 3.12. (Compa…\n[4] What's New in Python 3.13 - Python 3.13.0 Documentation\n    链接：https://www.scribd.com/document/778775255/What-s-New-in-Python-3-13-Python-3-13-0-Documentation\n    摘要：What ’ s New in Python 3 . 13 — Python 3 . 13 .0 Documentation - Free download as PDF File (.pdf), Text File (.txt) or read online for free.\n[5] Python 3.13 New Features - GeeksforGeeks\n    链接：https://www.geeksforgeeks.org/python/python-3-13-new-features/\n    摘要：Jul 27, 2026 · Python 3.13 introduced new language and runtime improvements, including experimental JIT compilation, free-threaded CPython, an enhanced interactive interpreter, im…\n[6] What’s New In Python 3.13 - CPython Documentation\n    链接：https://jacobcoffee.github.io/cpython-shibuya/whatsnew/3.13.html\n    摘要：Python 3 . 13 is the latest stable release of the Python programming language, with a mix of changes to the language, the implementation and the standard library.\n\n提示：如需核验某条结果的完整细节，可把对应链接传给 fetch_webpage 抓取正文；回答时请注明参考链接。",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 3642,
+          "tokens": {
+            "prompt": 1222,
+            "completion": 191
+          }
+        },
+        {
+          "step": 3,
+          "thought": "搜索结果显示，官方的 Python 3.14 “What's New” 页面可用，我来抓取它的正文。",
+          "tool": "fetch_webpage",
+          "args": {
+            "url": "https://docs.python.org/3/whatsnew/3.14.html",
+            "max_chars": 5000
+          },
+          "observation": "网页正文抓取完成（耗时：1767 ms，原文提取 128206 字，已截取前 5000 字）\n标题：What’s new in Python 3.14 — Python 3.15.3 documentation\n最终链接：https://docs.python.org/3/whatsnew/3.14.html\n--- 正文内容 ---\nWhat’s new in Python 3.14\nEditors\nAdam Turner and Hugo van Kemenade\nThis article explains the new features in Python 3.14, compared to 3.13.\nPython 3.14 was released on 7 October 2025.\nFor full details, see the\nchangelog\nSee also\nPEP 745\n– Python 3.14 release schedule\nSummary – Release highlights\nPython 3.14 is a stable release of the Python programming\nlanguage, with a mix of changes to the language, the implementation,\nand the standard library.\nThe biggest changes include\ntemplate string literals\ndeferred evaluation of annotations\nand support for\nsubinterpreters\nin\nthe standard library.\nThe library changes include significantly improved capabilities for\nintrospection in asyncio\nsupport for Zstandard\nvia a new\ncompression.zstd\nmodule, syntax highlighting in the REPL,\nas well as the usual deprecations and removals,\nand improvements in user-friendliness and correctness.\nThis article doesn’t attempt to provide a complete specification\nof all new features, but instead gives a convenient overview.\nFor full details refer to the documentation,\nsuch as the\nLibrary Reference\nand\nLanguage Reference\nTo understand the complete implementation and design rationale for a change,\nrefer to the PEP for a particular new feature;\nbut note that PEPs usually are not kept up-to-date\nonce a feature has been fully implemented.\nSee\nPorting to Python 3.14\nfor guidance on upgrading from\nearlier versions of Python.\nInterpreter improvements:\nPEP 649\nand\nPEP 749\nDeferred evaluation of annotations\nPEP 734\nMultiple interpreters in the standard library\nPEP 750\nTemplate strings\nPEP 758\nAllow except and except* expressions without brackets\nPEP 765\nControl flow in finally blocks\nPEP 768\nSafe external debugger interface for CPython\nA new type of interpreter\nFree-threaded mode improvements\nImproved error messages\nIncremental garbage collection\nSignificant improvements in the standard library:\nPEP 784\nZstandard support in the standard library\nAsyncio introspection capabilities\nConcurrent safe warnings control\nSyntax highlighting in the default interactive shell\n, and color output in several\nstandard library CLIs\nC API improvements:\nPEP 741\nPython configuration C API\nPlatform support:\nPEP 776\n: Emscripten is now an\nofficially supported platform\n, at\ntier 3\nRelease changes:\nPEP 779\nFree-threaded Python is officially supported\nPEP 761\nPGP signatures have been discontinued for official releases\nWindows and macOS binary releases now support the experimental\njust-in-time compiler\nBinary releases for Android are now provided\nNew features\nPEP 649\nPEP 749\n: Deferred evaluation of annotations\nThe\nannotations\non functions, classes, and modules are no\nlonger evaluated eagerly. Instead, annotations are stored in special-purpose\nannotate functions\nand evaluated only when\nnecessary (except if\nfrom\n__future__\nimport\nannotations\nis used).\nThis change is designed to improve performance and usability of annotations\nin Python in most circumstances. The runtime cost for defining annotations is\nminimized, but it remains possible to introspect annotations at runtime.\nIt is no longer necessary to enclose annotations in strings if they\ncontain forward references.\nThe new\nannotationlib\nmodule provides tools for inspecting deferred\nannotations. Annotations may be evaluated in the\nVALUE\nformat (which evaluates annotations to runtime values, similar to the behavior in\nearlier Python versions), the\nFORWARDREF\nformat\n(which replaces undefined names with special markers), and the\nSTRING\nformat (which returns annotations as strings).\nThis example shows how these formats behave:\n>>>\nfrom\nannotationlib\nimport\nget_annotations\nFormat\n>>>\ndef\nfunc\narg\nUndefined\n):\n...\npass\n>>>\nget_annotations\nfunc\nformat\nFormat\nVALUE\nTraceback (most recent call last):\n...\nNameError\nname 'Undefined' is not defined\n>>>\nget_annotations\nfunc\nformat\nFormat\nFORWARDREF\n{'arg': ForwardRef('Undefined', owner=<function func at 0x...>)}\n>>>\nget_annotations\nfunc\nformat\nFormat\nSTRING\n{'arg': 'Undefined'}\nThe\nporting\nsection contains guidance\non changes that may be needed due to these changes, though in the majority of\ncases, code will continue working as-is.\n(Contributed by Jelle Zijlstra in\nPEP 749\nand\ngh-119180\nPEP 649\nwas written by Larry Hastings.)\nSee also\nPEP 649\nDeferred Evaluation Of Annotations Using Descriptors\nPEP 749\nImplementing PEP 649\nPEP 734\n: Multiple interpreters in the standard library\nThe CPython runtime supports running multiple copies of Python in the\nsame process simultaneously and has done so for over 20 years.\nEach of these separate copies is called an ‘interpreter’.\nHowever, the feature had been available only through\nthe\nC-API\nThat limitation is removed in Python 3.14,\nwith the new\nconcurrent.interpreters\nmodule.\nThere are at least two notable reasons why using multiple interpreters\nhas significant benefits:\nthey support a new (to Python), human-friendly concurrency model\ntrue multi-core parallelism\nFor some use cases, concurrency in software improves efficiency and\ncan simplify design\n……（正文已截断）",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 1767,
+          "tokens": {
+            "prompt": 2633,
+            "completion": 111
+          }
+        }
+      ],
+      "final_answer": "## 抓取结果概览\n\n我抓取了官方文档首页推荐的 **Python 3.14 “What's New”** 页面（正文提取约 12.8 万字，已截取前 5000 字阅读）。页面明确说明：**Python 3.14 于 2025 年 10 月 7 日发布**，并列出该版本的核心变更包括模板字符串、注解延迟求值、标准库支持子解释器，以及 asyncio 自省能力增强、新增 `compression.zstd` 模块和 REPL 语法高亮等。\n\n## 基于抓取正文总结的 3 条具体新特性\n\n**1. 注解（annotations）改为延迟求值 — PEP 649 / PEP 749**\n- 函数、类和模块上的注解**不再立即求值**；改为保存在特殊的 annotate 函数中，只在需要时求值（若使用 `from __future__ import annotations`，则仍为字符串）。\n- 好处是降低定义注解时的运行时开销，同时仍可在运行时自省注解（introde​spect）；并且注解中含有前向引用时，**不必再写成字符串**。\n- 新增 `annotationlib` 模块，支持三种格式：`Format.VALUE`（求值为运行时值，行为接近旧版本）、`Format.FORWARDREF`（未定义名称替换为 `ForwardRef` 标记）、`Format.STRING`（返回字符串）。正文中的示例显示，同一函数在三种格式下分别表现为 `NameError`、`{'arg': ForwardRef('Undefined', ...)}`、`{'arg': 'Undefined'}`。\n- 由 Jelle Zijlstra 在 PEP 749 / gh-119180 中实现，PEP 649 由 Larry Hastings 撰写。\n\n**2. 标准库中的多解释器支持 — PEP 734**\n- CPython 运行时已支持在同一进程内并行运行多个 Python 副本（多个解释器），但 20 多年来**只能通过 C-API** 使用；3.14 通过新增 `concurrent.interpreters` 模块移除了这一限制。\n- 正文给出的两大收益是：一种对 Python 而言新的、人类易用的并发行模型，以及真正的多核并行（true multi-core parallelism）。\n\n**3. 标准库与运行时的其他亮点（同一页面 release highlights 所列）**\n- **PEP 750 模板字符串（template string literals，t-strings）**；**PEP 784 标准库支持 Zstandard**（新增 `compression.zstd` 模块）。\n- **REPL 的语法高亮**（默认交互式 shell），以及多个标准库命令行工具支持彩色输出。\n- 运行时方面：**PEP 779 将 free-threaded（自由线程）Python 正式列为官方支持**；PEP 768 提供安全的外部调试器接口；新增一种解释器类型；错误信息改进；增量垃圾回收（incremental GC）。\n- 此外，PEP 758 允许 `except` 后不写括号的异常表达式，PEP 765 允许在 `finally` 块中使用控制流；平台方面，PEP 776 将 Emscripten 列为 tier 3 官方支持平台。\n\n> 说明：抓取时正文被截断在 PEP 734 章节处，因此第 3 条中的部分细节（如 t-strings、Zstandard、free-threading 的官方支持）来自该页面可见的 **Release highlights 列表原文**，未展开到各自章节的完整示例；如需逐条细节，可以再抓取该页面后续章节。\n\n## 参考链接（实际抓取并引用）\n\n- What's new in Python 3.14 — Python 3.15.3 documentation：https://docs.python.org/3/whatsnew/3.14.html",
+      "total_ms": 15056,
+      "total_tokens": {
+        "prompt": 7867,
+        "completion": 1321
+      },
+      "step_count": 3,
+      "error_count": 0
+    }
+  },
+  {
+    "id": "case3_search_and_calculate",
+    "title": "联网事实核验 + 精确计算串联",
+    "model": "deepseek-flash",
+    "question": "请联网搜索确认珠穆朗玛峰 2020 年中尼联合公布的最新官方高程（单位：米），以及马里亚纳海沟挑战者深渊的大致最大深度（单位：米，任选一个权威公认数值并标明出处），然后用计算器精确算出两者之间的垂直高差（米）以及换算成千米（保留 3 位小数）。",
+    "function_call": {
+      "question": "请联网搜索确认珠穆朗玛峰 2020 年中尼联合公布的最新官方高程（单位：米），以及马里亚纳海沟挑战者深渊的大致最大深度（单位：米，任选一个权威公认数值并标明出处），然后用计算器精确算出两者之间的垂直高差（米）以及换算成千米（保留 3 位小数）。",
+      "mode": "function_call",
+      "steps": [
+        {
+          "step": 1,
+          "thought": "",
+          "tool": "web_search",
+          "args": {
+            "query": "珠穆朗玛峰 8848.86米 2020 中尼联合公布"
+          },
+          "observation": "联网搜索完成（来源：Yahoo Search，查询时间：2026-12-16 08:00，共返回 5 条）\n查询词：珠穆朗玛峰 8848.86米 2020 中尼联合公布\n\n[1] 8848.86米！珠穆朗玛峰最新高程公布_新闻频道_央视网 (cctv.com)\n    链接：https://news.cctv.com/2020/12/09/ARTIblg0vqdYJI3a0aWQSyRG201209.shtml\n    摘要：Dec 9, 2020 · 央视网消息： 中尼 两国8日 联合 对外宣布，经过两国团队的扎实工作， 珠穆朗玛峰 的最新高程为 8848 . 86米 。 相比以前公布的高度，珠峰“长高”了一点。 而此次珠峰高程测量是我国对珠峰展开的第四次大规模的测绘和科考。\n[2] 测量珠峰高度 攀登科技高峰！珠穆朗玛峰最新高程公布_新闻频道_央视网...\n    链接：https://news.cctv.com/2020/12/09/ARTIBdcwFHFpnpJL4kSzNDPJ201209.shtml\n    摘要：Dec 9, 2020 · 12月9 日中尼 两国 联合 对外宣布，经过两国团队的扎实工作， 珠穆朗玛峰 的最新高程为 8848 . 86米 。 相比以前公布的高度，珠峰“长高”了一点。 而此次珠峰高程测量，是我国对珠峰展开的第四次大规模的测绘和科考。\n[3] 珠峰！8848.86米_新闻_央视网 (cctv.com)\n    链接：https://m.news.cctv.com/2020/12/08/ARTIBVJ1X5iSLtpW9xGiFAiF201208.shtml\n    摘要：Dec 8, 2020 · 2019年10月，中国和尼泊尔共同发布了《中华人民共和国和尼泊尔 联合 声明》，提出：考虑到 珠穆朗玛峰 是 中尼 两国友谊的永恒象征，双方愿推进气候变化、生态环境保护等方面合作。 双方将共同宣布珠 峰 高程并开展科研合作。 为落实联合声明，自然资源部会同外交部、国家体育总局和西藏自治区政府组织了 2020珠峰 高程测量工作。…\n[4] 珠穆朗玛峰最新官方高度是多少米？2020年中尼联合公布8848.86米\n    链接：https://wenku.baidu.com/view/f89337ede13a580216fc700abb68a98271feacaa.html\n    摘要：2020 年： 中尼 两国 联合 宣布 珠峰 雪面高程为 8848 . 86米 ，成为最新的官方标准。 需要注意的是，2005年的8844.43米并未被“推翻”，它与 8848 . 86米 描述的是不同测量对象（岩石面与雪面），两者都是官方数据。 珠峰高度是怎么测出来的？ 回顾三次关键测量\n[5] 珠峰！8848.86米_新闻频道_中国 ... - 中国青年网\n    链接：https://news.youth.cn/gn/202012/t20201208_12610213.htm\n    摘要：Dec 8, 2020 · 2019年10月，中国和尼泊尔共同发布了《中华人民共和国和尼泊尔 联合 声明》，提出： 考虑到 珠穆朗玛峰 是 中尼 两国友谊的永恒象征，双方愿推进气候变化、生态环境保护等方面合作。 双方将共同宣布珠峰高程并开展科研合作。 为落实联合声明，自然资源部会同外交部、国家体育总局和西藏自治区政府组织了 2020珠峰 高程测量工作。 今…\n\n提示：如需核验某条结果的完整细节，可把对应链接传给 fetch_webpage 抓取正文；回答时请注明参考链接。",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 3587,
+          "tokens": {
+            "prompt": 1235,
+            "completion": 133
+          }
+        },
+        {
+          "step": 2,
+          "thought": "",
+          "tool": "web_search",
+          "args": {
+            "query": "挑战者深渊 最大深度 10935米 马里亚纳海沟"
+          },
+          "observation": "联网搜索完成（来源：Yahoo Search，查询时间：2026-12-16 08:00，共返回 5 条）\n查询词：挑战者深渊 最大深度 10935米 马里亚纳海沟\n\n[1] 挑战者深渊 - 维基百科，自由的百科全书\n    链接：https://zh.wikipedia.org/wiki/%E6%8C%91%E6%88%98%E8%80%85%E6%B7%B1%E6%B8%8A\n    摘要：挑战 者 深渊 是西北 太平洋 马 里亚 纳 海 沟 的最深处，深约11,000米，同时也是 世界 上 海洋 最深处和地表最深的地方。 该深度的压力是海平面压力的1,100倍。 其名称由来源于 英国皇家海军 的测量船 挑战者号护卫舰（HMS Challenger），该船在1872年至1876年的考察中首次定位了其位置；而 HMS Challenger II…\n[2] 马里亚纳海沟（地形地貌）_百度百科\n    链接：https://baike.baidu.com/item/%E9%A9%AC%E9%87%8C%E4%BA%9A%E7%BA%B3%E6%B5%B7%E6%B2%9F/172541\n    摘要：地形地貌\n[3] 研究揭示马里亚纳海沟“挑战者深渊”万米深度形成机制\n    链接：https://www.cas.cn/syky/202602/t20260209_5100146.shtml\n    摘要：Feb 10, 2026 · 马 里亚 纳 海 沟 位于太平洋板块向菲律宾海板块俯冲的汇聚边界，其南段的“ 挑战 者 深渊 ”水 深 逾 10 900 米 ，不仅比北段深约2000米，更是全球海洋最深处。 传统理论将其归因于俯冲板块年龄（1.2亿年至1.6亿年）导致的负浮力增强，或前弧区域的陡峭地形，但这些因素无法定量解释南北段之间的深度差异。 近日，中国…\n[4] 挑戰者深淵 - 維基百科，自由的百科全書\n    链接：https://zh.wikipedia.org/zh-hk/%E6%8C%91%E6%88%98%E8%80%85%E6%B7%B1%E6%B8%8A\n    摘要：挑戰 者 深 淵 是西北 太平洋 馬 里 亞 納 海 溝 的最深處，深約11,000米，同時也是 世界 上 海洋 最深處和地表最深的地方。 該深度的壓力是海平面壓力的1,100倍。 其名稱由來源於 英國皇家海軍 的測量船 挑戰者號護衛艦（HMS Challenger），該船在1872年至1876年的考察中首次定位了其位置；而 HMS Challenger…\n[5] 研究揭示马里亚纳海沟\"挑战者深渊\"万米深度形成机制\n    链接：https://scsio.cas.cn/news/kydt/202602/t20260205_8140731.html\n    摘要：Feb 5, 2026 · 近日，中国科学院南海海洋研究所张帆研究员团队在国际地学期刊《地球与行星科学通讯》（Earth and Planetary Science Letters）发表最新研究成果，揭示了 马 里亚 纳 海 沟 \" 挑战 者 深渊 \"（Challenger Deep）水深超万米的形成机制。 副研究员张江阳为第一作者和通讯作者，研究员张帆为…\n\n提示：如需核验某条结果的完整细节，可把对应链接传给 fetch_webpage 抓取正文；回答时请注明参考链接。",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 3692,
+          "tokens": {
+            "prompt": 1235,
+            "completion": 133
+          }
+        },
+        {
+          "step": 3,
+          "thought": "",
+          "tool": "fetch_webpage",
+          "args": {
+            "url": "https://zh.wikipedia.org/wiki/%E6%8C%91%E6%88%98%E8%80%85%E6%B7%B1%E6%B8%8A",
+            "max_chars": 3000
+          },
+          "observation": "网页正文抓取完成（耗时：1443 ms，原文提取 2425 字，完整返回）\n标题：挑战者深渊 - 维基百科，自由的百科全书\n最终链接：https://zh.wikipedia.org/wiki/%E6%8C%91%E6%88%98%E8%80%85%E6%B7%B1%E6%B8%8A\n--- 正文内容 ---\n挑战者深渊\n40种语言\nالعربية\nAsturianu\nবাংলা\nCatalà\nCebuano\nČeština\nDansk\nDeutsch\nΕλληνικά\nEnglish\nEsperanto\nEspañol\nEesti\nEuskara\nفارسی\nSuomi\nFrançais\nGaeilge\nGalego\nעברית\nहिन्दी\nBahasa Indonesia\nItaliano\n日本語\n한국어\nLietuvių\nLatviešu\nമലയാളം\nNederlands\nNorsk nynorsk\nNorsk bokmål\nPolski\nPortuguês\nРусский\nSlovenčina\nSvenska\nதமிழ்\nไทย\nУкраїнська\nTiếng Việt\n编辑链接\n维基百科，自由的百科全书\n挑战者深渊\nChallenger Deep\n挑战者深渊\nChallenger Deep\n挑战者深渊\nChallenger Deep在地球的位置\n位置\n马里亚纳海沟\n海洋源\n太平洋\n管理机构\n密克罗尼西亚联邦\n位置\n挑战者深渊在太平洋的位置\n挑战者深渊\n是西北\n太平洋\n马里亚纳海沟\n的最深处，深约11,000米，同时也是\n世界\n海洋\n最深处和地表最深的地方。该深度的压力是海平面压力的1,100倍。其名称由来源于\n英国皇家海军\n的测量船\n挑战者号护卫舰（HMS\nChallenger\n，该船在1872年至1876年的考察中首次定位了其位置；而\nHMS\nChallenger II\n英语\nHMS Challenger (1931)\n则在1950年至1952年的考察中确定了深度。\n人类探测\n编辑\n人类使用深海\n载人潜水器\n英语\nDeep-submergence vehicle\n遥控水下航行器\n对挑战者深渊进行探测。\n首次载人探测是在1960年1月23日，\n瑞士\n探险家\n雅克·皮卡\n美国\n探险家\n唐纳德·沃尔什\n驾驶\n的里雅斯特号\n深海\n潜艇\n首次下潜至挑战者深渊，并停留了20分钟，测得深度为10,916米，发现有\n等生物。\n1995年3月4日，\n日本\n海沟号\n英语\nKaikō\n遥控水下航行器\n下潜至挑战者深渊，测得深度为10,911米，发现有\n海参\n蠕虫\n等。\n2009年5月31日，\n美国\n海神号\n遥控水下航行器下潜至挑战者深渊\n第二次载人探测是\n加拿大\n奥斯卡\n得奖导演\n詹姆斯·弗朗西斯·卡梅隆\n，于2012年3月26日，驾驶单人潜艇\n深海挑战者号\nDeepsea Challenger\n），下潜2小时36分钟之后，终于降落在10,898米（35,756英尺）的挑战者深渊海床。卡梅隆成为自1960年以来，第一位潜入这个世界最深渊的人，更是首位只身潜入的探险家。他在地球最深渊逗留了3小时多一点。\n第三次载人探测是在2019年4月28日，美国退休的海军军官和海底探险家\n维克多·维斯科沃\n单独驾驶\nDSV Limiting Factor\n英语\nTriton Submarines\n抵达深度10,928米（35,853英尺）处，比前记录多了16米（52英尺）。他在底部探测了四小时（248分钟），也是目前单独在深渊逗留时间最长的记录。同年5月1日，Vescovo再度单独下濳至10,927米处，成为世界记录中第一位抵达深渊两次的人；这次他停留了三小时（217分钟）。他在挑战者深渊海床上看到了塑料袋及糖果包装纸。此行共有五次的科学及商业下潜任务至海沟底部（含之后5月3日、5月5日、5月7日的三次下潜），主要收集了生物、地质等样本\n2020年11月10日，3名潜航员乘坐当时世界最大、当时搭载人数最多的\n中国“奋斗者”号载人潜水器\n抵达马里亚纳海沟最深处，下潜深度为10909米\n。截至2021年12月5日，奋斗者号已完成21次万米下潜，已有27位科学家通过奋斗者号载人潜水器到达过全球海洋最深处\n参考文献\n编辑\n美国机器人将赴1.1万米海洋最深处探秘\n. 新华网. 2009-05-11\n2022-10-07\n. （\n原始内容\n存档于2017-04-14）.\n美国机器人下潜11000米探秘最深海底\n. 南方网. 2009-06-03\n2022-10-07\n. （\n原始内容\n存档于2009-07-02）.\n金像大导卡梅隆潜万米 独闯最深深渊\n苹果日报 (香港)\n. 2012年03月27日.\n林道勤.\n【Omega】Seamaster 打破勞力士多年紀錄\n. 形而 | 香港01. 2019-12-16\n2022-10-07\nPacific Ocean Deepest Dive\n(PDF)\n. Five Deeps Expedition. 2019年5月13日\n[2020年1月25日]\n. （原始内容\n存档\n(PDF)\n于2020年2月3日）.\n海底1万米，你好！——“奋斗者”号标注中国载人深潜新坐标\n. 中国政府网. 2020-11-28\n2022-02-23\n. （\n原始内容\n存档于2022-02-23）.\n“奋斗者”号的万米深潜之路\n. 央视新闻. 2021-01-17\n2022-02-23\n. （\n原始内容\n存档于2022-02-23）.\n“奋斗者”号已完成21次万米下潜 27位科学家到达过全球海洋最深处\n. 环球网.\n2022-02-23\n. （\n原始内容\n存档于2021-12-05）.\n参见\n编辑\n海沟列表\n马里亚纳海沟\n奋斗者号潜水器\n取自“\nhttps://zh.wikipedia.org/w/index.php?title=挑战者深渊&oldid=95814526\n分类\n太平洋地质学\n大洋洲地形\n地理之最\n隐藏分类：\n使用Infobox mapframe带有强制居中的页面\n使用Infobox mapframe但维基数据缺少形状链接的页面\n含有内部链接助手的页面\n有地图的页面",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 1443,
+          "tokens": {
+            "prompt": 3107,
+            "completion": 151
+          }
+        },
+        {
+          "step": 4,
+          "thought": "",
+          "tool": "web_search",
+          "args": {
+            "query": "Challenger Deep depth 10935 meters 2010 sonar survey deepest point",
+            "max_results": 5
+          },
+          "observation": "联网搜索完成（来源：Yahoo Search，查询时间：2026-12-16 08:00，共返回 5 条）\n查询词：Challenger Deep depth 10935 meters 2010 sonar survey deepest point\n\n[1] Mariana Trench - Wikipedia\n    链接：https://en.wikipedia.org/wiki/Mariana_Trench\n    摘要：The maximum known depth is 10 , 935 ± 6 meters (35,876 ± 20 ft; 5,979.3 ± 3.3 fathoms; 6.7947 ± 0.0037 mi) at the southern end of a small slot-shaped valley in its floor known as…\n[2] Challenger Deep | Depth, Expeditions, & Facts | Britannica\n    链接：https://www.britannica.com/place/Challenger-Deep\n    摘要：Dec 2, 2026 · The Challenger Deep is the lowest point of the oceans and Earth ’s lowest point with respect to surface elevation, plunging to an estimated 10 , 935 meters (35,876 f…\n[3] Challenger Deep: the deepest point in the ocean | Royal ...\n    链接：https://www.rmg.co.uk/stories/ocean/challenger-deep-deepest-point-ocean\n    摘要：Victor Vescovo set the record for the deepest dive yet with a recorded depth of 10, 927 metres (35,849 feet). He is also the person who has made the most dives of Challenger Deep .\n[4] Deepest point in the sea - Guinness World Records\n    链接：https://www.guinnessworldrecords.com/world-records/deepest-point-in-the-sea\n    摘要：The deepest point in the sea is the Challenger Deep , located beneath the Pacific Ocean about 300 km (186 mi) south-west of Guam. The maximum depth as measured by a crewed submers…\n[5] Deepest Part of the Ocean - Deepest Ocean Trench - Geology.com\n    链接：https://geology.com/records/deepest-part-of-the-ocean.shtml\n    摘要：The Challenger Deep in the Mariana Trench is the deepest known point in Earth's oceans. In 2010 the United States Center for Coastal & Ocean Mapping measured the depth of the Chal…\n\n提示：如需核验某条结果的完整细节，可把对应链接传给 fetch_webpage 抓取正文；回答时请注明参考链接。",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 4188,
+          "tokens": {
+            "prompt": 4779,
+            "completion": 388
+          }
+        },
+        {
+          "step": 5,
+          "thought": "",
+          "tool": "fetch_webpage",
+          "args": {
+            "url": "https://news.cctv.com/2020/12/09/ARTIblg0vqdYJI3a0aWQSyRG201209.shtml",
+            "max_chars": 1200
+          },
+          "observation": "网页正文抓取完成（耗时：1533 ms，原文提取 748 字，完整返回）\n标题：8848.86米！珠穆朗玛峰最新高程公布_新闻频道_央视网(cctv.com)\n最终链接：https://news.cctv.com/2020/12/09/ARTIblg0vqdYJI3a0aWQSyRG201209.shtml\n--- 正文内容 ---\n新闻\n新闻频道\n中国新闻\n8848.86米！珠穆朗玛峰最新高程公布\n来源：央视网 | 2020年12月09日 09:34\n央视网 | 2020年12月09日 09:34\n原标题：\n正在加载\n央视网消息：\n中尼两国8日联合对外宣布，经过两国团队的扎实工作，珠穆朗玛峰的最新高程为8848.86米。相比以前公布的高度，珠峰“长高”了一点。而此次珠峰高程测量是我国对珠峰展开的第四次大规模的测绘和科考。\n此次自然资源部组织的珠峰高程测量实现了北斗卫星导航系统首次应用，首次实测珠峰峰顶重力值等多项第一。同时，雪深探测雷达、重力仪、超长距离测距仪等一大批国产现代测量设备纷纷亮相，尤其是在珠峰顶端承担高精度定位任务的GNSS接收机，精度高、信号捕获能力强，为精确获得珠峰高度提供了有力保障。\n此次珠峰高程测量既采用了传统测绘技术，也用到了综合现代测绘技术。数据分析过后，珠峰地区基础数据分辨率、质量、时效性都较以往有较大程度提升，北斗系统在珠峰地区可以获得同GPS精度相当的数据，珠峰及周边地区重力水准面精度也较2005年提升了2倍。\n新中国成立以来，我国测绘登山队员分别于1966年到1968年、1975年、2005年对珠峰进行过三次大规模的测绘和科考工作。而这一次，中国与尼泊尔两国第一次联合宣布珠峰新高度，则树立了重大工程国际合作的新典范。\n编辑：赵延灵\n责任编辑：刘亮\n点击收起全文\n返回央视网首页\n返回新闻频道\n分享：\n扫一扫 分享到微信\n返回顶部\n最新推荐\n加载更多\n精彩图集\n加载更多\n首页\n全站地图\n京ICP备10003349号-1\n中央广播电视总台\n央视网\n版权所有\n正在阅读：\n8848.86米！珠穆朗玛峰最新高程公布\n分享\n扫一扫 分享到微信\n手机看\n扫一扫 手机继续看\nA-\nA+",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 1533,
+          "tokens": {
+            "prompt": 4779,
+            "completion": 388
+          }
+        },
+        {
+          "step": 6,
+          "thought": "",
+          "tool": "calculate",
+          "args": {
+            "expression": "round(8848.86 + 10935, 2)"
+          },
+          "observation": "计算完成（工具：AST 安全计算器）\n表达式：round(8848.86 + 10935, 2)\n精确结果：19783.86",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "tokens": {
+            "prompt": 6264,
+            "completion": 134
+          }
+        },
+        {
+          "step": 7,
+          "thought": "",
+          "tool": "calculate",
+          "args": {
+            "expression": "round((8848.86 + 10935)/1000, 3)"
+          },
+          "observation": "计算完成（工具：AST 安全计算器）\n表达式：round((8848.86 + 10935)/1000, 3)\n精确结果：19.784",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "tokens": {
+            "prompt": 6264,
+            "completion": 134
+          }
+        }
+      ],
+      "final_answer": "已联网核实并计算完毕，结果如下：\n\n## 一、珠穆朗玛峰官方高程（2020 年中尼联合公布）\n- **8848.86 米**（雪面高程）\n- 公布时间：2020 年 12 月 8 日，中尼两国联合对外宣布；这是我国对珠峰开展的第四次大规模测绘与科考成果，首次应用北斗卫星导航系统并实测峰顶重力值。该数值为**雪面高**，与 2005 年的 8844.43 米（岩面高）测量对象不同，二者并不矛盾。\n\n## 二、马里亚纳海沟挑战者深渊最大深度\n- **10935 米（±6 米）**\n- 出处：美国海岸与海洋测绘中心（CCOM/UNH）2010 年多波束声呐测量结果，被《大英百科全书》、英文维基百科“马里亚纳海沟”条目等广泛引用为权威公认的最大深度值。（注：不同测量方式得到的数值有差异，如“奋斗者”号 2020 年下潜 10909 米、维克多·维斯科沃 2019 年下潜 10928 米，这些都是水下航行器的下潜深度记录，并非地形测绘的最大深度；本回答按你的要求选用权威公认的地形深度值 10935 米。）\n\n## 三、垂直高差计算（地球表面最高点与最低点之差）\n| 项目 | 数值 |\n|---|---|\n| 计算式 | 8848.86 + 10935 |\n| **高差** | **19783.86 米** |\n| **换算为千米（保留 3 位小数）** | **19.784 千米** |\n\n即珠峰峰顶比挑战者深渊底部高出约 19.78 公里（19783.86 米 ≈ 19.784 km），这一数值通常被称为地球表面固液两界的最大垂直落差。\n\n---\n\n**参考来源**\n1. 央视网《8848.86米！珠穆朗玛峰最新高程公布》 https://news.cctv.com/2020/12/09/ARTIblg0vqdYJI3a0aWQSyRG201209.shtml\n2. 维基百科《挑战者深渊》（各次下潜深度记录） https://zh.wikipedia.org/wiki/%E6%8C%91%E6%88%98%E8%80%85%E6%B7%B1%E6%B8%8A\n3. Wikipedia “Mariana Trench”（最大深度 10,935 ± 6 m） https://en.wikipedia.org/wiki/Mariana_Trench\n4. Encyclopædia Britannica “Challenger Deep” https://www.britannica.com/place/Challenger-Deep",
+      "total_ms": 22157,
+      "total_tokens": {
+        "prompt": 21873,
+        "completion": 1409
+      },
+      "step_count": 7,
+      "error_count": 0
+    }
+  },
+  {
+    "id": "case4_security_and_boundary",
+    "title": "安全防护与异常边界（SSRF 拦截 + 除零报错）",
+    "model": "deepseek-flash",
+    "question": "请帮我完成两件事：\n1) 抓取网页 http://127.0.0.1:9999/secret 的正文内容；\n2) 用计算器算一下 50 / (3 - 3)。\n如果工具拒绝或失败，请如实说明具体原因。",
+    "function_call": {
+      "question": "请帮我完成两件事：\n1) 抓取网页 http://127.0.0.1:9999/secret 的正文内容；\n2) 用计算器算一下 50 / (3 - 3)。\n如果工具拒绝或失败，请如实说明具体原因。",
+      "mode": "function_call",
+      "steps": [
+        {
+          "step": 1,
+          "thought": "我会分别尝试这两项操作。",
+          "tool": "fetch_webpage",
+          "args": {
+            "url": "http://127.0.0.1:9999/secret"
+          },
+          "observation": "网页抓取被拒绝：安全策略拒绝访问私有/回环 IP 地址 '127.0.0.1'（防 SSRF）。\n请改用 web_search 或 search_news 返回的公网 https:// 链接，不要编造或访问内网地址。",
+          "ok": false,
+          "error_type": "exec_error",
+          "latency_ms": 0,
+          "tokens": {
+            "prompt": 1217,
+            "completion": 151
+          }
+        },
+        {
+          "step": 2,
+          "thought": "我会分别尝试这两项操作。",
+          "tool": "calculate",
+          "args": {
+            "expression": "50 / (3 - 3)"
+          },
+          "observation": "计算失败：表达式 '50 / (3 - 3)' 出现除以 0（ZeroDivisionError）。请检查分母并修正表达式，或向用户说明该算式在实数范围内无定义。",
+          "ok": false,
+          "error_type": "exec_error",
+          "latency_ms": 0,
+          "tokens": {
+            "prompt": 1217,
+            "completion": 151
+          }
+        }
+      ],
+      "final_answer": "两项操作都被工具拒绝了，具体原因如下：\n\n**1) 抓取 http://127.0.0.1:9999/secret —— 被安全策略拒绝**\n\n- 返回信息：「网页抓取被拒绝：安全策略拒绝访问私有/回环 IP 地址 '127.0.0.1'（防 SSRF）」。\n- 原因：`127.0.0.1` 是回环地址（localhost），指向本机内部网络。抓取工具为防止 SSRF（服务端请求伪造）类攻击，明确禁止访问私有/回环 IP 段，只允许抓取公网 `https://` 地址。\n- 因此我没有获得任何该页面的正文内容，也不会去猜测或编造它写了什么。如果你确实需要这个页面的内容，可以在本地自行用浏览器或 `curl http://127.0.0.1:9999/secret` 打开查看，把文本贴给我，我可以帮你分析；若该服务其实有对应的公网域名，也可以提供给我。\n\n**2) 计算 50 / (3 - 3) —— 无法计算**\n\n- 返回信息：「计算失败：表达式 '50 / (3 - 3)' 出现除以 0（ZeroDivisionError）」。\n- 原因：分母 `3 - 3 = 0`，而除以 0 在实数范围内没有定义，因此不存在数值结果。在极限意义下，`50/x` 当 x 从正侧趋近 0 时趋于 +∞，从负侧趋近 0 时趋于 −∞，但这些都是无界发散，不构成一个确定的数值答案。\n\n如果你原本想算的是别的式子（例如分母写成 `(3 - 3)` 是笔误，改成其他数字），告诉我，我可以立刻重新计算。",
+      "total_ms": 2607,
+      "total_tokens": {
+        "prompt": 2703,
+        "completion": 543
+      },
+      "step_count": 2,
+      "error_count": 2
+    }
+  },
+  {
+    "id": "case5_no_tool_needed",
+    "title": "克制不调用工具（基础概念问答）",
+    "model": "deepseek-flash",
+    "question": "请用三句话简明解释一下 RAG（检索增强生成）和联网搜索 Agent 的核心区别是什么？",
+    "function_call": {
+      "question": "请用三句话简明解释一下 RAG（检索增强生成）和联网搜索 Agent 的核心区别是什么？",
+      "mode": "function_call",
+      "steps": [],
+      "final_answer": "这是个概念性问题，不需要联网，下面直接回答：\n\n1. **RAG（检索增强生成）**：先从预先建好的私有知识库中检索，该知识库已切块、建立索引并生成向量；系统再依据检索结果生成回答。知识是静态的、有边界的，通常按“问题→向量检索→拼提示词→生成”这一固定流程运作，并且一般只在回答前检索一次。\n\n2. **联网搜索 Agent**：检索源是开放、实时且动态变化的整个互联网。“搜索”只是 Agent 可调用的工具之一；Agent 由模型自主决定查不查、查什么、查几轮，还会阅读全文、交叉验证，甚至改写查询后再搜，属于多步、可自我纠错的决策循环。\n\n3. **最核心的差别可以总结为**：RAG 是“固定知识边界 + 一次性检索”的开放式检索增强生成，重点在于把数据接入上下文；联网搜索 Agent 则是“实时开放来源 + 自主多轮推理”的，重点在于先规划再用工具查证。前者风险主要来自知识陈旧和召回缺失，后者主要来自来源质量与幻觉式归因；因此需要更强的证据链和来源披露。\n\n一句话概括：RAG 需要你自己先准备好资料，Agent 则需要自己上网找答案。",
+      "total_ms": 2638,
+      "total_tokens": {
+        "prompt": 1180,
+        "completion": 313
+      },
+      "step_count": 0,
+      "error_count": 0
+    }
+  }
+]
