@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+secret.env
+knowledge/index/embeddings.npy

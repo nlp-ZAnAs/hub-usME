@@ -1,0 +1,12 @@
+{
+  "model_dir": "D:\\BaiduNetdiskDownload\\Qwen3-Embedding-0.6B",
+  "dim": 1024,
+  "count": 82,
+  "normalized": true,
+  "query_instruction": "Instruct: 给定问题，检索能回答它的 AI 概念条目\nQuery: ",
+  "built_at": "2026-12-15 10:20:50",
+  "corpus_sha256": "8cd3fa4b15e55b65",
+  "encode_ms": 4700,
+  "mean_pairwise_sim": 0.4513,
+  "mean_nearest_sim": 0.6908
+}
