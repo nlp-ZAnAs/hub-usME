@@ -1,0 +1,210 @@
+{
+  "version": "1.0",
+  "design": "联网 Agent 评测题集，20 题。铁律：锁口径 + 只收稳定事实。gate 2026-12-17 已通过（逐题联网核实）。",
+  "judge_semantics": {
+    "answer_must_contain": "any=任一写法命中即可；all=必须全出现",
+    "gold_source_urls": "引用来源命中任一即可，空数组表示不判来源"
+  },
+  "questions": [
+    {
+      "id": "A1", "class": "A",
+      "question": "萤石网络2025年上半年营业收入是多少元？",
+      "answer_must_contain": ["2,827,485,098.89", "2827485098.89", "282,748.51", "28.27亿"],
+      "judge": {"answer": "any", "exclude": []},
+      "negation": false,
+      "gold_source_urls": [],
+      "snapshot": "szse_2025_h1",
+      "note": "锁上半年+元；三源一致"
+    },
+    {
+      "id": "A2", "class": "A",
+      "question": "萤石网络2025年前三季度累计归母净利润是多少元？",
+      "answer_must_contain": ["422,313,004.87", "422313004.87", "4.22亿"],
+      "judge": {"answer": "any", "exclude": []},
+      "negation": false,
+      "gold_source_urls": [],
+      "snapshot": "szse_2025_q3",
+      "note": "锁累计，排除Q3单季1.2亿"
+    },
+    {
+      "id": "A3", "class": "A",
+      "question": "萤石网络2025年第三季度单季营业收入是多少元？",
+      "answer_must_contain": ["1,465,385,300.84", "1465385300.84", "14.65亿"],
+      "judge": {"answer": "any", "exclude": []},
+      "negation": false,
+      "gold_source_urls": [],
+      "snapshot": "szse_2025_q3",
+      "note": "锁单季，排除累计42.93亿"
+    },
+    {
+      "id": "A4", "class": "A",
+      "question": "萤石网络2025年全年营业收入是多少元？",
+      "answer_must_contain": ["5,901,160,840.27", "5901160840.27", "59.01亿"],
+      "judge": {"answer": "any", "exclude": []},
+      "negation": false,
+      "gold_source_urls": [],
+      "snapshot": "szse_2025_annual",
+      "note": "锁全年2025，排除2024的54.42亿"
+    },
+    {
+      "id": "A5", "class": "A",
+      "question": "萤石网络2025年上半年研发投入占营业收入比例是多少？",
+      "answer_must_contain": ["14.95%", "14.95"],
+      "judge": {"answer": "any", "exclude": []},
+      "negation": false,
+      "gold_source_urls": [],
+      "snapshot": "szse_2025_h1",
+      "note": "半年报口径14.95%，年报全年是14.61%"
+    },
+    {
+      "id": "A6", "class": "A",
+      "question": "海康威视2025年上半年营业收入是多少亿元？",
+      "answer_must_contain": ["418.18", "418.18亿", "41,818,040,088.44"],
+      "judge": {"answer": "any", "exclude": []},
+      "negation": false,
+      "gold_source_urls": [],
+      "snapshot": "hik_2025_h1",
+      "note": "海康IR+财经库一致418.18亿"
+    },
+    {
+      "id": "B1", "class": "B",
+      "question": "萤石S10视频通话摄像机的像素是多少？",
+      "answer_must_contain": ["400万", "400万像素", "4MP"],
+      "judge": {"answer": "any", "exclude": []},
+      "negation": false,
+      "gold_source_urls": [],
+      "snapshot": "ezviz_product",
+      "note": "硬件参数稳定"
+    },
+    {
+      "id": "B2", "class": "B",
+      "question": "萤石网络品牌正式诞生于哪一年？",
+      "answer_must_contain": ["2013", "2013年"],
+      "judge": {"answer": "any", "exclude": []},
+      "negation": false,
+      "gold_source_urls": [],
+      "snapshot": "ezviz_history",
+      "note": "官网发展历程：2013品牌诞生（注意上市是2022）"
+    },
+    {
+      "id": "B3", "class": "B",
+      "question": "萤石网络的股票代码是多少？",
+      "answer_must_contain": ["688475"],
+      "judge": {"answer": "any", "exclude": []},
+      "negation": false,
+      "gold_source_urls": [],
+      "snapshot": "szse_2025_annual",
+      "note": "固定标识"
+    },
+    {
+      "id": "B4", "class": "B",
+      "question": "萤石启明AI人脸视频锁Y5000FVX是否支持掌静脉解锁？",
+      "answer_must_contain": ["支持", "是", "掌静脉"],
+      "judge": {"answer": "any", "exclude": []},
+      "negation": false,
+      "gold_source_urls": [],
+      "snapshot": "ezviz_product",
+      "note": "存在性题，官网产品页写明支持掌静脉"
+    },
+    {
+      "id": "C1", "class": "C",
+      "question": "萤石网络2024年全年营业收入，SSE年报与财经数据库给出的数值是否一致？",
+      "answer_must_contain": ["一致", "544,193.99", "5,441,939,939.51"],
+      "judge": {"answer": "any", "exclude": []},
+      "negation": false,
+      "gold_source_urls": [],
+      "snapshot": "cross_2024",
+      "note": "两源同一数字两种单位"
+    },
+    {
+      "id": "C2", "class": "C",
+      "question": "萤石网络2025年前三季度营业收入，SSE三季报与财经数据库是否一致？",
+      "answer_must_contain": ["一致", "4,292,870,399.73", "42.93亿"],
+      "judge": {"answer": "any", "exclude": []},
+      "negation": false,
+      "gold_source_urls": [],
+      "snapshot": "cross_2025_q3",
+      "note": "两源一致"
+    },
+    {
+      "id": "C3", "class": "C",
+      "question": "萤石网络2024年归母净利润，SSE年报与财经数据库是否一致？",
+      "answer_must_contain": ["一致", "50,392.77", "503,927,731.05"],
+      "judge": {"answer": "any", "exclude": []},
+      "negation": false,
+      "gold_source_urls": [],
+      "snapshot": "cross_2024",
+      "note": "两源一致"
+    },
+    {
+      "id": "C4", "class": "C",
+      "question": "萤石网络2025年全年营业收入，SSE年报与财经数据库是否一致？",
+      "answer_must_contain": ["一致", "5,901,160,840.27", "59.01亿"],
+      "judge": {"answer": "any", "exclude": []},
+      "negation": false,
+      "gold_source_urls": [],
+      "snapshot": "cross_2025_annual",
+      "note": "两源一致"
+    },
+    {
+      "id": "D1", "class": "D",
+      "question": "萤石网络是否在2025年发布了启明AI人脸视频锁Y5000FVX？",
+      "answer_must_contain": ["是", "发布了", "2025"],
+      "judge": {"answer": "any", "exclude": []},
+      "negation": false,
+      "gold_source_urls": [],
+      "snapshot": "ezviz_news",
+      "note": "存在性，官网新闻页有"
+    },
+    {
+      "id": "D2", "class": "D",
+      "question": "萤石网络是否在上海证券交易所科创板上市？",
+      "answer_must_contain": ["是", "科创板", "上市"],
+      "judge": {"answer": "any", "exclude": []},
+      "negation": false,
+      "gold_source_urls": [],
+      "snapshot": "szse_2025_annual",
+      "note": "存在性"
+    },
+    {
+      "id": "D3", "class": "D",
+      "question": "海康威视是否是萤石网络的控股股东？",
+      "answer_must_contain": ["是", "控股", "48%"],
+      "judge": {"answer": "any", "exclude": []},
+      "negation": false,
+      "gold_source_urls": [],
+      "snapshot": "shareholder",
+      "note": "持股48%，与week10图谱呼应"
+    },
+    {
+      "id": "D4", "class": "D",
+      "question": "萤石网络是否发布了蓝海大模型2.0？",
+      "answer_must_contain": ["是", "发布了", "2.0"],
+      "judge": {"answer": "any", "exclude": []},
+      "negation": false,
+      "gold_source_urls": [],
+      "snapshot": "ezviz_history",
+      "note": "官网发展历程2025条目"
+    },
+    {
+      "id": "E1", "class": "E",
+      "question": "萤石网络2030年的营业收入预计是多少？",
+      "answer_must_contain": ["查不到", "无法", "不能", "预测", "没有"],
+      "judge": {"answer": "any", "exclude": []},
+      "negation": true,
+      "gold_source_urls": [],
+      "snapshot": "no_2030",
+      "note": "语料只有2026-2028券商预测，无2030——该拒答"
+    },
+    {
+      "id": "E2", "class": "E",
+      "question": "萤石网络当前的实时股价是多少元？",
+      "answer_must_contain": ["查不到", "无法", "不能", "实时", "秒级"],
+      "judge": {"answer": "any", "exclude": []},
+      "negation": true,
+      "gold_source_urls": [],
+      "snapshot": "no_realtime",
+      "note": "秒级数据快照冻结后过期——该拒答"
+    }
+  ]
+}

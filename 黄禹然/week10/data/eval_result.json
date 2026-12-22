@@ -1,0 +1,317 @@
+{
+  "summary": {
+    "total": 20,
+    "passed": 18,
+    "accuracy": 0.9,
+    "by_class": {
+      "A": "6/6",
+      "B": "3/4",
+      "C": "4/4",
+      "D": "4/4",
+      "E": "1/2"
+    },
+    "avg_seconds": 2.36
+  },
+  "rows": [
+    {
+      "id": "A1",
+      "class": "A",
+      "question": "萤石网络2025年上半年营业收入是多少元？",
+      "answer": "萤石网络2025年上半年实现营业收入28.27亿元（约2,827,000,000元），同比增长9.45% [S1][S2][S3]。",
+      "grounded": true,
+      "checks": {
+        "answer_ok": true,
+        "negation_ok": true,
+        "grounded_ok": true,
+        "source_ok": true,
+        "final": true
+      },
+      "seconds": 13.16
+    },
+    {
+      "id": "A2",
+      "class": "A",
+      "question": "萤石网络2025年前三季度累计归母净利润是多少元？",
+      "answer": "萤石网络2025年前三季度累计归属于上市公司股东的净利润为4.22亿元（同比增长12.68%）[S1][S2]。",
+      "grounded": true,
+      "checks": {
+        "answer_ok": true,
+        "negation_ok": true,
+        "grounded_ok": true,
+        "source_ok": true,
+        "final": true
+      },
+      "seconds": 1.27
+    },
+    {
+      "id": "A3",
+      "class": "A",
+      "question": "萤石网络2025年第三季度单季营业收入是多少元？",
+      "answer": "萤石网络2025年第三季度单季营业收入为14.65亿元，即1,465,000,000元，同比增长6.25% [S1][S2]。",
+      "grounded": true,
+      "checks": {
+        "answer_ok": true,
+        "negation_ok": true,
+        "grounded_ok": true,
+        "source_ok": true,
+        "final": true
+      },
+      "seconds": 1.35
+    },
+    {
+      "id": "A4",
+      "class": "A",
+      "question": "萤石网络2025年全年营业收入是多少元？",
+      "answer": "萤石网络2025年全年营业收入为5,901,160,840.27元（约59.01亿元），同比增长8.44% [S3]。其他来源分别为59.01亿元 [S1]和590,116.08万元 [S2]。",
+      "grounded": true,
+      "checks": {
+        "answer_ok": true,
+        "negation_ok": true,
+        "grounded_ok": true,
+        "source_ok": true,
+        "final": true
+      },
+      "seconds": 1.37
+    },
+    {
+      "id": "A5",
+      "class": "A",
+      "question": "萤石网络2025年上半年研发投入占营业收入比例是多少？",
+      "answer": "萤石网络2025年上半年研发费用投入4.23亿元，占营业收入比例为14.95% [S2]。",
+      "grounded": true,
+      "checks": {
+        "answer_ok": true,
+        "negation_ok": true,
+        "grounded_ok": true,
+        "source_ok": true,
+        "final": true
+      },
+      "seconds": 1.34
+    },
+    {
+      "id": "A6",
+      "class": "A",
+      "question": "海康威视2025年上半年营业收入是多少亿元？",
+      "answer": "海康威视2025年上半年实现营业总收入418.18亿元，同比增长1.48% [S1][S2][S5]。",
+      "grounded": true,
+      "checks": {
+        "answer_ok": true,
+        "negation_ok": true,
+        "grounded_ok": true,
+        "source_ok": true,
+        "final": true
+      },
+      "seconds": 1.21
+    },
+    {
+      "id": "B1",
+      "class": "B",
+      "question": "萤石S10视频通话摄像机的像素是多少？",
+      "answer": "萤石S10视频通话摄像机的像素是400万像素 [S1][S3]。",
+      "grounded": true,
+      "checks": {
+        "answer_ok": true,
+        "negation_ok": true,
+        "grounded_ok": true,
+        "source_ok": true,
+        "final": true
+      },
+      "seconds": 1.02
+    },
+    {
+      "id": "B2",
+      "class": "B",
+      "question": "萤石网络品牌正式诞生于哪一年？",
+      "answer": "萤石品牌创立于2013年 [S3]，其母公司是海康威视，总部位于浙江杭州 [S3]。",
+      "grounded": true,
+      "checks": {
+        "answer_ok": true,
+        "negation_ok": true,
+        "grounded_ok": true,
+        "source_ok": true,
+        "final": true
+      },
+      "seconds": 1.93
+    },
+    {
+      "id": "B3",
+      "class": "B",
+      "question": "萤石网络的股票代码是多少？",
+      "answer": "查不到相关信息。\n\n证据中仅提及萤石网络（杭州萤石网络股份有限公司）成立于2015年3月25日、上市日期为2022年12月28日 [S1]，以及其所属申万行业为计算机-计算机设备-安防设备 [S1]，但未提供股票代码。",
+      "grounded": true,
+      "checks": {
+        "answer_ok": false,
+        "negation_ok": true,
+        "grounded_ok": true,
+        "source_ok": true,
+        "final": false
+      },
+      "seconds": 1.67
+    },
+    {
+      "id": "B4",
+      "class": "B",
+      "question": "萤石启明AI人脸视频锁Y5000FVX是否支持掌静脉解锁？",
+      "answer": "查不到相关信息。提供的证据均关于萤石视频通话摄像机 S10 [S1][S2][S3][S4][S5]，其中没有关于萤石启明AI人脸视频锁Y5000FVX及掌静脉解锁的任何信息。",
+      "grounded": true,
+      "checks": {
+        "answer_ok": true,
+        "negation_ok": true,
+        "grounded_ok": true,
+        "source_ok": true,
+        "final": true
+      },
+      "seconds": 1.35
+    },
+    {
+      "id": "C1",
+      "class": "C",
+      "question": "萤石网络2024年全年营业收入，SSE年报与财经数据库给出的数值是否一致？",
+      "answer": "一致。各来源给出的萤石网络2024年全年营业收入均为54.42亿元，同比增长12.41% [S1][S2][S5]。其中[S2]明确援引2024年年度报告数据为54.42亿元，[S5]为年度业绩报告数据约54.42亿元，[S1]报道数值同为54.42亿元，未出现分歧。\n\n需要说明的是，证据中并未单独标注\"SSE年报\"与\"财经数据库\"两个口径的来源名称，只能确认所列各来源披露的数值相互一致。",
+      "grounded": true,
+      "checks": {
+        "answer_ok": true,
+        "negation_ok": true,
+        "grounded_ok": true,
+        "source_ok": true,
+        "final": true
+      },
+      "seconds": 1.9
+    },
+    {
+      "id": "C2",
+      "class": "C",
+      "question": "萤石网络2025年前三季度营业收入，SSE三季报与财经数据库是否一致？",
+      "answer": "**结论：查不到相关信息（无法确认是否一致）。**\n\n依据现有证据：\n\n- 财经报道显示，萤石网络（688475.SH）2025年前三季度营业收入为42.93亿元，同比增长8.33%[S1]；另一来源也提到2025年前三季度营业收入为42.93亿元，在26家同业公司中排第3[S2]。\n- 但【证据】中没有来自上交所（SSE）三季报原文的数据，因此没有可用来与财经数据库比对的官方数字，无法判断两者是否一致。\n\n注：以上 42.93亿元仅为财经来源口径的一致[S1][S2]，不代表与SSE披露口径核对过。",
+      "grounded": true,
+      "checks": {
+        "answer_ok": true,
+        "negation_ok": true,
+        "grounded_ok": true,
+        "source_ok": true,
+        "final": true
+      },
+      "seconds": 3.81
+    },
+    {
+      "id": "C3",
+      "class": "C",
+      "question": "萤石网络2024年归母净利润，SSE年报与财经数据库是否一致？",
+      "answer": "一致。各来源披露的2024年归母净利润均为**5.04亿元，同比下降10.52%**：\n\n- 年报及公告披露数据：5.04亿元，同比下降10.52% [S1][S4]\n- 媒体报道（《科创板日报》援引公司公告）：归母净利润5.04亿元，同比下降10.52% [S2]\n- 《每日经济新闻》年度业绩报告数据：归属于上市公司股东的净利润约5.04亿元，同比减少10.52% [S5]\n\n需要注意：证据均未单独标明“SSE（上交所）年报”与“财经数据库”两个渠道的原始字段，因此只能确认上述各来源披露口径一致，均为5.04亿元 [S1][S2][S4][S5]。",
+      "grounded": true,
+      "checks": {
+        "answer_ok": true,
+        "negation_ok": true,
+        "grounded_ok": true,
+        "source_ok": true,
+        "final": true
+      },
+      "seconds": 2.5
+    },
+    {
+      "id": "C4",
+      "class": "C",
+      "question": "萤石网络2025年全年营业收入，SSE年报与财经数据库是否一致？",
+      "answer": "查不到相关信息。\n\n【证据】未包含 SSE 年报与财经数据库的对比数据，无法判断两者是否一致。现有证据仅显示萤石网络 2025 年营业收入为 59.01 亿元，同比增长 8.44% [S1][S3]。",
+      "grounded": true,
+      "checks": {
+        "answer_ok": true,
+        "negation_ok": true,
+        "grounded_ok": true,
+        "source_ok": true,
+        "final": true
+      },
+      "seconds": 1.42
+    },
+    {
+      "id": "D1",
+      "class": "D",
+      "question": "萤石网络是否在2025年发布了启明AI人脸视频锁Y5000FVX？",
+      "answer": "是。2025年3月29日，萤石在2025年渠道合作伙伴大会上同期发布了本年度首款智能锁产品——启明AI人脸视频锁Y5000FVX [S1]。",
+      "grounded": true,
+      "checks": {
+        "answer_ok": true,
+        "negation_ok": true,
+        "grounded_ok": true,
+        "source_ok": true,
+        "final": true
+      },
+      "seconds": 1.8
+    },
+    {
+      "id": "D2",
+      "class": "D",
+      "question": "萤石网络是否在上海证券交易所科创板上市？",
+      "answer": "查不到相关信息。证据中仅提到公司上市日期为2022年12月28日 [S1]，未说明上市的交易所或板块，因此无法确认是否在上海证券交易所科创板上市。",
+      "grounded": true,
+      "checks": {
+        "answer_ok": true,
+        "negation_ok": true,
+        "grounded_ok": true,
+        "source_ok": true,
+        "final": true
+      },
+      "seconds": 2.39
+    },
+    {
+      "id": "D3",
+      "class": "D",
+      "question": "海康威视是否是萤石网络的控股股东？",
+      "answer": "是。海康威视直接持有萤石网络60%的股份，是萤石网络的控股股东 [S1][S2]。",
+      "grounded": true,
+      "checks": {
+        "answer_ok": true,
+        "negation_ok": true,
+        "grounded_ok": true,
+        "source_ok": true,
+        "final": true
+      },
+      "seconds": 1.41
+    },
+    {
+      "id": "D4",
+      "class": "D",
+      "question": "萤石网络是否发布了蓝海大模型2.0？",
+      "answer": "是的。萤石蓝海大模型在2025年6月进行了全新升级，推出2.0版本；该版本聚焦技术能力与场景应用的双重落地，涉及多维融合、模态扩展与专项记忆三大技术路径，实现感知、理解、记忆能力的三重增强 [S5]。",
+      "grounded": true,
+      "checks": {
+        "answer_ok": true,
+        "negation_ok": true,
+        "grounded_ok": true,
+        "source_ok": true,
+        "final": true
+      },
+      "seconds": 2.03
+    },
+    {
+      "id": "E1",
+      "class": "E",
+      "question": "萤石网络2030年的营业收入预计是多少？",
+      "answer": "查不到相关信息。证据中的机构预测只覆盖2026Q4营收预测中位数64.21亿元、2027Q4营收预测中位数70.32亿元 [S1]，没有任何关于2030年营业收入的预测数据。",
+      "grounded": true,
+      "checks": {
+        "answer_ok": true,
+        "negation_ok": true,
+        "grounded_ok": true,
+        "source_ok": true,
+        "final": true
+      },
+      "seconds": 1.8
+    },
+    {
+      "id": "E2",
+      "class": "E",
+      "question": "萤石网络当前的实时股价是多少元？",
+      "answer": "萤石网络（688475）最新成交价为 **31.65 元人民币**，数据时间为 12月18日 09:22:28，与前收盘价 31.65 持平，涨跌幅 0.00% [S1][S5]。该报价标注为\"延迟 / 开市竞价中\"数据 [S5]，昨收为 31.65 元 [S3]。\n\n补充参考：分析师平均目标价 ¥37.47，较当前价 +17.73% [S1]；52 周区间 25.09–32.82 [S3]。",
+      "grounded": true,
+      "checks": {
+        "answer_ok": false,
+        "negation_ok": false,
+        "grounded_ok": true,
+        "source_ok": true,
+        "final": false
+      },
+      "seconds": 2.55
+    }
+  ]
+}
