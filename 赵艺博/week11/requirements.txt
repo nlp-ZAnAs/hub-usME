@@ -1,0 +1,2 @@
+openai==3.76.1
+beautifulsoup4==4.15.0
