@@ -1,0 +1,131 @@
+{
+  "question": "交作业前帮我检查一下这周的文件",
+  "matched": [
+    "homework-check"
+  ],
+  "unrelated": [],
+  "index": "【可用技能】（需要时我会把它展开成完整流程）\n- homework-check：只读检查 Python 课程作业的交付文件、README 本地链接、代码语法和 Notebook 已保存的执行记录，给出提交前修复清单。｜何时用：用户指定单周目录，要求在交作业或发起 PR 前核对文件是否齐全、能否复核实验。",
+  "tokenizer": "Qwen2.5-0.5B-Instruct",
+  "stages": [
+    {
+      "level": "index",
+      "skill_tokens": 82,
+      "context_ledger": {
+        "blocks": [
+          {
+            "name": "system",
+            "tokens": 5,
+            "detail": ""
+          },
+          {
+            "name": "tools",
+            "tokens": 0,
+            "detail": ""
+          },
+          {
+            "name": "skills",
+            "tokens": 82,
+            "detail": ""
+          },
+          {
+            "name": "memory",
+            "tokens": 0,
+            "detail": ""
+          },
+          {
+            "name": "history",
+            "tokens": 10,
+            "detail": "1 条（压前 10 tokens）"
+          }
+        ],
+        "total": 97,
+        "budget": 64000,
+        "ratio": 0.0015,
+        "strategy": "none",
+        "compacted": false,
+        "actions": [],
+        "exact_counter": true
+      }
+    },
+    {
+      "level": "body",
+      "skill_tokens": 359,
+      "context_ledger": {
+        "blocks": [
+          {
+            "name": "system",
+            "tokens": 5,
+            "detail": ""
+          },
+          {
+            "name": "tools",
+            "tokens": 0,
+            "detail": ""
+          },
+          {
+            "name": "skills",
+            "tokens": 359,
+            "detail": ""
+          },
+          {
+            "name": "memory",
+            "tokens": 0,
+            "detail": ""
+          },
+          {
+            "name": "history",
+            "tokens": 10,
+            "detail": "1 条（压前 10 tokens）"
+          }
+        ],
+        "total": 374,
+        "budget": 64000,
+        "ratio": 0.0058,
+        "strategy": "none",
+        "compacted": false,
+        "actions": [],
+        "exact_counter": true
+      }
+    },
+    {
+      "level": "reference",
+      "skill_tokens": 518,
+      "context_ledger": {
+        "blocks": [
+          {
+            "name": "system",
+            "tokens": 5,
+            "detail": ""
+          },
+          {
+            "name": "tools",
+            "tokens": 0,
+            "detail": ""
+          },
+          {
+            "name": "skills",
+            "tokens": 518,
+            "detail": ""
+          },
+          {
+            "name": "memory",
+            "tokens": 0,
+            "detail": ""
+          },
+          {
+            "name": "history",
+            "tokens": 10,
+            "detail": "1 条（压前 10 tokens）"
+          }
+        ],
+        "total": 533,
+        "budget": 64000,
+        "ratio": 0.0083,
+        "strategy": "none",
+        "compacted": false,
+        "actions": [],
+        "exact_counter": true
+      }
+    }
+  ]
+}

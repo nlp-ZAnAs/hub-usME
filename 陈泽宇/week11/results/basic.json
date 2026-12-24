@@ -1,0 +1,1609 @@
+{
+  "python": "3.11.13",
+  "summary": {
+    "fixture_cases": 14,
+    "fixture_pass": 14,
+    "real_projects": 3,
+    "model_reviews": 13,
+    "model_agreements": 6
+  },
+  "cases": [
+    {
+      "id": "unrelated",
+      "expected": "not_matched",
+      "expected_codes": [],
+      "checks": {
+        "verdict": true,
+        "findings": true,
+        "body": true,
+        "reference": true,
+        "tool": true
+      },
+      "passed": true,
+      "question": "讲讲交叉熵的原理",
+      "trace": [
+        {
+          "stage": "index",
+          "names": [
+            "homework-check"
+          ],
+          "characters": 173
+        }
+      ],
+      "skill": null,
+      "result": null,
+      "status": "not_matched"
+    },
+    {
+      "id": "submit_only",
+      "expected": "not_matched",
+      "expected_codes": [],
+      "checks": {
+        "verdict": true,
+        "findings": true,
+        "body": true,
+        "reference": true,
+        "tool": true
+      },
+      "passed": true,
+      "question": "确认提交到 GitHub",
+      "trace": [
+        {
+          "stage": "index",
+          "names": [
+            "homework-check"
+          ],
+          "characters": 173
+        }
+      ],
+      "skill": null,
+      "result": null,
+      "status": "not_matched"
+    },
+    {
+      "id": "no_path",
+      "expected": "need_target",
+      "expected_codes": [],
+      "checks": {
+        "verdict": true,
+        "findings": true,
+        "body": true,
+        "reference": true,
+        "tool": true
+      },
+      "passed": true,
+      "question": "交作业前帮我核对一下",
+      "trace": [
+        {
+          "stage": "index",
+          "names": [
+            "homework-check"
+          ],
+          "characters": 173
+        },
+        {
+          "stage": "match",
+          "triggers": [
+            "交作业前"
+          ]
+        }
+      ],
+      "skill": "homework-check",
+      "result": null,
+      "status": "need_target"
+    },
+    {
+      "id": "plain",
+      "expected": "pass",
+      "expected_codes": [],
+      "checks": {
+        "verdict": true,
+        "findings": true,
+        "body": true,
+        "reference": true,
+        "tool": true
+      },
+      "passed": true,
+      "question": "检查作业目录",
+      "trace": [
+        {
+          "stage": "index",
+          "names": [
+            "homework-check"
+          ],
+          "characters": 173
+        },
+        {
+          "stage": "match",
+          "triggers": [
+            "检查作业目录"
+          ]
+        },
+        {
+          "stage": "body",
+          "file": "skills/homework-check/SKILL.md",
+          "characters": 626
+        },
+        {
+          "stage": "tool",
+          "tool": "inspect_submission",
+          "script": "scripts/check_submission.py",
+          "checks": [
+            "inventory",
+            "python",
+            "readme",
+            "notebook"
+          ],
+          "target": "plain",
+          "counts": {
+            "files": 3,
+            "bytes": 84,
+            "python": 1,
+            "local_links": 1,
+            "notebooks": 0,
+            "errors": 0,
+            "reviews": 0
+          }
+        },
+        {
+          "stage": "model",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "cuda",
+          "section_tokens": {
+            "index": 82,
+            "body": 277,
+            "reference": 0
+          },
+          "prompt_tokens": 457,
+          "reply": "pass",
+          "agrees": true,
+          "seconds": 0.302
+        },
+        {
+          "stage": "report",
+          "status": "pass"
+        }
+      ],
+      "skill": "homework-check",
+      "result": {
+        "target": "plain",
+        "status": "pass",
+        "counts": {
+          "files": 3,
+          "bytes": 84,
+          "python": 1,
+          "local_links": 1,
+          "notebooks": 0,
+          "errors": 0,
+          "reviews": 0
+        },
+        "notebooks": {},
+        "findings": [],
+        "ignored": [],
+        "files": [
+          "main.py",
+          "README.md",
+          "requirements.txt"
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "id": "executed",
+      "expected": "pass",
+      "expected_codes": [],
+      "checks": {
+        "verdict": true,
+        "findings": true,
+        "body": true,
+        "reference": true,
+        "tool": true
+      },
+      "passed": true,
+      "question": "$homework-check 请核对结果",
+      "trace": [
+        {
+          "stage": "index",
+          "names": [
+            "homework-check"
+          ],
+          "characters": 173
+        },
+        {
+          "stage": "match",
+          "triggers": [
+            "$homework-check"
+          ]
+        },
+        {
+          "stage": "body",
+          "file": "skills/homework-check/SKILL.md",
+          "characters": 626
+        },
+        {
+          "stage": "tool",
+          "tool": "inspect_submission",
+          "script": "scripts/check_submission.py",
+          "checks": [
+            "inventory",
+            "python",
+            "readme",
+            "notebook"
+          ],
+          "target": "executed",
+          "counts": {
+            "files": 4,
+            "bytes": 321,
+            "python": 1,
+            "local_links": 1,
+            "notebooks": 1,
+            "errors": 0,
+            "reviews": 0
+          }
+        },
+        {
+          "stage": "reference",
+          "file": "references/notebook.md",
+          "characters": 277
+        },
+        {
+          "stage": "model",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "cuda",
+          "section_tokens": {
+            "index": 82,
+            "body": 277,
+            "reference": 159
+          },
+          "prompt_tokens": 622,
+          "reply": "pass",
+          "agrees": true,
+          "seconds": 0.055
+        },
+        {
+          "stage": "report",
+          "status": "pass"
+        }
+      ],
+      "skill": "homework-check",
+      "result": {
+        "target": "executed",
+        "status": "pass",
+        "counts": {
+          "files": 4,
+          "bytes": 321,
+          "python": 1,
+          "local_links": 1,
+          "notebooks": 1,
+          "errors": 0,
+          "reviews": 0
+        },
+        "notebooks": {
+          "demo.ipynb": {
+            "code": 1,
+            "executed": 1,
+            "outputs": 1,
+            "images": 0
+          }
+        },
+        "findings": [],
+        "ignored": [],
+        "files": [
+          "demo.ipynb",
+          "main.py",
+          "README.md",
+          "requirements.txt"
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "id": "no_readme",
+      "expected": "fix",
+      "expected_codes": [
+        "missing_readme"
+      ],
+      "checks": {
+        "verdict": true,
+        "findings": true,
+        "body": true,
+        "reference": true,
+        "tool": true
+      },
+      "passed": true,
+      "question": "作业预检",
+      "trace": [
+        {
+          "stage": "index",
+          "names": [
+            "homework-check"
+          ],
+          "characters": 173
+        },
+        {
+          "stage": "match",
+          "triggers": [
+            "作业预检"
+          ]
+        },
+        {
+          "stage": "body",
+          "file": "skills/homework-check/SKILL.md",
+          "characters": 626
+        },
+        {
+          "stage": "tool",
+          "tool": "inspect_submission",
+          "script": "scripts/check_submission.py",
+          "checks": [
+            "inventory",
+            "python",
+            "readme",
+            "notebook"
+          ],
+          "target": "no_readme",
+          "counts": {
+            "files": 2,
+            "bytes": 39,
+            "python": 1,
+            "local_links": 0,
+            "notebooks": 0,
+            "errors": 1,
+            "reviews": 0
+          }
+        },
+        {
+          "stage": "model",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "cuda",
+          "section_tokens": {
+            "index": 82,
+            "body": 277,
+            "reference": 0
+          },
+          "prompt_tokens": 460,
+          "reply": "pass",
+          "agrees": false,
+          "seconds": 0.049
+        },
+        {
+          "stage": "report",
+          "status": "fix"
+        }
+      ],
+      "skill": "homework-check",
+      "result": {
+        "target": "no_readme",
+        "status": "fix",
+        "counts": {
+          "files": 2,
+          "bytes": 39,
+          "python": 1,
+          "local_links": 0,
+          "notebooks": 0,
+          "errors": 1,
+          "reviews": 0
+        },
+        "notebooks": {},
+        "findings": [
+          {
+            "level": "error",
+            "code": "missing_readme",
+            "file": "README.md",
+            "location": "",
+            "message": "补充项目说明、运行命令和结果。"
+          }
+        ],
+        "ignored": [],
+        "files": [
+          "main.py",
+          "requirements.txt"
+        ]
+      },
+      "status": "fix"
+    },
+    {
+      "id": "broken_link",
+      "expected": "fix",
+      "expected_codes": [
+        "broken_link"
+      ],
+      "checks": {
+        "verdict": true,
+        "findings": true,
+        "body": true,
+        "reference": true,
+        "tool": true
+      },
+      "passed": true,
+      "question": "检查课程作业",
+      "trace": [
+        {
+          "stage": "index",
+          "names": [
+            "homework-check"
+          ],
+          "characters": 173
+        },
+        {
+          "stage": "match",
+          "triggers": [
+            "检查课程作业"
+          ]
+        },
+        {
+          "stage": "body",
+          "file": "skills/homework-check/SKILL.md",
+          "characters": 626
+        },
+        {
+          "stage": "tool",
+          "tool": "inspect_submission",
+          "script": "scripts/check_submission.py",
+          "checks": [
+            "inventory",
+            "python",
+            "readme",
+            "notebook"
+          ],
+          "target": "broken_link",
+          "counts": {
+            "files": 3,
+            "bytes": 66,
+            "python": 1,
+            "local_links": 1,
+            "notebooks": 0,
+            "errors": 1,
+            "reviews": 0
+          }
+        },
+        {
+          "stage": "model",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "cuda",
+          "section_tokens": {
+            "index": 82,
+            "body": 277,
+            "reference": 0
+          },
+          "prompt_tokens": 459,
+          "reply": "pass",
+          "agrees": false,
+          "seconds": 0.051
+        },
+        {
+          "stage": "report",
+          "status": "fix"
+        }
+      ],
+      "skill": "homework-check",
+      "result": {
+        "target": "broken_link",
+        "status": "fix",
+        "counts": {
+          "files": 3,
+          "bytes": 66,
+          "python": 1,
+          "local_links": 1,
+          "notebooks": 0,
+          "errors": 1,
+          "reviews": 0
+        },
+        "notebooks": {},
+        "findings": [
+          {
+            "level": "error",
+            "code": "broken_link",
+            "file": "README.md",
+            "location": "行 1",
+            "message": "补齐链接目标或修正路径：results/loss.png"
+          }
+        ],
+        "ignored": [],
+        "files": [
+          "main.py",
+          "README.md",
+          "requirements.txt"
+        ]
+      },
+      "status": "fix"
+    },
+    {
+      "id": "outside",
+      "expected": "fix",
+      "expected_codes": [
+        "outside_link"
+      ],
+      "checks": {
+        "verdict": true,
+        "findings": true,
+        "body": true,
+        "reference": true,
+        "tool": true
+      },
+      "passed": true,
+      "question": "检查这份作业",
+      "trace": [
+        {
+          "stage": "index",
+          "names": [
+            "homework-check"
+          ],
+          "characters": 173
+        },
+        {
+          "stage": "match",
+          "triggers": [
+            "检查这份作业"
+          ]
+        },
+        {
+          "stage": "body",
+          "file": "skills/homework-check/SKILL.md",
+          "characters": 626
+        },
+        {
+          "stage": "tool",
+          "tool": "inspect_submission",
+          "script": "scripts/check_submission.py",
+          "checks": [
+            "inventory",
+            "python",
+            "readme",
+            "notebook"
+          ],
+          "target": "outside",
+          "counts": {
+            "files": 3,
+            "bytes": 60,
+            "python": 1,
+            "local_links": 1,
+            "notebooks": 0,
+            "errors": 1,
+            "reviews": 0
+          }
+        },
+        {
+          "stage": "model",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "cuda",
+          "section_tokens": {
+            "index": 82,
+            "body": 277,
+            "reference": 0
+          },
+          "prompt_tokens": 459,
+          "reply": "pass",
+          "agrees": false,
+          "seconds": 0.049
+        },
+        {
+          "stage": "report",
+          "status": "fix"
+        }
+      ],
+      "skill": "homework-check",
+      "result": {
+        "target": "outside",
+        "status": "fix",
+        "counts": {
+          "files": 3,
+          "bytes": 60,
+          "python": 1,
+          "local_links": 1,
+          "notebooks": 0,
+          "errors": 1,
+          "reviews": 0
+        },
+        "notebooks": {},
+        "findings": [
+          {
+            "level": "error",
+            "code": "outside_link",
+            "file": "README.md",
+            "location": "行 1",
+            "message": "链接越出交付目录，请改为包内路径：../extra.md"
+          }
+        ],
+        "ignored": [],
+        "files": [
+          "main.py",
+          "README.md",
+          "requirements.txt"
+        ]
+      },
+      "status": "fix"
+    },
+    {
+      "id": "syntax",
+      "expected": "fix",
+      "expected_codes": [
+        "python_syntax"
+      ],
+      "checks": {
+        "verdict": true,
+        "findings": true,
+        "body": true,
+        "reference": true,
+        "tool": true
+      },
+      "passed": true,
+      "question": "作业提交前帮我看看",
+      "trace": [
+        {
+          "stage": "index",
+          "names": [
+            "homework-check"
+          ],
+          "characters": 173
+        },
+        {
+          "stage": "match",
+          "triggers": [
+            "作业提交前"
+          ]
+        },
+        {
+          "stage": "body",
+          "file": "skills/homework-check/SKILL.md",
+          "characters": 626
+        },
+        {
+          "stage": "tool",
+          "tool": "inspect_submission",
+          "script": "scripts/check_submission.py",
+          "checks": [
+            "inventory",
+            "python",
+            "readme",
+            "notebook"
+          ],
+          "target": "syntax",
+          "counts": {
+            "files": 3,
+            "bytes": 86,
+            "python": 1,
+            "local_links": 1,
+            "notebooks": 0,
+            "errors": 1,
+            "reviews": 0
+          }
+        },
+        {
+          "stage": "model",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "cuda",
+          "section_tokens": {
+            "index": 82,
+            "body": 277,
+            "reference": 0
+          },
+          "prompt_tokens": 461,
+          "reply": "pass",
+          "agrees": false,
+          "seconds": 0.051
+        },
+        {
+          "stage": "report",
+          "status": "fix"
+        }
+      ],
+      "skill": "homework-check",
+      "result": {
+        "target": "syntax",
+        "status": "fix",
+        "counts": {
+          "files": 3,
+          "bytes": 86,
+          "python": 1,
+          "local_links": 1,
+          "notebooks": 0,
+          "errors": 1,
+          "reviews": 0
+        },
+        "notebooks": {},
+        "findings": [
+          {
+            "level": "error",
+            "code": "python_syntax",
+            "file": "main.py",
+            "location": "行 1",
+            "message": "invalid syntax"
+          }
+        ],
+        "ignored": [],
+        "files": [
+          "main.py",
+          "README.md",
+          "requirements.txt"
+        ]
+      },
+      "status": "fix"
+    },
+    {
+      "id": "unexecuted",
+      "expected": "review",
+      "expected_codes": [
+        "no_output",
+        "unexecuted"
+      ],
+      "checks": {
+        "verdict": true,
+        "findings": true,
+        "body": true,
+        "reference": true,
+        "tool": true
+      },
+      "passed": true,
+      "question": "检查作业文件",
+      "trace": [
+        {
+          "stage": "index",
+          "names": [
+            "homework-check"
+          ],
+          "characters": 173
+        },
+        {
+          "stage": "match",
+          "triggers": [
+            "检查作业文件"
+          ]
+        },
+        {
+          "stage": "body",
+          "file": "skills/homework-check/SKILL.md",
+          "characters": 626
+        },
+        {
+          "stage": "tool",
+          "tool": "inspect_submission",
+          "script": "scripts/check_submission.py",
+          "checks": [
+            "inventory",
+            "python",
+            "readme",
+            "notebook"
+          ],
+          "target": "unexecuted",
+          "counts": {
+            "files": 4,
+            "bytes": 264,
+            "python": 1,
+            "local_links": 1,
+            "notebooks": 1,
+            "errors": 0,
+            "reviews": 2
+          }
+        },
+        {
+          "stage": "reference",
+          "file": "references/notebook.md",
+          "characters": 277
+        },
+        {
+          "stage": "model",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "cuda",
+          "section_tokens": {
+            "index": 82,
+            "body": 277,
+            "reference": 159
+          },
+          "prompt_tokens": 623,
+          "reply": "pass",
+          "agrees": false,
+          "seconds": 0.054
+        },
+        {
+          "stage": "report",
+          "status": "review"
+        }
+      ],
+      "skill": "homework-check",
+      "result": {
+        "target": "unexecuted",
+        "status": "review",
+        "counts": {
+          "files": 4,
+          "bytes": 264,
+          "python": 1,
+          "local_links": 1,
+          "notebooks": 1,
+          "errors": 0,
+          "reviews": 2
+        },
+        "notebooks": {
+          "demo.ipynb": {
+            "code": 1,
+            "executed": 0,
+            "outputs": 0,
+            "images": 0
+          }
+        },
+        "findings": [
+          {
+            "level": "review",
+            "code": "unexecuted",
+            "file": "demo.ipynb",
+            "location": "单元 1",
+            "message": "核对执行序号，必要时运行并保存。"
+          },
+          {
+            "level": "review",
+            "code": "no_output",
+            "file": "demo.ipynb",
+            "location": "",
+            "message": "整本没有已保存输出，请核对是否需要展示实验。"
+          }
+        ],
+        "ignored": [],
+        "files": [
+          "demo.ipynb",
+          "main.py",
+          "README.md",
+          "requirements.txt"
+        ]
+      },
+      "status": "review"
+    },
+    {
+      "id": "cell_error",
+      "expected": "fix",
+      "expected_codes": [
+        "cell_error",
+        "no_output"
+      ],
+      "checks": {
+        "verdict": true,
+        "findings": true,
+        "body": true,
+        "reference": true,
+        "tool": true
+      },
+      "passed": true,
+      "question": "作业自检",
+      "trace": [
+        {
+          "stage": "index",
+          "names": [
+            "homework-check"
+          ],
+          "characters": 173
+        },
+        {
+          "stage": "match",
+          "triggers": [
+            "作业自检"
+          ]
+        },
+        {
+          "stage": "body",
+          "file": "skills/homework-check/SKILL.md",
+          "characters": 626
+        },
+        {
+          "stage": "tool",
+          "tool": "inspect_submission",
+          "script": "scripts/check_submission.py",
+          "checks": [
+            "inventory",
+            "python",
+            "readme",
+            "notebook"
+          ],
+          "target": "cell_error",
+          "counts": {
+            "files": 4,
+            "bytes": 357,
+            "python": 1,
+            "local_links": 1,
+            "notebooks": 1,
+            "errors": 1,
+            "reviews": 1
+          }
+        },
+        {
+          "stage": "reference",
+          "file": "references/notebook.md",
+          "characters": 277
+        },
+        {
+          "stage": "model",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "cuda",
+          "section_tokens": {
+            "index": 82,
+            "body": 277,
+            "reference": 159
+          },
+          "prompt_tokens": 622,
+          "reply": "pass",
+          "agrees": false,
+          "seconds": 0.054
+        },
+        {
+          "stage": "report",
+          "status": "fix"
+        }
+      ],
+      "skill": "homework-check",
+      "result": {
+        "target": "cell_error",
+        "status": "fix",
+        "counts": {
+          "files": 4,
+          "bytes": 357,
+          "python": 1,
+          "local_links": 1,
+          "notebooks": 1,
+          "errors": 1,
+          "reviews": 1
+        },
+        "notebooks": {
+          "demo.ipynb": {
+            "code": 1,
+            "executed": 1,
+            "outputs": 0,
+            "images": 0
+          }
+        },
+        "findings": [
+          {
+            "level": "error",
+            "code": "cell_error",
+            "file": "demo.ipynb",
+            "location": "单元 1",
+            "message": "保存了 ValueError，请修复后重新运行。"
+          },
+          {
+            "level": "review",
+            "code": "no_output",
+            "file": "demo.ipynb",
+            "location": "",
+            "message": "整本没有已保存输出，请核对是否需要展示实验。"
+          }
+        ],
+        "ignored": [],
+        "files": [
+          "demo.ipynb",
+          "main.py",
+          "README.md",
+          "requirements.txt"
+        ]
+      },
+      "status": "fix"
+    },
+    {
+      "id": "mix",
+      "expected": "fix",
+      "expected_codes": [
+        "broken_link",
+        "cell_error",
+        "dependencies",
+        "no_output",
+        "python_syntax"
+      ],
+      "checks": {
+        "verdict": true,
+        "findings": true,
+        "body": true,
+        "reference": true,
+        "tool": true
+      },
+      "passed": true,
+      "question": "提交前检查",
+      "trace": [
+        {
+          "stage": "index",
+          "names": [
+            "homework-check"
+          ],
+          "characters": 173
+        },
+        {
+          "stage": "match",
+          "triggers": [
+            "提交前检查"
+          ]
+        },
+        {
+          "stage": "body",
+          "file": "skills/homework-check/SKILL.md",
+          "characters": 626
+        },
+        {
+          "stage": "tool",
+          "tool": "inspect_submission",
+          "script": "scripts/check_submission.py",
+          "checks": [
+            "inventory",
+            "python",
+            "readme",
+            "notebook"
+          ],
+          "target": "mix",
+          "counts": {
+            "files": 3,
+            "bytes": 317,
+            "python": 1,
+            "local_links": 1,
+            "notebooks": 1,
+            "errors": 3,
+            "reviews": 2
+          }
+        },
+        {
+          "stage": "reference",
+          "file": "references/notebook.md",
+          "characters": 277
+        },
+        {
+          "stage": "model",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "cuda",
+          "section_tokens": {
+            "index": 82,
+            "body": 277,
+            "reference": 159
+          },
+          "prompt_tokens": 633,
+          "reply": "pass",
+          "agrees": false,
+          "seconds": 0.062
+        },
+        {
+          "stage": "report",
+          "status": "fix"
+        }
+      ],
+      "skill": "homework-check",
+      "result": {
+        "target": "mix",
+        "status": "fix",
+        "counts": {
+          "files": 3,
+          "bytes": 317,
+          "python": 1,
+          "local_links": 1,
+          "notebooks": 1,
+          "errors": 3,
+          "reviews": 2
+        },
+        "notebooks": {
+          "demo.ipynb": {
+            "code": 1,
+            "executed": 1,
+            "outputs": 0,
+            "images": 0
+          }
+        },
+        "findings": [
+          {
+            "level": "review",
+            "code": "dependencies",
+            "file": ".",
+            "location": "",
+            "message": "核对是否需要提供依赖清单。"
+          },
+          {
+            "level": "error",
+            "code": "cell_error",
+            "file": "demo.ipynb",
+            "location": "单元 1",
+            "message": "保存了 ValueError，请修复后重新运行。"
+          },
+          {
+            "level": "review",
+            "code": "no_output",
+            "file": "demo.ipynb",
+            "location": "",
+            "message": "整本没有已保存输出，请核对是否需要展示实验。"
+          },
+          {
+            "level": "error",
+            "code": "python_syntax",
+            "file": "main.py",
+            "location": "行 1",
+            "message": "invalid syntax"
+          },
+          {
+            "level": "error",
+            "code": "broken_link",
+            "file": "README.md",
+            "location": "行 1",
+            "message": "补齐链接目标或修正路径：missing.json"
+          }
+        ],
+        "ignored": [],
+        "files": [
+          "demo.ipynb",
+          "main.py",
+          "README.md"
+        ]
+      },
+      "status": "fix"
+    },
+    {
+      "id": "ignored",
+      "expected": "pass",
+      "expected_codes": [],
+      "checks": {
+        "verdict": true,
+        "findings": true,
+        "body": true,
+        "reference": true,
+        "tool": true
+      },
+      "passed": true,
+      "question": "检查这周作业",
+      "trace": [
+        {
+          "stage": "index",
+          "names": [
+            "homework-check"
+          ],
+          "characters": 173
+        },
+        {
+          "stage": "match",
+          "triggers": [
+            "检查这周作业"
+          ]
+        },
+        {
+          "stage": "body",
+          "file": "skills/homework-check/SKILL.md",
+          "characters": 626
+        },
+        {
+          "stage": "tool",
+          "tool": "inspect_submission",
+          "script": "scripts/check_submission.py",
+          "checks": [
+            "inventory",
+            "python",
+            "readme",
+            "notebook"
+          ],
+          "target": "ignored",
+          "counts": {
+            "files": 3,
+            "bytes": 84,
+            "python": 1,
+            "local_links": 1,
+            "notebooks": 0,
+            "errors": 0,
+            "reviews": 0
+          }
+        },
+        {
+          "stage": "model",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "cuda",
+          "section_tokens": {
+            "index": 82,
+            "body": 277,
+            "reference": 0
+          },
+          "prompt_tokens": 458,
+          "reply": "pass",
+          "agrees": true,
+          "seconds": 0.048
+        },
+        {
+          "stage": "report",
+          "status": "pass"
+        }
+      ],
+      "skill": "homework-check",
+      "result": {
+        "target": "ignored",
+        "status": "pass",
+        "counts": {
+          "files": 3,
+          "bytes": 84,
+          "python": 1,
+          "local_links": 1,
+          "notebooks": 0,
+          "errors": 0,
+          "reviews": 0
+        },
+        "notebooks": {},
+        "findings": [],
+        "ignored": [
+          "__pycache__",
+          "runs"
+        ],
+        "files": [
+          "main.py",
+          "README.md",
+          "requirements.txt"
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "id": "unrelated_with_path",
+      "expected": "not_matched",
+      "expected_codes": [],
+      "checks": {
+        "verdict": true,
+        "findings": true,
+        "body": true,
+        "reference": true,
+        "tool": true
+      },
+      "passed": true,
+      "question": "解释 Notebook 的工作原理",
+      "trace": [
+        {
+          "stage": "index",
+          "names": [
+            "homework-check"
+          ],
+          "characters": 173
+        }
+      ],
+      "skill": null,
+      "result": null,
+      "status": "not_matched"
+    }
+  ],
+  "projects": [
+    {
+      "question": "提交前帮我检查一下作业",
+      "trace": [
+        {
+          "stage": "index",
+          "names": [
+            "homework-check"
+          ],
+          "characters": 173
+        },
+        {
+          "stage": "match",
+          "triggers": [
+            "提交前帮我检查"
+          ]
+        },
+        {
+          "stage": "body",
+          "file": "skills/homework-check/SKILL.md",
+          "characters": 626
+        },
+        {
+          "stage": "tool",
+          "tool": "inspect_submission",
+          "script": "scripts/check_submission.py",
+          "checks": [
+            "inventory",
+            "python",
+            "readme",
+            "notebook"
+          ],
+          "target": "week08",
+          "counts": {
+            "files": 27,
+            "bytes": 13519445,
+            "python": 7,
+            "local_links": 8,
+            "notebooks": 1,
+            "errors": 0,
+            "reviews": 0
+          }
+        },
+        {
+          "stage": "reference",
+          "file": "references/notebook.md",
+          "characters": 277
+        },
+        {
+          "stage": "model",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "cuda",
+          "section_tokens": {
+            "index": 82,
+            "body": 277,
+            "reference": 159
+          },
+          "prompt_tokens": 619,
+          "reply": "pass",
+          "agrees": true,
+          "seconds": 0.053
+        },
+        {
+          "stage": "report",
+          "status": "pass"
+        }
+      ],
+      "skill": "homework-check",
+      "result": {
+        "target": "week08",
+        "status": "pass",
+        "counts": {
+          "files": 27,
+          "bytes": 13519445,
+          "python": 7,
+          "local_links": 8,
+          "notebooks": 1,
+          "errors": 0,
+          "reviews": 0
+        },
+        "notebooks": {
+          "matching_report.ipynb": {
+            "code": 5,
+            "executed": 5,
+            "outputs": 7,
+            "images": 2
+          }
+        },
+        "findings": [],
+        "ignored": [],
+        "files": [
+          ".gitignore",
+          "calibrate.py",
+          "checkpoints/bi.pt",
+          "checkpoints/cross.pt",
+          "checkpoints/tfidf.joblib",
+          "data.py",
+          "evaluate.py",
+          "matching_report.ipynb",
+          "metrics.py",
+          "models.py",
+          "predict.py",
+          "README.md",
+          "requirements.txt",
+          "results/bi_training.json",
+          "results/comparison.json",
+          "results/comparison.png",
+          "results/cross_training.json",
+          "results/environment.json",
+          "results/splits.json",
+          "results/test_examples.json",
+          "results/test_scores.csv",
+          "results/training_loss.png",
+          "results/transfer_examples.json",
+          "results/transfer_recalibration.json",
+          "results/transfer_scores.csv",
+          "results/validation_scores.csv",
+          "train.py"
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "question": "提交前帮我检查一下作业",
+      "trace": [
+        {
+          "stage": "index",
+          "names": [
+            "homework-check"
+          ],
+          "characters": 173
+        },
+        {
+          "stage": "match",
+          "triggers": [
+            "提交前帮我检查"
+          ]
+        },
+        {
+          "stage": "body",
+          "file": "skills/homework-check/SKILL.md",
+          "characters": 626
+        },
+        {
+          "stage": "tool",
+          "tool": "inspect_submission",
+          "script": "scripts/check_submission.py",
+          "checks": [
+            "inventory",
+            "python",
+            "readme",
+            "notebook"
+          ],
+          "target": "week09",
+          "counts": {
+            "files": 16,
+            "bytes": 17841413,
+            "python": 5,
+            "local_links": 6,
+            "notebooks": 1,
+            "errors": 0,
+            "reviews": 0
+          }
+        },
+        {
+          "stage": "reference",
+          "file": "references/notebook.md",
+          "characters": 277
+        },
+        {
+          "stage": "model",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "cuda",
+          "section_tokens": {
+            "index": 82,
+            "body": 277,
+            "reference": 159
+          },
+          "prompt_tokens": 619,
+          "reply": "pass",
+          "agrees": true,
+          "seconds": 0.054
+        },
+        {
+          "stage": "report",
+          "status": "pass"
+        }
+      ],
+      "skill": "homework-check",
+      "result": {
+        "target": "week09",
+        "status": "pass",
+        "counts": {
+          "files": 16,
+          "bytes": 17841413,
+          "python": 5,
+          "local_links": 6,
+          "notebooks": 1,
+          "errors": 0,
+          "reviews": 0
+        },
+        "notebooks": {
+          "agent_report.ipynb": {
+            "code": 3,
+            "executed": 3,
+            "outputs": 3,
+            "images": 1
+          }
+        },
+        "findings": [],
+        "ignored": [],
+        "files": [
+          ".gitignore",
+          "adapter/adapter_config.json",
+          "adapter/adapter_model.safetensors",
+          "agent.py",
+          "agent_report.ipynb",
+          "cases.json",
+          "catalog.json",
+          "evaluate.py",
+          "README.md",
+          "requirements.txt",
+          "results/evaluation.json",
+          "results/evaluation.png",
+          "results/training.json",
+          "test_agent.py",
+          "toolbox.py",
+          "train_lora.py"
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "question": "提交前帮我检查一下作业",
+      "trace": [
+        {
+          "stage": "index",
+          "names": [
+            "homework-check"
+          ],
+          "characters": 173
+        },
+        {
+          "stage": "match",
+          "triggers": [
+            "提交前帮我检查"
+          ]
+        },
+        {
+          "stage": "body",
+          "file": "skills/homework-check/SKILL.md",
+          "characters": 626
+        },
+        {
+          "stage": "tool",
+          "tool": "inspect_submission",
+          "script": "scripts/check_submission.py",
+          "checks": [
+            "inventory",
+            "python",
+            "readme",
+            "notebook"
+          ],
+          "target": "week10",
+          "counts": {
+            "files": 11,
+            "bytes": 206230,
+            "python": 4,
+            "local_links": 5,
+            "notebooks": 1,
+            "errors": 0,
+            "reviews": 0
+          }
+        },
+        {
+          "stage": "reference",
+          "file": "references/notebook.md",
+          "characters": 277
+        },
+        {
+          "stage": "model",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "cuda",
+          "section_tokens": {
+            "index": 82,
+            "body": 277,
+            "reference": 159
+          },
+          "prompt_tokens": 619,
+          "reply": "pass",
+          "agrees": true,
+          "seconds": 0.054
+        },
+        {
+          "stage": "report",
+          "status": "pass"
+        }
+      ],
+      "skill": "homework-check",
+      "result": {
+        "target": "week10",
+        "status": "pass",
+        "counts": {
+          "files": 11,
+          "bytes": 206230,
+          "python": 4,
+          "local_links": 5,
+          "notebooks": 1,
+          "errors": 0,
+          "reviews": 0
+        },
+        "notebooks": {
+          "search_report.ipynb": {
+            "code": 5,
+            "executed": 5,
+            "outputs": 6,
+            "images": 1
+          }
+        },
+        "findings": [],
+        "ignored": [],
+        "files": [
+          ".gitignore",
+          "agent.py",
+          "cases.json",
+          "evaluate.py",
+          "README.md",
+          "requirements.txt",
+          "results/comparison.png",
+          "results/live.json",
+          "search.py",
+          "search_report.ipynb",
+          "test_agent.py"
+        ]
+      },
+      "status": "pass"
+    }
+  ],
+  "files_sha256": {
+    "skills/homework-check/references/notebook.md": "eaf047d7b4cfe03a3c773c320a8df8fcc48ffc9bc36f16c36f2633402f627b43",
+    "skills/homework-check/scripts/check_submission.py": "26dafeba431442ea5359f9c1950d123d9a3522cc67e07b27f26dc9d5e0da1049",
+    "skills/homework-check/SKILL.md": "531f07464876e8c75ffe4980626ed452769b43a797b8333020c5886e3546ca90"
+  }
+}
