@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>讲义复习室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#173836;font:15px/1.8 "Microsoft YaHei",sans-serif}header{background:#123b39;color:white;padding:18px 5%;font-size:20px}header small{float:right;color:#b6e4d1}main{display:grid;grid-template-columns:300px 1fr;gap:24px;width:min(1150px,94%);margin:30px auto;align-items:start}form,article{background:white;padding:25px;border:1px solid #dee5df;border-radius:16px;min-width:0}label{display:block;font-weight:bold;margin-top:16px}select,textarea,button{font:inherit;padding:9px;border:1px solid #cedcd6;background:white;color:inherit;border-radius:8px;margin:6px 0}select,textarea,#go{width:100%}button,summary{cursor:pointer}#go,.on{background:#086c59;color:white}button:disabled{opacity:.55}#save{float:right}small{color:#53796f}h1{font-size:24px}h2{font-size:18px}h3{font-size:16px;margin-bottom:4px}p{color:#425c59;margin-top:5px}details{background:#eef7f2;padding:13px 18px;margin:10px 0;border-radius:10px}summary{font-weight:bold}details p{margin:10px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#123b39;color:#e2fff2;padding:14px;max-height:500px;overflow:auto}span{background:#fbefce;color:#946112;border-radius:5px;padding:3px 8px;font-size:12px;margin-left:8px}@media(max-width:800px){main{grid-template-columns:1fr}article{padding:15px}header small{font-size:13px}}
+</style>
+<header><small>AGENT　/　WEEK 11</small>◫　讲义复习室</header>
+<main><form id=f><small>SKILL　/　lecture-review</small>
+<label>复习章节<select id=c></select></label>
+<label>选题方式<select id=m><option>原文顺序</option><option>Qwen3 本地选题</option></select></label>
+<label>复习需求<textarea id=q rows=3 maxlength=320 placeholder="例如，检索到正确文档却仍然答错"></textarea></label>
+<small>按主题查找时填写关键词。指定章节后，需求仅用于模型选题。</small>
+<button id=go disabled>生成复习卡　→</button><div id=msg role=status>连接本机服务中…</div><small id=count></small></form>
+<article><button id=save disabled>↓ 下载</button><button id=card class=on>复习卡</button> <button id=trace>执行轨迹</button><div id=out></div></article></main>
+<script>
+const $=id=>document.getElementById(id),o=$('out'),c=$('c'),m=$('m')
+let d,t=false
+function add(tag,text,parent=o){let el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+function render(tab){
+ t=tab;o.replaceChildren();$('card').className=t?'':'on';$('trace').className=t?'on':''
+ $('save').textContent=t?'↓ JSON':'↓ Markdown'
+ if(!d)return
+ if(t){
+ add('h2','执行轨迹');add('p',d.question);add('p','命中技能　'+(d.hits.join(', ')||'无'))
+ let r=d.trajectory
+ if(r){add('p','上下文 '+r.context_rounds.length+' 轮　·　工具调用 '+r.step_count+' 次　·　错误 '+r.error_count+' 次')
+ for(let s of r.steps)add('h3',(s.ok?'✓ ':'× ')+s.tool+' '+JSON.stringify(s.args))
+ add('p',d.selection.model?'Qwen3 选择原题第 '+d.selection.choice+' 题':'沿用原文顺序')}
+ add('pre',JSON.stringify(d,null,2));return}
+ if(d.status!=='ok'){add('p',d.answer);return}
+ let b=d.answer.split('\n\n'),a=b.indexOf('## 参考答案'),z=b.indexOf('## 回到原文')
+ add('h1',b[0].slice(2));add('h2','闭卷自测');add('small','点击题目展开参考答案')
+ for(let i=a+1;i<z;i+=2){let e=add('details','');add('summary',b[i].replaceAll('**',''),e);add('p',b[i+1],e)}
+ add('h2','复习重点')
+ for(let s of b.slice(b.indexOf('## 复习重点')+1,a)){
+ let h=s.match(/^### (.*)（([^（）]+)）$/)
+ if(h)add('span',h[2],add('h3',h[1]));else add('p',s)}
+ add('small',b.at(-1))
+}
+$('card').onclick=()=>render(false);$('trace').onclick=()=>render(true)
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t?JSON.stringify(d,null,2):d.answer]));a.download='lecture-'+(d.chapter||d.status)+(t?'.json':'.md');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('f').onsubmit=async e=>{
+ e.preventDefault();let q=$('q').value.trim()
+ if(!c.value&&!q){$('msg').textContent='请输入主题关键词';return}
+ let question='生成'+(c.value?'第'+c.value+'章':'')+'复习卡 '+q
+ $('go').disabled=$('save').disabled=true;d=null;render(false);$('msg').textContent='正在运行 Harness…'
+ try{let r=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,model:m.selectedIndex===1})})
+ d=await r.json();if(d.error)throw Error(d.error)
+ render(false);$('save').disabled=false;$('msg').textContent=d.status==='ok'?'✓ 已生成第 '+d.chapter+' 章复习卡':d.answer
+ }catch(err){d=null;$('msg').textContent=err.message}finally{$('go').disabled=false}}
+fetch('/catalog').then(r=>r.json()).then(x=>{
+ c.add(new Option('按主题查找',''));for(let [i,title] of Object.entries(x.chapters))c.add(new Option(i+' · '+title,i))
+ c.value=x.chapters[19]?'19':Object.keys(x.chapters)[0];m.options[1].disabled=!x.model
+ $('count').textContent='● 本机运行　/　'+Object.keys(x.chapters).length+' 章'
+ $('go').disabled=false;$('f').requestSubmit()
+}).catch(()=>{$('msg').textContent='请双击「启动复习助手.cmd」打开网页版'})
+</script></html>

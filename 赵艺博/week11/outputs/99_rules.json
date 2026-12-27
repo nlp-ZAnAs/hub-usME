@@ -1,0 +1,171 @@
+{
+  "question": "复习第99章",
+  "index": "【可用技能】（需要时我会把它展开成完整流程）\n- lecture-review：按章节或主题从本地 Agent 分级讲义提取复习重点，制作带原文依据和自测题的面试复习卡。用于复习讲义、面试复习、生成复习卡或章节自测。｜何时用：复习指定章节或准备 Agent 技术面试时",
+  "hits": [
+    "lecture-review"
+  ],
+  "status": "error",
+  "chapter": 99,
+  "selection": {},
+  "trajectory": {
+    "question": "复习第99章",
+    "mode": "local-lecture",
+    "steps": [
+      {
+        "step": 1,
+        "thought": "",
+        "tool": "read_chapter",
+        "args": {
+          "chapter": 99
+        },
+        "observation": "未找到此章，请检查章号。",
+        "ok": false,
+        "error_type": "missing",
+        "latency_ms": 0,
+        "tokens": {}
+      }
+    ],
+    "final_answer": "未找到此章，请检查章号。",
+    "total_ms": 0,
+    "total_tokens": {},
+    "step_count": 1,
+    "error_count": 1,
+    "ledger": {
+      "blocks": [
+        {
+          "name": "system",
+          "tokens": 201,
+          "detail": ""
+        },
+        {
+          "name": "tools",
+          "tokens": 84,
+          "detail": ""
+        },
+        {
+          "name": "skills",
+          "tokens": 80,
+          "detail": ""
+        },
+        {
+          "name": "memory",
+          "tokens": 0,
+          "detail": ""
+        },
+        {
+          "name": "history",
+          "tokens": 10,
+          "detail": "3 条（压前 10 tokens）"
+        }
+      ],
+      "total": 375,
+      "budget": 64000,
+      "ratio": 0.0059,
+      "strategy": "none",
+      "compacted": false,
+      "actions": [],
+      "exact_counter": false
+    },
+    "context_rounds": [
+      {
+        "blocks": [
+          {
+            "name": "system",
+            "tokens": 201,
+            "detail": ""
+          },
+          {
+            "name": "tools",
+            "tokens": 84,
+            "detail": ""
+          },
+          {
+            "name": "skills",
+            "tokens": 80,
+            "detail": ""
+          },
+          {
+            "name": "memory",
+            "tokens": 0,
+            "detail": ""
+          },
+          {
+            "name": "history",
+            "tokens": 3,
+            "detail": "1 条（压前 3 tokens）"
+          }
+        ],
+        "total": 368,
+        "budget": 64000,
+        "ratio": 0.0057,
+        "strategy": "none",
+        "compacted": false,
+        "actions": [],
+        "exact_counter": false
+      },
+      {
+        "blocks": [
+          {
+            "name": "system",
+            "tokens": 201,
+            "detail": ""
+          },
+          {
+            "name": "tools",
+            "tokens": 84,
+            "detail": ""
+          },
+          {
+            "name": "skills",
+            "tokens": 80,
+            "detail": ""
+          },
+          {
+            "name": "memory",
+            "tokens": 0,
+            "detail": ""
+          },
+          {
+            "name": "history",
+            "tokens": 10,
+            "detail": "3 条（压前 10 tokens）"
+          }
+        ],
+        "total": 375,
+        "budget": 64000,
+        "ratio": 0.0059,
+        "strategy": "none",
+        "compacted": false,
+        "actions": [],
+        "exact_counter": false
+      }
+    ],
+    "turns": [
+      {
+        "role": "user",
+        "content": "复习第99章",
+        "kind": "chat",
+        "tool_name": ""
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "kind": "chat",
+        "tool_name": ""
+      },
+      {
+        "role": "tool",
+        "content": "未找到此章，请检查章号。",
+        "kind": "tool_result",
+        "tool_name": "read_chapter"
+      },
+      {
+        "role": "assistant",
+        "content": "未找到此章，请检查章号。",
+        "kind": "chat",
+        "tool_name": ""
+      }
+    ]
+  },
+  "answer": "未找到此章，请检查章号。"
+}

@@ -1,0 +1,12 @@
+test_all_chapters (test_review.ReviewTests.test_all_chapters) ... ok
+test_ambiguous (test_review.ReviewTests.test_ambiguous) ... ok
+test_invalid (test_review.ReviewTests.test_invalid) ... ok
+test_missing (test_review.ReviewTests.test_missing) ... ok
+test_skill_controls_output (test_review.ReviewTests.test_skill_controls_output) ... ok
+test_topic (test_review.ReviewTests.test_topic) ... ok
+test_unrelated (test_review.ReviewTests.test_unrelated) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.100s
+
+OK
