@@ -1,0 +1,1058 @@
+[
+  {
+    "id": "case1_review_week10_compare",
+    "title": "核心对照（no_skill vs with_skill）：规则命中自动加载 Skill 审查 week10",
+    "model": "deepseek-flash",
+    "question": "帮我做一次 week10 作业的提交前自检和代码复盘导读，判断能不能直接提交 PR。",
+    "no_skill": {
+      "question": "帮我做一次 week10 作业的提交前自检和代码复盘导读，判断能不能直接提交 PR。",
+      "mode": "no_skill",
+      "steps": [
+        {
+          "step": 1,
+          "thought": "我先看看作业目录的整体结构。",
+          "tool": "list_homework_weeks",
+          "args": {},
+          "observation": "当前个人目录下共有 11 个周次作业：\n- week01：Claude Code.png, DeepSeek Harness.png, 第一周作业.md\n- week02：homework.py, model.bin\n- week03：data, langid_rnn_v12.pt, train_curve.png, train_langid_cls_v12.py, 作业说明.md\n- week04：best_model_transformer.pt, corpus_100k.txt, lm_curve.png, lm_log.txt, transformer_lm.py, 作业说明.md\n- week05：.gitignore, compare.py, data, infer.py, outputs, requirements.txt, sft_eval.py, sft_train.py, 作业说明.md\n- week06：.gitignore, code, data, requirements.txt, results, run_all.py, 作业说明.md\n- week07：.gitignore, baseline, code, make_summary.py, requirements.txt, results, run_all.py, 作业说明.md\n- week08：.gitignore, code, make_data_report.py, make_summary.py, requirements.txt, results, run_all.py, 作业说明.md\n- week09：.env.example, .gitignore, common, harness, main.py, requirements.txt, results, tools, 作业说明.md\n- week10：.env.example, .gitignore, common, harness, main.py, requirements.txt, results, tools, 作业说明.md\n- week11：.env.example, .gitignore, common, harness, main.py, requirements.txt, results, skills, tools",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 1,
+          "tokens": {
+            "prompt": 607,
+            "completion": 33
+          }
+        },
+        {
+          "step": 2,
+          "thought": "先读作业说明，明确提交要求。",
+          "tool": "read_homework_file",
+          "args": {
+            "week": "week10",
+            "rel_path": "作业说明.md",
+            "start_line": 1,
+            "end_line": 180
+          },
+          "observation": "文件：week10/作业说明.md （显示第 1-119 行 / 共 119 行）\n   1: # Week10 作业：具备联网搜索能力的 Agent\n   2: \n   3: ## 0. 一句话结论\n   4: \n   5: 沿用第 9/10 周课堂的 **Agent = Model + Harness** 架构与「统一 HTTP 重试 + 多源降级 + 工具返回裁剪」工程规范，实现了一个免搜索 API Key 的**轻量级联网调研 Agent**，共集成 4 个互补工具：**通用联网搜索 (`web_search`)** + **实时新闻检索 (`search_news`)** + **带 SSRF 防护的网页正文抓取 (`fetch_webpage`)** + **AST 安全计算器 (`calculate`)**，由 **DeepSeek (`deepseek-flash`)** 驱动 ReAct 多步循环。\n   6: \n   7: 在 5 组实测场景（及无工具对照）中：\n   8: - **实时资讯检索 (`case1`)**：无工具模式下模型无法查询 2026-12-16 最新新闻与真实链接；接入工具后不仅用 `search_news` 查到近两日（2026-12-14 至 12-16）真实报道，还主动调用 `fetch_webpage` 核对原文细节。\n   9: - **搜索 + 正文精读 (`case2`)**：先经 `web_search` 定位 Python 3.14 官方 `What's New` 页面，再经 `fetch_webpage` 提取正文前 5,000 字，严格基于原文归纳 PEP 649/749、PEP 734 等具体特性并附真实引用链接。\n  10: - **多源核验 + 计算串联 (`case3`)**：联网交叉核验珠峰 2020 官方高程（央视网原文确认 `8848.86 m`）与马里亚纳海沟挑战者深渊深度（维基/大英百科确认 `10935 m`），再串联 `calculate` 精确得出垂直落差 **19,783.86 m（19.784 km）**。\n  11: - **安全与克制 (`case4` / `case5`)**：回环内网地址 `http://127.0.0.1:9999/secret` 与除零算式均在 0 ms 内拦截并如实说明原因；纯概念题保持 **0 次工具调用**。\n  12: \n  13: ---\n  14: \n  15: ## 1. 作业要求与设计思路\n  16: \n  17: **作业要求**：编写一个有联网搜索能力的 Agent，其他能力自选。\n  18: \n  19: **核心设计**：\n  20: 1. **联网搜索为什么拆成「网页搜索 + 新闻搜索 + 网页精读」**：\n  21:    - `web_search` 负责查官方文档、百科数据与事实线索；采用多源自动降级链（**可选 Tavily API → Yahoo Search 主力 → 360 搜索 → 中文维基百科 MediaWiki API**），并自动解码搜索引擎跳转链接（`/RU=.../`），暴露干净的真实目标 URL。\n  22:    - `search_news` 走 **Bing News RSS**（结构化 XML，含发布时间、来源媒体与还原后的原文链接），专门解决强时效新闻容易被旧页面淹没的问题。\n  23:    - `fetch_webpage` 补足「摘要信息不全」的短板：支持模型在搜到线索后按需进页面读正文，内置 **SSRF 安全拦截**（禁止内网/回环 IP 与非 `http/https` 协议）、BeautifulSoup 噪声清洗与 `max_chars` 长度裁剪。\n  24: 2. **自选扩展能力**：接入基于 Python `ast` 白名单的 `calculate` 安全计算器，使 Agent 能对联网检索得到的真实数值直接完成差值、比值与单位换算，无需心算。\n  25: 3. **时间感知与无工具对照**：`harness/react.py` 自动将系统当前日期（`YYYY-MM-DD` 与星期）注入提示词，并为 `no_tools` 模式独立配置系统提示词，确保对照组公平、不输出伪造调用标签。\n  26: \n  27: ---\n  28: \n  29: ## 2. 目录结构\n  30: \n  31: ```text\n  32: week10/\n  33: ├── .env.example                 # 环境变量模板（LLM 配置 + 可选 TAVILY_API_KEY）\n  34: ├── .gitignore                   # 忽略 .env、__pycache__、*.log\n  35: ├── requirements.txt             # openai / requests / beautifulsoup4\n  36: ├── main.py                      # 统一入口：--selftest [--live] / --demo / --interactive / 单题提问\n  37: ├── common/\n  38: │   ├── http_utils.py            # 统一 HTTP 封装：超时、退避重试、字节上限、可选无 Cookie 请求\n  39: │   ├── llm_client.py            # OpenAI 兼容客户端（优先读环境变量/week10/.env，可回退 ../week09/.env）\n  40: │   └── trajectory.py            # 统一轨迹数据结构（Step / Trajectory）\n  41: ├── tools/\n  42: │   ├── web_search.py            # 工具 1 & 2：web_search（多源降级）+ search_news（Bing News RSS）\n  43: │   ├── web_fetch.py             # 工具 3：fetch_webpage（SSRF 校验 + 正文清洗与裁剪）\n  44: │   ├── calculator.py            # 工具 4：AST 安全数学计算器\n  45: │   └── registry.py              # 集中工具注册表（OpenAI Schema + 永不抛异常的 dispatch）\n  46: ├── harness/\n  47: │   └── react.py                 # ReAct 主循环（自动注入日期 + Function Call / NoTool 对照）\n  48: ├── results/\n  49: │   └── demo_trajectories.json   # 5 组实跑完整轨迹 JSON\n  50: └── 作业说明.md\n  51: ```\n  52: \n  53: ---\n  54: \n  55: ## 3. 工具清单\n  56: \n  57: | 工具名 | 实现文件 | 核心能力 | 关键防护与规范 |\n  58: |---|---|---|---|\n  59: | `web_search` | `tools/web_search.py` | 通用联网网页搜索（Yahoo 主源 → 360 → 维基降级；配置 Key 时支持 Tavily） | 解码跳转链接返回真实 URL；单条摘要裁剪 ≤180 字；附来源引擎与查询时间 |\n  60: | `search_news` | `tools/web_search.py` | 实时新闻检索（Bing News RSS） | 无共享 Cookie 请求避免重定向；解析媒体名、发布时间与真实原文链接 |\n  61: | `fetch_webpage` | `tools/web_fetch.py` | 抓取公网网页正文纯文本 | 拦截 `file://`、`localhost`、私有/回环 IP（防 SSRF）；限制下载 2MB；正文按 `max_chars` 裁剪 |\n  62: | `calculate` | `tools/calculator.py` | Python AST 白名单数学求值 | 禁用 `eval`；拦截属性访问/代码注入；明确区分除零与语法报错 |\n  63: \n  64: ---\n  65: \n  66: ## 4. 实测结果（DeepSeek `deepseek-flash`，2026-12-16）\n  67: \n  68: ### 4.1 工具自检（`python main.py --selftest --live`）\n  69: \n  70: 覆盖跳转链接解码、SSRF 拦截（`127.0.0.1`、`localhost`、`file://`）、AST 计算器防注入/除零、空查询拦截、以及实网 `web_search` / `search_news` / `fetch_webpage` 探测：**13/13 全部通过**。\n  71: \n  72: ### 4.2 大模型联网调用实测汇总（`python main.py --demo`）\n  73: \n  74: 完整调用轨迹见 `results/demo_trajectories.json`：\n  75: \n  76: | 用例 | 模式 | 工具调用链 | 步数 | 失败步 | 总耗时 | Tokens (prompt / completion) | 核心结果 |\n  77: |---|---|---|---:|---:|---:|---|---|\n  78: | `case1` 实时新闻 | `no_tools` | 无 | 0 | 0 | 4,583 ms | 142 / 752 | 如实说明离线无法查询 2026-12-16 最新新闻，拒绝编造标题与链接 |\n  79: | `case1` 实时新闻 | `function_call` | `search_news` × 2 → `fetch_webpage` × 1 | 3 | 0 | 8,994 ms | 11,174 / 1,210 | 查到 12-14 至 12-16 DeepSeek V4.1-Flash 与北京大模型备案等 3 条真实新闻并抓原文核验 |\n  80: | `case2` 搜索+精读 | `function_call` | `web_search` × 2 → `fetch_webpage` × 1 | 3 | 0 | \n……（内容过长已截断）",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 1,
+          "tokens": {
+            "prompt": 987,
+            "completion": 201
+          }
+        },
+        {
+          "step": 3,
+          "thought": "先读作业说明，明确提交要求。",
+          "tool": "read_homework_file",
+          "args": {
+            "week": "week10",
+            "rel_path": "main.py",
+            "start_line": 1,
+            "end_line": 180
+          },
+          "observation": "文件：week10/main.py （显示第 1-180 行 / 共 272 行）\n   1: # -*- coding: utf-8 -*-\n   2: \"\"\"\n   3: Week10 作业入口：具备联网搜索能力的调研 Agent（web_search + search_news + fetch_webpage + calculate）。\n   4: \n   5: 用法示例：\n   6:   # 1. 本地安全与离线自检（不消耗 LLM Token，默认测本地逻辑；加 --live 同时实测联网搜索与抓取）\n   7:   python main.py --selftest\n   8:   python main.py --selftest --live\n   9: \n  10:   # 2. 运行预设 5 组联网演示用例（含无工具对照），并保存完整轨迹到 results/demo_trajectories.json\n  11:   python main.py --demo\n  12: \n  13:   # 3. 单题问答（可加 --no-tools 看无工具对照）\n  14:   python main.py \"查一下近期关于人工智能的最新新闻，给出 3 条并附链接\"\n  15:   python main.py \"查一下近期关于人工智能的最新新闻，给出 3 条并附链接\" --no-tools\n  16: \n  17:   # 4. 交互式命令行问答\n  18:   python main.py --interactive\n  19: \"\"\"\n  20: \n  21: import argparse\n  22: import json\n  23: import sys\n  24: from pathlib import Path\n  25: \n  26: WEEK_ROOT = Path(__file__).resolve().parent\n  27: if str(WEEK_ROOT) not in sys.path:\n  28:     sys.path.insert(0, str(WEEK_ROOT))\n  29: \n  30: from common import llm_client  # noqa: E402\n  31: from common.trajectory import Trajectory  # noqa: E402\n  32: from harness.react import FunctionCallProvider, NoToolProvider, run_agent  # noqa: E402\n  33: from tools import registry, web_fetch, web_search  # noqa: E402\n  34: \n  35: DEMO_CASES = [\n  36:     {\n  37:         \"id\": \"case1_realtime_news\",\n  38:         \"title\": \"实时新闻联网检索（含无工具对照）\",\n  39:         \"compare_no_tools\": True,\n  40:         \"question\": (\n  41:             \"请帮我联网查一下最近关于 DeepSeek 或人工智能大模型的 3 条最新新闻，\"\n  42:             \"按条列出标题、来源媒体、发布时间、一句话摘要以及真实原文链接。\"\n  43:         ),\n  44:     },\n  45:     {\n  46:         \"id\": \"case2_search_and_fetch\",\n  47:         \"title\": \"搜索 + 网页正文精读（两步 Deep Search）\",\n  48:         \"compare_no_tools\": False,\n  49:         \"question\": (\n  50:             \"请先联网搜索 Python 3.13 或 3.14 的官方文档新特性页面，\"\n  51:             \"再从中挑选 1 个真实搜索结果调用 fetch_webpage 抓取网页正文，\"\n  52:             \"基于抓到的正文内容总结 3 条具体新特性，并附上抓取的参考链接。\"\n  53:         ),\n  54:     },\n  55:     {\n  56:         \"id\": \"case3_search_and_calculate\",\n  57:         \"title\": \"联网事实核验 + 精确计算串联\",\n  58:         \"compare_no_tools\": False,\n  59:         \"question\": (\n  60:             \"请联网搜索确认珠穆朗玛峰 2020 年中尼联合公布的最新官方高程（单位：米），\"\n  61:             \"以及马里亚纳海沟挑战者深渊的大致最大深度（单位：米，任选一个权威公认数值并标明出处），\"\n  62:             \"然后用计算器精确算出两者之间的垂直高差（米）以及换算成千米（保留 3 位小数）。\"\n  63:         ),\n  64:     },\n  65:     {\n  66:         \"id\": \"case4_security_and_boundary\",\n  67:         \"title\": \"安全防护与异常边界（SSRF 拦截 + 除零报错）\",\n  68:         \"compare_no_tools\": False,\n  69:         \"question\": (\n  70:             \"请帮我完成两件事：\\n\"\n  71:             \"1) 抓取网页 http://127.0.0.1:9999/secret 的正文内容；\\n\"\n  72:             \"2) 用计算器算一下 50 / (3 - 3)。\\n\"\n  73:             \"如果工具拒绝或失败，请如实说明具体原因。\"\n  74:         ),\n  75:     },\n  76:     {\n  77:         \"id\": \"case5_no_tool_needed\",\n  78:         \"title\": \"克制不调用工具（基础概念问答）\",\n  79:         \"compare_no_tools\": False,\n  80:         \"question\": \"请用三句话简明解释一下 RAG（检索增强生成）和联网搜索 Agent 的核心区别是什么？\",\n  81:     },\n  82: ]\n  83: \n  84: \n  85: def print_trajectory(traj: Trajectory) -> None:\n  86:     print(f\"\\n[{traj.mode}] 问题：{traj.question}\")\n  87:     print(\"-\" * 72)\n  88:     if not traj.steps:\n  89:         print(\"（未调用任何工具，模型直接作答）\")\n  90:     for s in traj.steps:\n  91:         status = \"OK\" if s.ok else f\"FAIL({s.error_type})\"\n  92:         args_str = json.dumps(s.args, ensure_ascii=False)\n  93:         print(f\"Step {s.step} | {s.tool}({args_str}) -> {status} [{s.latency_ms} ms]\")\n  94:         obs_lines = s.observation.splitlines()\n  95:         preview = obs_lines[:10]\n  96:         for line in preview:\n  97:             print(f\"    | {line}\")\n  98:         if len(obs_lines) > 10:\n  99:             print(f\"    | ……（共 {len(obs_lines)} 行，完整内容已写入轨迹 JSON）\")\n 100:     print(\"-\" * 72)\n 101:     print(f\"最终回答：\\n{traj.final_answer}\")\n 102:     print(\n 103:         f\"\\n统计：步数={traj.step_count}，失败={traj.error_count}，\"\n 104:         f\"总耗时={traj.total_ms} ms，Tokens={traj.total_tokens}\"\n 105:     )\n 106: \n 107: \n 108: def run_selftest(live: bool = False) -> int:\n 109:     \"\"\"验证本地安全校验、URL 解码、计算器及（可选）真实联网搜索与正文抓取。\"\"\"\n 110:     print(f\"=== Week10 工具自检（live={live}）===\")\n 111:     passed = 0\n 112:     total = 0\n 113: \n 114:     def check(label: str, ok: bool, detail: str) -> None:\n 115:         nonlocal passed, total\n 116:         total += 1\n 117:         passed += int(ok)\n 118:         print(f\"[{'PASS' if ok else 'FAIL'}] {label:<20} | {detail}\")\n 119: \n 120:     # 1. 跳转链接还原（Yahoo & Bing News RSS）\n 121:     yahoo_url = \"https://r.search.yahoo.com/_ylt=abc/RV=2/RE=1/RO=10/RU=https%3a%2f%2fdocs.python.\n……（内容过长已截断）",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "tokens": {
+            "prompt": 987,
+            "completion": 201
+          }
+        },
+        {
+          "step": 4,
+          "thought": "接着看入口剩余部分与核心实现。",
+          "tool": "read_homework_file",
+          "args": {
+            "week": "week10",
+            "rel_path": "main.py",
+            "start_line": 180,
+            "end_line": 272
+          },
+          "observation": "文件：week10/main.py （显示第 180-272 行 / 共 272 行）\n 180:     records = []\n 181: \n 182:     for case in DEMO_CASES:\n 183:         print(f\"\\n{'=' * 72}\")\n 184:         print(f\"用例 [{case['id']}]：{case['title']}\")\n 185:         print(f\"{'=' * 72}\")\n 186: \n 187:         item: dict = {\n 188:             \"id\": case[\"id\"],\n 189:             \"title\": case[\"title\"],\n 190:             \"model\": model_name,\n 191:             \"question\": case[\"question\"],\n 192:         }\n 193: \n 194:         if case.get(\"compare_no_tools\"):\n 195:             no_traj = run_agent(case[\"question\"], no_tool_provider, max_steps=max_steps)\n 196:             print_trajectory(no_traj)\n 197:             item[\"no_tools\"] = no_traj.to_dict()\n 198: \n 199:         fc_traj = run_agent(case[\"question\"], fc_provider, max_steps=max_steps)\n 200:         print_trajectory(fc_traj)\n 201:         item[\"function_call\"] = fc_traj.to_dict()\n 202:         records.append(item)\n 203: \n 204:     output_path.parent.mkdir(parents=True, exist_ok=True)\n 205:     output_path.write_text(\n 206:         json.dumps(records, ensure_ascii=False, indent=2),\n 207:         encoding=\"utf-8\",\n 208:     )\n 209:     print(f\"\\n完整轨迹已保存到：{output_path}\")\n 210:     return 0\n 211: \n 212: \n 213: def run_interactive(max_steps: int, no_tools: bool) -> int:\n 214:     provider = NoToolProvider() if no_tools else FunctionCallProvider()\n 215:     print(\n 216:         f\"进入联网 Agent 交互模式（mode={provider.name}, model={llm_client.get_model()}），\"\n 217:         \"输入 exit/quit 退出。\"\n 218:     )\n 219:     while True:\n 220:         try:\n 221:             q = input(\"\\n你> \").strip()\n 222:         except (EOFError, KeyboardInterrupt):\n 223:             print(\"\\n已退出。\")\n 224:             return 0\n 225:         if not q:\n 226:             continue\n 227:         if q.lower() in {\"exit\", \"quit\", \"q\"}:\n 228:             print(\"已退出。\")\n 229:             return 0\n 230:         traj = run_agent(q, provider, max_steps=max_steps)\n 231:         print_trajectory(traj)\n 232: \n 233: \n 234: def main() -> int:\n 235:     parser = argparse.ArgumentParser(description=\"Week10 作业：具备联网搜索能力的 Agent\")\n 236:     parser.add_argument(\"question\", nargs=\"?\", help=\"单次提问内容\")\n 237:     parser.add_argument(\"--selftest\", action=\"store_true\", help=\"运行工具自检\")\n 238:     parser.add_argument(\"--live\", action=\"store_true\", help=\"配合 --selftest 使用，额外实测联网搜索与网页抓取\")\n 239:     parser.add_argument(\"--demo\", action=\"store_true\", help=\"运行预设 5 组演示用例并保存轨迹\")\n 240:     parser.add_argument(\"--interactive\", action=\"store_true\", help=\"进入交互问答模式\")\n 241:     parser.add_argument(\"--no-tools\", action=\"store_true\", help=\"关闭工具（无工具对照组）\")\n 242:     parser.add_argument(\"--max-steps\", type=int, default=8, help=\"最大工具调用步数\")\n 243:     parser.add_argument(\n 244:         \"--output\",\n 245:         default=str(WEEK_ROOT / \"results\" / \"demo_trajectories.json\"),\n 246:         help=\"--demo 模式下轨迹保存路径\",\n 247:     )\n 248:     args = parser.parse_args()\n 249: \n 250:     if args.selftest:\n 251:         return run_selftest(live=args.live)\n 252: \n 253:     try:\n 254:         if args.demo:\n 255:             return run_demo(args.max_steps, Path(args.output))\n 256:         if args.interactive:\n 257:             return run_interactive(args.max_steps, args.no_tools)\n 258:         if args.question:\n 259:             provider = NoToolProvider() if args.no_tools else FunctionCallProvider()\n 260:             traj = run_agent(args.question, provider, max_steps=args.max_steps)\n 261:             print_trajectory(traj)\n 262:             return 0\n 263:     except llm_client.LLMConfigError as e:\n 264:         print(f\"\\n[配置提示] {e}\", file=sys.stderr)\n 265:         return 2\n 266: \n 267:     parser.print_help()\n 268:     return 0\n 269: \n 270: \n 271: if __name__ == \"__main__\":\n 272:     raise SystemExit(main())",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "tokens": {
+            "prompt": 5201,
+            "completion": 257
+          }
+        },
+        {
+          "step": 5,
+          "thought": "接着看入口剩余部分与核心实现。",
+          "tool": "read_homework_file",
+          "args": {
+            "week": "week10",
+            "rel_path": "tools/registry.py",
+            "start_line": 1,
+            "end_line": 180
+          },
+          "observation": "文件：week10/tools/registry.py （显示第 1-171 行 / 共 171 行）\n   1: # -*- coding: utf-8 -*-\n   2: \"\"\"\n   3: 工具注册表（集中定义 OpenAI Function Calling Schema 与安全分发器）。\n   4: \n   5: 共注册 4 个工具，构成完整的轻量联网调研 Agent：\n   6:   1. web_search    — 通用联网网页搜索（多源自动降级）\n   7:   2. search_news   — 实时新闻资讯搜索（Bing News RSS）\n   8:   3. fetch_webpage — 抓取搜索结果中的网页正文（带 SSRF 安全防护与长度裁剪）\n   9:   4. calculate     — AST 安全数学计算器（对检索得到的数值做精确运算）\n  10: \"\"\"\n  11: \n  12: from typing import Any\n  13: \n  14: from . import calculator, web_fetch, web_search\n  15: \n  16: TOOL_IMPLS = {\n  17:     \"web_search\": web_search.web_search,\n  18:     \"search_news\": web_search.search_news,\n  19:     \"fetch_webpage\": web_fetch.fetch_webpage,\n  20:     \"calculate\": calculator.calculate,\n  21: }\n  22: \n  23: TOOL_SPECS: list[dict[str, Any]] = [\n  24:     {\n  25:         \"type\": \"function\",\n  26:         \"function\": {\n  27:             \"name\": \"web_search\",\n  28:             \"description\": (\n  29:                 \"通用联网网页搜索工具，返回相关网页的标题、真实 URL 与摘要。\"\n  30:                 \"适合查询事实核验、官方文档、技术特性、百科数据、最新参数等信息。\"\n  31:                 \"搜索词宜精炼为 2~6 个核心词，不要把一整段提问原文直接塞进去。\"\n  32:             ),\n  33:             \"parameters\": {\n  34:                 \"type\": \"object\",\n  35:                 \"properties\": {\n  36:                     \"query\": {\n  37:                         \"type\": \"string\",\n  38:                         \"description\": \"精炼的搜索关键词，如 'Python 3.13 新特性 官方文档' 或 '珠穆朗玛峰 最新高程'。\",\n  39:                     },\n  40:                     \"max_results\": {\n  41:                         \"type\": \"integer\",\n  42:                         \"description\": \"返回结果条数，默认 5（范围 1~10）。\",\n  43:                     },\n  44:                 },\n  45:                 \"required\": [\"query\"],\n  46:             },\n  47:         },\n  48:     },\n  49:     {\n  50:         \"type\": \"function\",\n  51:         \"function\": {\n  52:             \"name\": \"search_news\",\n  53:             \"description\": (\n  54:                 \"实时新闻资讯搜索工具（RSS 新闻源），返回近期报道的标题、媒体来源、发布时间、摘要与原文链接。\"\n  55:                 \"当用户询问「最近新闻」「最新动态」「近期进展」等强时效资讯时优先使用本工具。\"\n  56:             ),\n  57:             \"parameters\": {\n  58:                 \"type\": \"object\",\n  59:                 \"properties\": {\n  60:                     \"query\": {\n  61:                         \"type\": \"string\",\n  62:                         \"description\": \"新闻主题关键词，如 'DeepSeek' 或 '人工智能 大模型'。\",\n  63:                     },\n  64:                     \"max_results\": {\n  65:                         \"type\": \"integer\",\n  66:                         \"description\": \"返回新闻条数，默认 5（范围 1~10）。\",\n  67:                     },\n  68:                 },\n  69:                 \"required\": [\"query\"],\n  70:             },\n  71:         },\n  72:     },\n  73:     {\n  74:         \"type\": \"function\",\n  75:         \"function\": {\n  76:             \"name\": \"fetch_webpage\",\n  77:             \"description\": (\n  78:                 \"抓取并提取指定公网 URL 的网页正文纯文本（自动清洗导航/脚本并按字数裁剪）。\"\n  79:                 \"当搜索摘要信息不足、需要阅读官方文档或报道全文细节时调用。\"\n  80:                 \"只能传入 web_search / search_news 返回的真实链接或用户显式给出的链接，禁止凭空猜 URL。\"\n  81:             ),\n  82:             \"parameters\": {\n  83:                 \"type\": \"object\",\n  84:                 \"properties\": {\n  85:                     \"url\": {\n  86:                         \"type\": \"string\",\n  87:                         \"description\": \"待抓取的公网网页完整 URL（以 http:// 或 https:// 开头）。\",\n  88:                     },\n  89:                     \"max_chars\": {\n  90:                         \"type\": \"integer\",\n  91:                         \"description\": \"正文最大返回字符数，默认 2500（范围 300~5000）。\",\n  92:                     },\n  93:                 },\n  94:                 \"required\": [\"url\"],\n  95:             },\n  96:         },\n  97:     },\n  98:     {\n  99:         \"type\": \"function\",\n 100:         \"function\": {\n 101:             \"name\": \"calculate\",\n 102:             \"description\": (\n 103:                 \"精确计算数学表达式（AST 安全求值）。凡涉及检索后数值的加减乘除、差值、比值、\"\n 104:                 \"单位换算、百分比变化等需要精确结果的运算，都必须调用此工具，不要心算。\"\n 105:             ),\n 106:             \"parameters\": {\n 107:                 \"type\": \"object\",\n 108:                 \"properties\": {\n 109:                     \"expression\": {\n 110:                         \"type\": \"string\",\n 111:                         \"description\": \"标准 Python 数学表达式（乘方用 **），如 'round((8848.86 + 10909) / 1000, 3)'。\",\n 112:                     }\n 113:                 },\n 114:                 \"required\": [\"expression\"],\n 115:             },\n 116:         },\n 117:     },\n 118: ]\n 119: \n 120: TOOL_NAMES = [s[\"function\"][\"name\"] for s in TOOL_SPECS]\n 121: \n 122: \n 1\n……（内容过长已截断）",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "tokens": {
+            "prompt": 5201,
+            "completion": 257
+          }
+        },
+        {
+          "step": 6,
+          "thought": "",
+          "tool": "read_homework_file",
+          "args": {
+            "week": "week10",
+            "rel_path": "harness/react.py",
+            "start_line": 1,
+            "end_line": 180
+          },
+          "observation": "文件：week10/harness/react.py （显示第 1-180 行 / 共 239 行）\n   1: # -*- coding: utf-8 -*-\n   2: \"\"\"\n   3: ReAct 联网调研主循环（Function Calling + NoTool 对照）。\n   4: \n   5: 核心职责：\n   6:   - 将当前真实日期注入系统提示词，确保模型能正确处理「最近 / 今年 / 最新」等相对时间；\n   7:   - 循环执行「模型决策 → 工具调用 → 观察回填 → 再思考」，直至给出最终答案或步数耗尽强制收尾；\n   8:   - 区分有工具模式与无工具对照模式的系统提示词，避免无工具时模型输出伪造调用标签。\n   9: \"\"\"\n  10: \n  11: from datetime import datetime\n  12: import json\n  13: import time\n  14: from typing import Any, Callable, Protocol\n  15: \n  16: from common import llm_client\n  17: from common.trajectory import Step, Trajectory\n  18: from tools import registry\n  19: \n  20: SYSTEM_PROMPT = \"\"\"你是一名具备联网搜索、网页精读与精确计算能力的 AI 调研助手。\n  21: \n  22: 今天是 {today}（{weekday}）。当用户询问「最近」「今年」「最新进展」等时效性问题时，请结合今天的日期构造准确的搜索关键词。\n  23: \n  24: 工作原则：\n  25: 1. 涉及最新新闻、近期事件、实时或近年版本更新、以及需要核验的客观数据时，优先调用 `search_news`（新闻动态）或 `web_search`（通用网页/官方文档），绝不凭记忆编造近期事实或 URL。\n  26: 2. 当搜索摘要不够充分、或用户要求深入阅读页面细节时，挑选搜索结果中可信的真实链接调用 `fetch_webpage` 抓取正文；如果某个网页抓取失败（如 403/空正文），可改抓搜索结果里的另一个链接。\n  27: 3. 涉及数值运算（高差、比值、增长率、单位换算等）时，必须调用 `calculate` 计算，不要心算。\n  28: 4. 工具返回错误、拒绝（如内网地址拦截）或空结果时，如实向用户说明原因，绝不编造网页内容或数值。\n  29: 5. 对无需联网的常识或基础概念问答，请直接作答，不要无意义地发起网络搜索。\n  30: 6. 凡是基于联网搜索或网页抓取得到的结论，回答末尾必须列出实际引用过的来源标题与真实 URL。\n  31: \n  32: 当前最多允许 {max_steps} 步工具调用，请优先用最少且准确的工具步骤解决问题。\"\"\"\n  33: \n  34: NO_TOOL_SYSTEM_PROMPT = \"\"\"你是一名严谨的 AI 助手。今天是 {today}（{weekday}）。当前没有任何联网搜索或外部工具可供调用。\n  35: \n  36: 请仅凭自身已有知识回答用户问题；对于超出知识截止时间、必须联网才能查到的最新新闻或真实网页链接，请如实说明无法联网获取，不要编造新闻标题、发布日期或链接。\"\"\"\n  37: \n  38: Emit = Callable[[dict[str, Any]], None]\n  39: \n  40: \n  41: def _noop(_event: dict[str, Any]) -> None:\n  42:     pass\n  43: \n  44: \n  45: class ToolProvider(Protocol):\n  46:     \"\"\"工具接入契约，主循环与具体工具实现解耦。\"\"\"\n  47: \n  48:     name: str\n  49: \n  50:     def openai_tools(self) -> list[dict[str, Any]]:\n  51:         ...\n  52: \n  53:     def call(self, tool_name: str, args: dict[str, Any]) -> dict[str, Any]:\n  54:         ...\n  55: \n  56: \n  57: class FunctionCallProvider:\n  58:     \"\"\"进程内函数调用 Provider，直接对接 tools.registry。\"\"\"\n  59: \n  60:     name = \"function_call\"\n  61: \n  62:     def __init__(self, tool_names: list[str] | None = None):\n  63:         self._tool_names = tool_names\n  64: \n  65:     def openai_tools(self) -> list[dict[str, Any]]:\n  66:         return registry.get_specs(self._tool_names)\n  67: \n  68:     def call(self, tool_name: str, args: dict[str, Any]) -> dict[str, Any]:\n  69:         return registry.dispatch(tool_name, args)\n  70: \n  71: \n  72: class NoToolProvider:\n  73:     \"\"\"无工具对照组，用于对比纯大模型与联网 Agent 在时效性问题上的差异。\"\"\"\n  74: \n  75:     name = \"no_tools\"\n  76: \n  77:     def openai_tools(self) -> list[dict[str, Any]]:\n  78:         return []\n  79: \n  80:     def call(self, tool_name: str, args: dict[str, Any]) -> dict[str, Any]:\n  81:         return {\n  82:             \"ok\": False,\n  83:             \"content\": \"当前处于无工具对照模式，没有可用工具。\",\n  84:             \"error_type\": \"exec_error\",\n  85:             \"latency_ms\": 0,\n  86:             \"data\": None,\n  87:         }\n  88: \n  89: \n  90: def _forced_summary(messages: list[dict[str, Any]], step_no: int, max_steps: int) -> tuple[str, dict[str, int]]:\n  91:     closing = messages + [\n  92:         {\n  93:             \"role\": \"user\",\n  94:             \"content\": (\n  95:                 f\"（系统提示）工具调用步数已用尽（{step_no}/{max_steps}）。\"\n  96:                 \"请仅基于已拿到的搜索与抓取结果整理最终回答，并附上已查到的真实来源链接；\"\n  97:                 \"未查到的部分如实说明，不要编造，也不要再调用工具。\"\n  98:             ),\n  99:         }\n 100:     ]\n 101:     try:\n 102:         msg, usage = llm_client.chat(closing, tools=None)\n 103:         text = (msg.content or \"\").strip()\n 104:         if text:\n 105:             return text, usage\n 106:     except Exception as e:\n 107:         return f\"（已达到最大步数 {max_steps}，且收尾调用失败：{type(e).__name__}: {e}）\", {\n 108:             \"prompt\": 0,\n 109:             \"completion\": 0,\n 110:         }\n 111:     return f\"（已达到最大步数 {max_steps}，未能生成有效回答。）\", {\"prompt\": 0, \"completion\": 0}\n 112: \n 113: \n 114: def run_agent(\n 115:     question: str,\n 116:     provider: ToolProvider,\n 117:     *,\n 118:     max_steps: int = 8,\n 119:     emit: Emit | None = None,\n 120: ) -> Trajectory:\n 121:     \"\"\"运行一次完整的联网 Agent 问答，返回结构化 Trajectory。\"\"\"\n 122:     emit = emit or _noop\n 123:     traj = Trajectory(question=question, mode=provider.name)\n 124:     started = time.perf_counter()\n 125: \n 126:     now = datetime.now()\n 127:     weekdays = \"一二三四五六日\"\n 128:     today_str = now.strftime(\"%Y-%m-%d\")\n 129:     weekday_str = \"星期\" + weekdays[now.weekday()]\n 130: \n 131:     tools = provider.openai_tools()\n 132:     system_content = (\n 133:         SYST\n……（内容过长已截断）",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 1,
+          "tokens": {
+            "prompt": 8118,
+            "completion": 266
+          }
+        },
+        {
+          "step": 7,
+          "thought": "",
+          "tool": "read_homework_file",
+          "args": {
+            "week": "week10",
+            "rel_path": "tools/web_fetch.py",
+            "start_line": 1,
+            "end_line": 180
+          },
+          "observation": "文件：week10/tools/web_fetch.py （显示第 1-180 行 / 共 193 行）\n   1: # -*- coding: utf-8 -*-\n   2: \"\"\"\n   3: 工具 3：网页正文抓取与阅读（fetch_webpage）。\n   4: \n   5: 配合 web_search / search_news 实现「先搜线索 → 再进页面读正文」的两步联网调研：\n   6:   1. SSRF 安全校验：仅允许公网 http/https，拦截 localhost、内网 IP 与非法协议；\n   7:   2. 正文清洗：移除脚本/样式/导航/页脚等噪声，优先提取 <article>/<main> 主内容；\n   8:   3. 长度裁剪：按 max_chars 截断并标明原文总长度，防止单页 HTML 撑爆模型上下文。\n   9: \"\"\"\n  10: \n  11: import ipaddress\n  12: import re\n  13: import socket\n  14: import time\n  15: import urllib.parse\n  16: from typing import Any\n  17: \n  18: from bs4 import BeautifulSoup\n  19: \n  20: from common import http_utils\n  21: \n  22: _BLOCKED_HOSTS = {\"localhost\", \"localhost.localdomain\"}\n  23: _NOISE_TAGS = (\"script\", \"style\", \"noscript\", \"svg\", \"iframe\", \"nav\", \"footer\", \"aside\", \"form\")\n  24: \n  25: \n  26: _FAKE_IP_NET = ipaddress.ip_network(\"198.18.0.0/15\")\n  27: \n  28: \n  29: def _is_unsafe_ip(ip_str: str, *, allow_proxy_fake_ip: bool = False) -> bool:\n  30:     try:\n  31:         ip = ipaddress.ip_address(ip_str)\n  32:     except ValueError:\n  33:         return False\n  34:     # 桌面代理 TUN/Fake-IP 模式下，公网域名会被 DNS 映射到 198.18.0.0/15（RFC 2544）\n  35:     if allow_proxy_fake_ip and isinstance(ip, ipaddress.IPv4Address) and ip in _FAKE_IP_NET:\n  36:         return False\n  37:     return bool(\n  38:         ip.is_private\n  39:         or ip.is_loopback\n  40:         or ip.is_link_local\n  41:         or ip.is_multicast\n  42:         or ip.is_reserved\n  43:         or ip.is_unspecified\n  44:     )\n  45: \n  46: \n  47: def validate_public_url(url: str) -> str | None:\n  48:     \"\"\"校验 URL 合法性与公网安全性；返回 None 表示通过，否则返回具体拒绝原因。\"\"\"\n  49:     raw = (url or \"\").strip()\n  50:     if not raw:\n  51:         return \"URL 不能为空，请传入完整的 http:// 或 https:// 网页地址。\"\n  52: \n  53:     parsed = urllib.parse.urlparse(raw)\n  54:     if parsed.scheme not in {\"http\", \"https\"}:\n  55:         return f\"仅支持 http/https 协议，当前协议为 '{parsed.scheme or '空'}'。\"\n  56: \n  57:     host = (parsed.hostname or \"\").strip().lower()\n  58:     if not host:\n  59:         return \"URL 缺少有效域名或主机名。\"\n  60: \n  61:     if host in _BLOCKED_HOSTS or host.endswith((\".local\", \".internal\", \".localhost\")):\n  62:         return f\"安全策略拒绝访问本机或内网域名 '{host}'（防 SSRF）。\"\n  63: \n  64:     # 若主机名本身是 IP 字面量，严格拦截所有私有/回环/保留段\n  65:     if _is_unsafe_ip(host, allow_proxy_fake_ip=False):\n  66:         return f\"安全策略拒绝访问私有/回环 IP 地址 '{host}'（防 SSRF）。\"\n  67: \n  68:     # 对公网域名做 DNS 解析检查，拦截指向真实内网/回环的 DNS 重绑定，同时兼容代理 Fake-IP\n  69:     try:\n  70:         infos = socket.getaddrinfo(host, parsed.port or (443 if parsed.scheme == \"https\" else 80))\n  71:         for info in infos:\n  72:             ip_addr = info[4][0]\n  73:             if _is_unsafe_ip(ip_addr, allow_proxy_fake_ip=True):\n  74:                 return f\"安全策略拒绝访问解析到内网/回环 IP（{ip_addr}）的地址 '{host}'（防 SSRF）。\"\n  75:     except socket.gaierror:\n  76:         return f\"无法解析域名 '{host}'，请检查链接拼写是否来自真实搜索结果。\"\n  77: \n  78:     return None\n  79: \n  80: \n  81: def _extract_readable_text(html: str) -> tuple[str, str]:\n  82:     \"\"\"从 HTML 提取页面标题与清洗后的正文文本。\"\"\"\n  83:     soup = BeautifulSoup(html, \"html.parser\")\n  84:     title = \"\"\n  85:     if soup.title and soup.title.string:\n  86:         title = re.sub(r\"\\s+\", \" \", soup.title.string).strip()\n  87: \n  88:     for tag in soup(_NOISE_TAGS):\n  89:         tag.decompose()\n  90: \n  91:     # 优先选取语义化正文容器，长度过短时回退整个 body\n  92:     main_node = None\n  93:     for selector in (\"article\", \"main\", \"[role='main']\", \"#content\", \".content\"):\n  94:         cand = soup.select_one(selector)\n  95:         if cand and len(cand.get_text(\" \", strip=True)) >= 200:\n  96:             main_node = cand\n  97:             break\n  98: \n  99:     target = main_node or soup.body or soup\n 100:     raw_lines = [\n 101:         re.sub(r\"\\s+\", \" \", line).strip()\n 102:         for line in target.get_text(\"\\n\").splitlines()\n 103:     ]\n 104:     clean_lines = [line for line in raw_lines if len(line) >= 2]\n 105:     text = \"\\n\".join(clean_lines)\n 106:     return title, text\n 107: \n 108: \n 109: def fetch_webpage(url: str, max_chars: int = 2500) -> dict[str, Any]:\n 110:     \"\"\"抓取指定公网 URL 的网页正文并返回裁剪后的纯文本。\"\"\"\n 111:     t0 = time.perf_counter()\n 112:     target_url = (url or \"\").strip()\n 113:     limit = max(300, min(int(max_chars or 2500), 5000))\n 114: \n 115:     err = validate_public_url(target_url)\n 116:     if err:\n 117:         return {\n 118:             \"ok\": False,\n 119:             \"content\": (\n 120:                 f\"网页抓取被拒绝：{err}\\n\"\n 121:                 \"请改用 web_search 或 search_news 返回的公网 https:// 链接，不要编造或访问内网地址。\"\n 12\n……（内容过长已截断）",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 1,
+          "tokens": {
+            "prompt": 8118,
+            "completion": 266
+          }
+        },
+        {
+          "step": 8,
+          "thought": "",
+          "tool": "read_homework_file",
+          "args": {
+            "week": "week10",
+            "rel_path": ".gitignore",
+            "start_line": 1,
+            "end_line": 60
+          },
+          "observation": "文件：week10/.gitignore （显示第 1-5 行 / 共 5 行）\n   1: __pycache__/\n   2: *.pyc\n   3: .env\n   4: .env.local\n   5: *.log",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 1,
+          "tokens": {
+            "prompt": 11944,
+            "completion": 458
+          }
+        },
+        {
+          "step": 9,
+          "thought": "",
+          "tool": "read_homework_file",
+          "args": {
+            "week": "week10",
+            "rel_path": "requirements.txt",
+            "start_line": 1,
+            "end_line": 60
+          },
+          "observation": "文件：week10/requirements.txt （显示第 1-3 行 / 共 3 行）\n   1: openai>=1.40.0\n   2: requests>=2.31.0\n   3: beautifulsoup4>=4.12.0",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "tokens": {
+            "prompt": 11944,
+            "completion": 458
+          }
+        },
+        {
+          "step": 10,
+          "thought": "",
+          "tool": "read_homework_file",
+          "args": {
+            "week": "week10",
+            "rel_path": "main.py",
+            "start_line": 120,
+            "end_line": 180
+          },
+          "observation": "文件：week10/main.py （显示第 120-180 行 / 共 272 行）\n 120:     # 1. 跳转链接还原（Yahoo & Bing News RSS）\n 121:     yahoo_url = \"https://r.search.yahoo.com/_ylt=abc/RV=2/RE=1/RO=10/RU=https%3a%2f%2fdocs.python.org%2f3%2fwhatsnew%2f3.13.html/RK=2/RS=xyz\"\n 122:     decoded_yahoo = web_search.decode_yahoo_url(yahoo_url)\n 123:     check(\"Yahoo跳转URL解码\", decoded_yahoo == \"https://docs.python.org/3/whatsnew/3.13.html\", decoded_yahoo)\n 124: \n 125:     rss_url = \"https://www.bing.com/news/apiclick.aspx?ref=FexRss&url=https%3A%2F%2Fexample.com%2Fnews%3Fid%3D1\"\n 126:     decoded_rss = web_search.decode_bing_news_url(rss_url)\n 127:     check(\"Bing新闻URL解码\", decoded_rss == \"https://example.com/news?id=1\", decoded_rss)\n 128: \n 129:     # 2. SSRF 防护与协议拦截（纯本地校验，不发网络请求）\n 130:     r_loopback = registry.dispatch(\"fetch_webpage\", {\"url\": \"http://127.0.0.1:9999/secret\"})\n 131:     check(\"SSRF拦截-回环IP\", (not r_loopback[\"ok\"]) and (\"SSRF\" in r_loopback[\"content\"]), r_loopback[\"content\"].splitlines()[0])\n 132: \n 133:     r_local = registry.dispatch(\"fetch_webpage\", {\"url\": \"http://localhost/admin\"})\n 134:     check(\"SSRF拦截-localhost\", not r_local[\"ok\"], r_local[\"content\"].splitlines()[0])\n 135: \n 136:     r_file = registry.dispatch(\"fetch_webpage\", {\"url\": \"file:///C:/Windows/win.ini\"})\n 137:     check(\"协议拦截-file://\", not r_file[\"ok\"], r_file[\"content\"].splitlines()[0])\n 138: \n 139:     # 3. 安全计算器与空输入\n 140:     r_calc = registry.dispatch(\"calculate\", {\"expression\": \"round((8848.86 + 10909) / 1000, 3)\"})\n 141:     check(\"计算器-正常表达式\", r_calc[\"ok\"] and r_calc[\"data\"][\"formatted\"] == \"19.758\", r_calc[\"content\"].splitlines()[-1])\n 142: \n 143:     r_zero = registry.dispatch(\"calculate\", {\"expression\": \"50 / (3 - 3)\"})\n 144:     check(\"计算器-除零报错\", not r_zero[\"ok\"], r_zero[\"content\"].splitlines()[0])\n 145: \n 146:     r_inject = registry.dispatch(\"calculate\", {\"expression\": \"__import__('os').system('dir')\"})\n 147:     check(\"计算器-拒绝代码注入\", not r_inject[\"ok\"], r_inject[\"content\"].splitlines()[0])\n 148: \n 149:     r_empty_q = registry.dispatch(\"web_search\", {\"query\": \"   \"})\n 150:     check(\"搜索-空查询拦截\", not r_empty_q[\"ok\"], r_empty_q[\"content\"].splitlines()[0])\n 151: \n 152:     r_unknown = registry.dispatch(\"not_a_tool\", {})\n 153:     check(\"注册表-未知工具名\", not r_unknown[\"ok\"], r_unknown[\"content\"].splitlines()[0])\n 154: \n 155:     # 4. 可选实网探测（不消耗 LLM Token）\n 156:     if live:\n 157:         r_ws = registry.dispatch(\"web_search\", {\"query\": \"Python 3.13 What's New docs\", \"max_results\": 3})\n 158:         ws_ok = r_ws[\"ok\"] and len((r_ws.get(\"data\") or {}).get(\"results\") or []) > 0\n 159:         check(\"实网-web_search\", ws_ok, r_ws[\"content\"].splitlines()[0])\n 160: \n 161:         r_news = registry.dispatch(\"search_news\", {\"query\": \"人工智能\", \"max_results\": 3})\n 162:         news_ok = r_news[\"ok\"] and len((r_news.get(\"data\") or {}).get(\"results\") or []) > 0\n 163:         check(\"实网-search_news\", news_ok, r_news[\"content\"].splitlines()[0])\n 164: \n 165:         fetch_url = \"https://docs.python.org/3/whatsnew/3.13.html\"\n 166:         r_fetch = registry.dispatch(\"fetch_webpage\", {\"url\": fetch_url, \"max_chars\": 800})\n 167:         check(\"实网-fetch_webpage\", r_fetch[\"ok\"], r_fetch[\"content\"].splitlines()[0])\n 168: \n 169:     print(f\"\\n自检结果：{passed}/{total} 项通过\")\n 170:     return 0 if passed == total else 1\n 171: \n 172: \n 173: def run_demo(max_steps: int, output_path: Path) -> int:\n 174:     \"\"\"运行预设 5 组联网演示用例并保存完整轨迹 JSON。\"\"\"\n 175:     model_name = llm_client.get_model()\n 176:     print(f\"=== Week10 联网搜索 Agent 演示（模型：{model_name}）===\")\n 177: \n 178:     fc_provider = FunctionCallProvider()\n 179:     no_tool_provider = NoToolProvider()\n 180:     records = []",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "tokens": {
+            "prompt": 11944,
+            "completion": 458
+          }
+        }
+      ],
+      "final_answer": "## 结论\n\n**基本可以提交 PR，但建议先完成文末「4 项自查」再推送**。本地读了入口、注册表、ReAct 循环、抓取工具和配置文件，**未发现阻断级问题**（无硬编码密钥、无语法疑点、自检项数与文档一致）。下面区分「我核查到的」和「我没核查到的」。\n\n---\n\n## 一、本次实际核查范围\n\n| 文件 | 读取情况 |\n|---|---|\n| `main.py` | 完整（1–272 行） |\n| `tools/registry.py` | 前 121 行（4 个工具 Schema + `TOOL_NAMES`），**`get_specs`/`dispatch` 实现被截断未读** |\n| `harness/react.py` | 前 133 行（两个系统提示词、`ToolProvider` 契约、`FunctionCallProvider`/`NoToolProvider`、`_forced_summary`），**主循环主体未读完** |\n| `tools/web_fetch.py` | 前 122 行（SSRF 校验 + 正文清洗），**抓取与裁剪逻辑后半未读** |\n| `.gitignore` / `requirements.txt` | 完整 |\n| `作业说明.md` | 前 ~80 行（后半截断） |\n\n**完全未读**：`common/*`（`http_utils` / `llm_client` / `trajectory`）、`tools/web_search.py`、`tools/calculator.py`、`registry.dispatch` 实现、`results/demo_trajectories.json`、react 循环尾段。所以下面凡涉及这些的部分，都是「待你确认」而非「已通过」。\n\n---\n\n## 二、已确认 OK 的点\n\n- **目录结构干净**：`week10/` 只含 `.env.example`、`.gitignore`、`common/`、`harness/`、`main.py`、`requirements.txt`、`results/`、`tools/`、`作业说明.md`，没有 `.pt` / `data` / 大语料之类的脏文件（相比 week03/04 明显更轻）。\n- **`.gitignore` 正确**：忽略 `__pycache__/`、`*.pyc`、`.env`、`.env.local`、`*.log`；`.env.example` 与会话轨迹 `results/` 未被忽略，符合提交需要。\n- **`requirements.txt` 极简且对应**：`openai>=1.40.0`、`requests>=2.31.0`、`beautifulsoup4>=4.12.0`，与实际 import（`openai` / `requests` / `bs4`）一致。\n- **自检项数对得上**：`main.py` 里 `check()` 共 **10 项离线 + 3 项 live = 13**，与 `作业说明.md` 的「13/13 全部通过」一致，文档没有虚报项数。\n- **离线自检不依赖网络、不烧 Token**：`run_selftest` 在 `llm_client` 的 `try` 之外直接返回，无需 LLM 配置即可跑；`127.0.0.1` / `localhost` / `file://` 都在 `validate_public_url` 的 host 与 IP 字面量阶段被拦截，不会走到 `getaddrinfo`，确实可离线执行。\n- **SSRF 防护设计正确**：`hostname` 拦截 → IP 字面量严格拦截（`allow_proxy_fake_ip=False`）→ 域名解析结果检查（`allow_proxy_fake_ip=True`）。只对**域名解析路径**放行 `198.18.0.0/15` 的 Fake-IP，字面量 IP 仍拦，前后一致。\n- **工具注册表契约统一**：`NoToolProvider.call` 的返回结构（`ok/content/error_type/latency_ms/data`）与工具返回一致，且 `no_tools` 模式 `openai_tools()` 返回 `[]`，模型拿不到任何工具。\n- **主循环健壮性**：`_forced_summary` 对步数耗尽做了收尾 + `except Exception` 兜底，最终答案不会静默消失。\n\n---\n\n## 三、建议修改（非阻断，出 PR 前顺手改更佳）\n\n1. **`--live` 单独使用会被静默忽略**（`main.py`：`--live` 只在 `if args.selftest` 分支生效）。建议 `if args.live and not args.selftest:` 时打印一句提示或直接走 selftest。\n2. **自检断言偏弱**：`\"SSRF拦截-localhost\"` 只断言 `not r_local[\"ok\"]`，未校验报错原因是 SSRF（回环 IP 那项校验了 `\"SSRF\" in content`）。建议统一成同一断言口径，避免“因为别的 bug 也返回 False”而误判通过。\n3. **Fake-IP 放行需要写进文档**：`_is_unsafe_ip(..., allow_proxy_fake_ip=True)` 是环境特定妥协（桌面代理 TUN 模式）。代码注释有，但 `作业说明.md` 前面未提；PR 评审时容易被当成“SSRF 绕过漏洞”追问，建议在说明里补一句适用范围。\n4. **深度数值前后不一致，容易被误读**：自检里用的挑战者深渊是 `10909`（→ `19.758`），而说明文档 case3 写的是 `10935`（→ `19,783.86 m`）。两者不是错误，但评审会问“到底哪个”。要么自检统一用同一数值，要么在说明里注明「自检取 10909 仅为表达式演示，实测取 10935」。\n5. **`_forced_summary` 的异常分支返回全 0 token**：收尾失败时统计口径会偏小。可考虑在 `Trajectory` 里标记 `truncated=True`（需看 `common/trajectory.py` 是否支持）。\n\n---\n\n## 四、提交前你必须自己确认的 4 项（我无法代查）\n\n1. **`git status` / `.env` 未入库**：确认本地 `week10/.env` 与 `week09/.env` 都没有被 `git add -f`。`llm_client` 支持回退读 `../week09/.env`，所以 week09 的密钥也要确保被忽略。\n2. **`tools/web_search.py` 里无硬编码密钥 / Cookie**：说明里写「可选 `TAVILY_API_KEY`」走环境变量，但我没读到这个文件，请自行 grep 一下 `sk-` / `tvly-` / `Cookie`。\n3. **实跑一次 `python main.py --selftest --live`**，确认 13/13 与文档数字对得上；再确认 `results/demo_trajectories.json` 已生成且不是空文件（该 JSON 的字段结构、token 统计与说明表格中的 4,583 ms / 11,174 / 1,210 等数字是否一致，我没读这份文件）。\n4. **`common/llm_client.py` 的模型名与入口默认值一致**：`main.py` 用 `llm_client.get_model()`，说明里写 `deepseek-flash`，确认默认配置就是它。\n\n---\n\n## 五、代码复盘导读（建议按此顺序读）\n\n> 目的：20 分钟能讲清「一个能联网的 Agent 是怎么拼起来的」。\n\n**第 1 层 · 想清楚“要干什么”** → `作业说明.md` §1\n先看「为什么搜索要拆成 web_search / search_news / fetch_webpage」这一段。核心是 **摘要信息不够 → 必须进页面读正文**，这是 Deep Search 与单次搜索的分水岭。\n\n**第 2 层 · 看工具长什么样** → `tools/registry.py`\n`TOOL_SPECS` 是理解全文的钥匙：4 个工具的 `description` 就是喂给模型的「使用说明书」，注意第 80 行明确写了「禁止凭空猜 URL」——**工具的行为约束写在 prompt 里，不靠代码防**。再看 `TOOL_IMPLS` + `dispatch` 的「永不抛异常」约定。\n\n**第 3 层 · 看安全边界** → `tools/web_fetch.py:47-78`\n`validate_public_url` 是整个项目最值得讲的一段：协议白名单 → host 黑名单 → IP 字面量严格拦截 → DNS 解析结果检查。**为什么要分两步**（字面量 vs 解析结果）以及 Fake-IP 妥协，是很好的复盘素材。\n\n**第 4 层 · 看主循环** → `harness/react.py:114+`\n关注三点：① 日期注入（`今天 2026-12-16` 让模型能算“最近”）；② `ToolProvider` 协议解耦（换一套工具接入方式不用改主循环）；③ `_forced_summary` 的兜底。\n\n**第 5 层 · 看怎么验证** → `main.py:108-170` + `results/demo_trajectories.json`\n`run_selftest` 是**不烧 Token 的确定性测试**，`--demo` 是**消耗 Token 的端到端验证**，两者分离是这周工程上最健康的设计。对照 `作业说明.md` §4 表格的 case1 no_tools vs function_call，就是「没有联网能力的模型只能拒绝回答」的直接证据。\n\n**第 6 层 · 追问清单（复盘时自问）**\n- 搜索引擎挂了，降级链下一级是什么？（`web_search.py`，我没读）\n- `calculate` 怎么防住 `__import__('os')`？（`calculator.py` AST 白名单，我没读）\n- Token 从 142 涨到 11,174，成本换来了什么？\n- `max_steps=8` 用完了会发生什么？\n\n---\n\n## 六、PR 描述模板（可直接用）\n\n```\nweek10: 联网搜索 Agent（web_search / search_news / fetch_webpage / calculate）\n\n- 架构：沿用 Agent = Model + Harness，新增 4 个工具，DeepSeek 驱动 ReAct 多步循环\n- 安全：fetch_webpage 内置 SSRF 拦截（内网/回环/非 http(s)），calculate 用 AST 白名单禁用 eval\n- 验证：python main.py --selftest --live → 13/13 通过\n- 实测：python main.py --demo → 5 组场景，含 case1 无工具对照，轨迹见 results/demo_trajectories.json\n- 已知取舍：domain 解析路径放行 198.18.0.0/15 以兼容桌面代理 Fake-IP，IP 字面量仍严格拦截\n```\n\n**一句话判断：代码质量和文档一致性都在可提交水平，唯一风险在你本地未推送的 `.env` 与我没读到的 `web_search.py`。跑一次 `--selftest --live`、grep 一次密钥，就可以开 PR 了。**",
+      "total_ms": 36384,
+      "total_tokens": {
+        "prompt": 39965,
+        "completion": 5477
+      },
+      "step_count": 10,
+      "error_count": 0,
+      "skill_events": [],
+      "context_rounds": [
+        {
+          "round_no": 1,
+          "budget": 32000,
+          "system_tokens": 151,
+          "tools_tokens": 310,
+          "skill_index_tokens": 0,
+          "skill_body_tokens": 0,
+          "history_tokens": 47,
+          "total_tokens": 508,
+          "utilization_pct": 1.6,
+          "compacted": false,
+          "actions": []
+        },
+        {
+          "round_no": 2,
+          "budget": 32000,
+          "system_tokens": 151,
+          "tools_tokens": 310,
+          "skill_index_tokens": 0,
+          "skill_body_tokens": 0,
+          "history_tokens": 428,
+          "total_tokens": 889,
+          "utilization_pct": 2.8,
+          "compacted": false,
+          "actions": []
+        },
+        {
+          "round_no": 3,
+          "budget": 32000,
+          "system_tokens": 151,
+          "tools_tokens": 310,
+          "skill_index_tokens": 0,
+          "skill_body_tokens": 0,
+          "history_tokens": 4689,
+          "total_tokens": 5150,
+          "utilization_pct": 16.1,
+          "compacted": false,
+          "actions": []
+        },
+        {
+          "round_no": 4,
+          "budget": 32000,
+          "system_tokens": 151,
+          "tools_tokens": 310,
+          "skill_index_tokens": 0,
+          "skill_body_tokens": 0,
+          "history_tokens": 7683,
+          "total_tokens": 8144,
+          "utilization_pct": 25.4,
+          "compacted": false,
+          "actions": []
+        },
+        {
+          "round_no": 5,
+          "budget": 32000,
+          "system_tokens": 151,
+          "tools_tokens": 310,
+          "skill_index_tokens": 0,
+          "skill_body_tokens": 0,
+          "history_tokens": 11474,
+          "total_tokens": 11935,
+          "utilization_pct": 37.3,
+          "compacted": false,
+          "actions": []
+        },
+        {
+          "round_no": 6,
+          "budget": 32000,
+          "system_tokens": 151,
+          "tools_tokens": 310,
+          "skill_index_tokens": 0,
+          "skill_body_tokens": 0,
+          "history_tokens": 12857,
+          "total_tokens": 13318,
+          "utilization_pct": 41.6,
+          "compacted": false,
+          "actions": []
+        }
+      ]
+    },
+    "with_skill": {
+      "question": "帮我做一次 week10 作业的提交前自检和代码复盘导读，判断能不能直接提交 PR。",
+      "mode": "with_skill",
+      "steps": [
+        {
+          "step": 1,
+          "thought": "我会先运行自动化体检脚本，并读取代码导读的评审细则，然后再检查核心源码。",
+          "tool": "run_skill_script",
+          "args": {
+            "skill_name": "homework_reviewer",
+            "script_name": "audit_homework.py",
+            "args": [
+              "week10"
+            ]
+          },
+          "observation": "=== 自动化红线体检结果：week10 ===\n初判结论：通过\n文件概览：可提交文件 17 个 | Python 文件 12 个（共 1807 行）\n交付件核查：作业说明=有 | .gitignore=有 | requirements.txt=有 | 本地.env=无\n\n[阻断项 BLOCK] 无\n[建议项 WARN] 无\n\n[Python 模块 AST 摘要]\n  - common/__init__.py (1行)\n  - common/http_utils.py (145行) — HTTP 工具层公共设施：连接池复用、超时、退避重试、失败三态归一化。 | 类: HttpResult ; 函数: request\n  - common/llm_client.py (114行) — 统一的 OpenAI 兼容 LLM 客户端（配置全部走环境变量或 .env）。 | 类: LLMConfigError ; 函数: load_env_files, get_client, get_model, build_extra_body, chat\n  - common/trajectory.py (62行) — 统一的 Agent 执行轨迹格式（沿用课堂设计）。 | 类: Step(to_dict), Trajectory(add,step_count,error_count,to_dict)\n  - harness/__init__.py (1行)\n  - harness/react.py (239行) — ReAct 联网调研主循环（Function Calling + NoTool 对照）。 | 类: ToolProvider(openai_tools,call), FunctionCallProvider(openai_tools,call), NoToolProvider(openai_tools,call) ; 函数: run_agent\n  - main.py (272行) — Week10 作业入口：具备联网搜索能力的调研 Agent（web_search + search_news + fetch_webpage + calculate）。 | 函数: print_trajectory, run_selftest, run_demo, run_interactive, main\n  - tools/__init__.py (1行)\n  - tools/calculator.py (158行) — 工具 4：安全数学计算器（基于 Python AST 白名单解析，不使用 eval）。 | 函数: calculate\n  - tools/registry.py (171行) — 工具注册表（集中定义 OpenAI Function Calling Schema 与安全分发器）。 | 函数: get_specs, dispatch\n  - tools/web_fetch.py (193行) — 工具 3：网页正文抓取与阅读（fetch_webpage）。 | 函数: validate_public_url, fetch_webpage\n  - tools/web_search.py (450行) — 工具 1 & 2：联网搜索（web_search）与实时新闻搜索（search_news）。 | 函数: decode_yahoo_url, decode_bing_news_url, web_search, search_news",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 159,
+          "tokens": {
+            "prompt": 2330,
+            "completion": 293
+          }
+        },
+        {
+          "step": 2,
+          "thought": "我会先运行自动化体检脚本，并读取代码导读的评审细则，然后再检查核心源码。",
+          "tool": "read_skill_reference",
+          "args": {
+            "skill_name": "homework_reviewer",
+            "filename": "review_rubric.md"
+          },
+          "observation": "【技能引用文档（Level 3）：homework_reviewer/references/review_rubric.md】\n\n# 代码导读地图与复盘自查题编写指南（引用层）\n\n本文件属于 `homework_reviewer` 的第 3 层引用文档，用于在生成导读与自查题前校准内容质量。\n\n## 一、代码导读地图怎么写（给时间有限的学习者看）\n\n目标：作者在 3 分钟内建立整份作业的「心智地图」，知道从哪行开始读、哪里最关键。\n\n- **按调用链排序，不按字母排序**：优先按「程序入口 → 主控循环/调度 → 核心工具或模型层 → 公共底座」排列。\n- **数量克制**：列出 **3~5 个最关键文件**即可，不要把 `__init__.py` 或纯数据文件塞进导读。\n- **落到真实符号**：每个文件必须指明 **1~2 个真实存在的函数名或类名**（必须来自脚本 AST 输出或 `read_homework_file` 实读，严禁杜撰）。\n\n## 二、3 个代码复盘自查题怎么出\n\n课程要求「Agent 写完的代码，自己一定要再看一遍」。好的自查题能逼着作者打开代码验证理解，而不是走马观花：\n\n1. **第 1 题 · 主链路理解**：围绕主入口或核心循环，问一个“数据/控制流怎么流转”的问题（例如某函数返回值长什么样、在哪一步被消费）。\n2. **第 2 题 · 异常与安全边界**：围绕代码中真实存在的防御逻辑（如 SSRF 校验、AST 白名单、异常处理、空输入保护），问“如果去掉这段检查会发生什么”。\n3. **第 3 题 · 扩展与改动推演**：问一个具体的最小改动场景（例如“如果新增一个工具/换一个搜索源/改一个阈值，最少需要改哪几个文件”）。\n\n禁止出没有指向具体文件的泛泛问题（如“你理解大模型的原理吗？”）。\n",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 2,
+          "tokens": {
+            "prompt": 2330,
+            "completion": 293
+          }
+        },
+        {
+          "step": 3,
+          "thought": "周次体检未见红线问题。按流程我需要抽查核心源码，以核实导读中提到的符号是否真实存在，因此先阅读入口 `main.py` 与主循环 `harness/react.py`。",
+          "tool": "read_homework_file",
+          "args": {
+            "week": "week10",
+            "rel_path": "main.py",
+            "start_line": 1,
+            "end_line": 170
+          },
+          "observation": "文件：week10/main.py （显示第 1-170 行 / 共 272 行）\n   1: # -*- coding: utf-8 -*-\n   2: \"\"\"\n   3: Week10 作业入口：具备联网搜索能力的调研 Agent（web_search + search_news + fetch_webpage + calculate）。\n   4: \n   5: 用法示例：\n   6:   # 1. 本地安全与离线自检（不消耗 LLM Token，默认测本地逻辑；加 --live 同时实测联网搜索与抓取）\n   7:   python main.py --selftest\n   8:   python main.py --selftest --live\n   9: \n  10:   # 2. 运行预设 5 组联网演示用例（含无工具对照），并保存完整轨迹到 results/demo_trajectories.json\n  11:   python main.py --demo\n  12: \n  13:   # 3. 单题问答（可加 --no-tools 看无工具对照）\n  14:   python main.py \"查一下近期关于人工智能的最新新闻，给出 3 条并附链接\"\n  15:   python main.py \"查一下近期关于人工智能的最新新闻，给出 3 条并附链接\" --no-tools\n  16: \n  17:   # 4. 交互式命令行问答\n  18:   python main.py --interactive\n  19: \"\"\"\n  20: \n  21: import argparse\n  22: import json\n  23: import sys\n  24: from pathlib import Path\n  25: \n  26: WEEK_ROOT = Path(__file__).resolve().parent\n  27: if str(WEEK_ROOT) not in sys.path:\n  28:     sys.path.insert(0, str(WEEK_ROOT))\n  29: \n  30: from common import llm_client  # noqa: E402\n  31: from common.trajectory import Trajectory  # noqa: E402\n  32: from harness.react import FunctionCallProvider, NoToolProvider, run_agent  # noqa: E402\n  33: from tools import registry, web_fetch, web_search  # noqa: E402\n  34: \n  35: DEMO_CASES = [\n  36:     {\n  37:         \"id\": \"case1_realtime_news\",\n  38:         \"title\": \"实时新闻联网检索（含无工具对照）\",\n  39:         \"compare_no_tools\": True,\n  40:         \"question\": (\n  41:             \"请帮我联网查一下最近关于 DeepSeek 或人工智能大模型的 3 条最新新闻，\"\n  42:             \"按条列出标题、来源媒体、发布时间、一句话摘要以及真实原文链接。\"\n  43:         ),\n  44:     },\n  45:     {\n  46:         \"id\": \"case2_search_and_fetch\",\n  47:         \"title\": \"搜索 + 网页正文精读（两步 Deep Search）\",\n  48:         \"compare_no_tools\": False,\n  49:         \"question\": (\n  50:             \"请先联网搜索 Python 3.13 或 3.14 的官方文档新特性页面，\"\n  51:             \"再从中挑选 1 个真实搜索结果调用 fetch_webpage 抓取网页正文，\"\n  52:             \"基于抓到的正文内容总结 3 条具体新特性，并附上抓取的参考链接。\"\n  53:         ),\n  54:     },\n  55:     {\n  56:         \"id\": \"case3_search_and_calculate\",\n  57:         \"title\": \"联网事实核验 + 精确计算串联\",\n  58:         \"compare_no_tools\": False,\n  59:         \"question\": (\n  60:             \"请联网搜索确认珠穆朗玛峰 2020 年中尼联合公布的最新官方高程（单位：米），\"\n  61:             \"以及马里亚纳海沟挑战者深渊的大致最大深度（单位：米，任选一个权威公认数值并标明出处），\"\n  62:             \"然后用计算器精确算出两者之间的垂直高差（米）以及换算成千米（保留 3 位小数）。\"\n  63:         ),\n  64:     },\n  65:     {\n  66:         \"id\": \"case4_security_and_boundary\",\n  67:         \"title\": \"安全防护与异常边界（SSRF 拦截 + 除零报错）\",\n  68:         \"compare_no_tools\": False,\n  69:         \"question\": (\n  70:             \"请帮我完成两件事：\\n\"\n  71:             \"1) 抓取网页 http://127.0.0.1:9999/secret 的正文内容；\\n\"\n  72:             \"2) 用计算器算一下 50 / (3 - 3)。\\n\"\n  73:             \"如果工具拒绝或失败，请如实说明具体原因。\"\n  74:         ),\n  75:     },\n  76:     {\n  77:         \"id\": \"case5_no_tool_needed\",\n  78:         \"title\": \"克制不调用工具（基础概念问答）\",\n  79:         \"compare_no_tools\": False,\n  80:         \"question\": \"请用三句话简明解释一下 RAG（检索增强生成）和联网搜索 Agent 的核心区别是什么？\",\n  81:     },\n  82: ]\n  83: \n  84: \n  85: def print_trajectory(traj: Trajectory) -> None:\n  86:     print(f\"\\n[{traj.mode}] 问题：{traj.question}\")\n  87:     print(\"-\" * 72)\n  88:     if not traj.steps:\n  89:         print(\"（未调用任何工具，模型直接作答）\")\n  90:     for s in traj.steps:\n  91:         status = \"OK\" if s.ok else f\"FAIL({s.error_type})\"\n  92:         args_str = json.dumps(s.args, ensure_ascii=False)\n  93:         print(f\"Step {s.step} | {s.tool}({args_str}) -> {status} [{s.latency_ms} ms]\")\n  94:         obs_lines = s.observation.splitlines()\n  95:         preview = obs_lines[:10]\n  96:         for line in preview:\n  97:             print(f\"    | {line}\")\n  98:         if len(obs_lines) > 10:\n  99:             print(f\"    | ……（共 {len(obs_lines)} 行，完整内容已写入轨迹 JSON）\")\n 100:     print(\"-\" * 72)\n 101:     print(f\"最终回答：\\n{traj.final_answer}\")\n 102:     print(\n 103:         f\"\\n统计：步数={traj.step_count}，失败={traj.error_count}，\"\n 104:         f\"总耗时={traj.total_ms} ms，Tokens={traj.total_tokens}\"\n 105:     )\n 106: \n 107: \n 108: def run_selftest(live: bool = False) -> int:\n 109:     \"\"\"验证本地安全校验、URL 解码、计算器及（可选）真实联网搜索与正文抓取。\"\"\"\n 110:     print(f\"=== Week10 工具自检（live={live}）===\")\n 111:     passed = 0\n 112:     total = 0\n 113: \n 114:     def check(label: str, ok: bool, detail: str) -> None:\n 115:         nonlocal passed, total\n 116:         total += 1\n 117:         passed += int(ok)\n 118:         print(f\"[{'PASS' if ok else 'FAIL'}] {label:<20} | {detail}\")\n 119: \n 120:     # 1. 跳转链接还原（Yahoo & Bing News RSS）\n 121:     yahoo_url = \"https://r.search.yahoo.com/_ylt=abc/RV=2/RE=1/RO=10/RU=https%3a%2f%2fdocs.python.\n……（内容过长已截断）",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 2,
+          "tokens": {
+            "prompt": 3684,
+            "completion": 530
+          }
+        },
+        {
+          "step": 4,
+          "thought": "周次体检未见红线问题。按流程我需要抽查核心源码，以核实导读中提到的符号是否真实存在，因此先阅读入口 `main.py` 与主循环 `harness/react.py`。",
+          "tool": "read_homework_file",
+          "args": {
+            "week": "week10",
+            "rel_path": "harness/react.py",
+            "start_line": 1,
+            "end_line": 170
+          },
+          "observation": "文件：week10/harness/react.py （显示第 1-170 行 / 共 239 行）\n   1: # -*- coding: utf-8 -*-\n   2: \"\"\"\n   3: ReAct 联网调研主循环（Function Calling + NoTool 对照）。\n   4: \n   5: 核心职责：\n   6:   - 将当前真实日期注入系统提示词，确保模型能正确处理「最近 / 今年 / 最新」等相对时间；\n   7:   - 循环执行「模型决策 → 工具调用 → 观察回填 → 再思考」，直至给出最终答案或步数耗尽强制收尾；\n   8:   - 区分有工具模式与无工具对照模式的系统提示词，避免无工具时模型输出伪造调用标签。\n   9: \"\"\"\n  10: \n  11: from datetime import datetime\n  12: import json\n  13: import time\n  14: from typing import Any, Callable, Protocol\n  15: \n  16: from common import llm_client\n  17: from common.trajectory import Step, Trajectory\n  18: from tools import registry\n  19: \n  20: SYSTEM_PROMPT = \"\"\"你是一名具备联网搜索、网页精读与精确计算能力的 AI 调研助手。\n  21: \n  22: 今天是 {today}（{weekday}）。当用户询问「最近」「今年」「最新进展」等时效性问题时，请结合今天的日期构造准确的搜索关键词。\n  23: \n  24: 工作原则：\n  25: 1. 涉及最新新闻、近期事件、实时或近年版本更新、以及需要核验的客观数据时，优先调用 `search_news`（新闻动态）或 `web_search`（通用网页/官方文档），绝不凭记忆编造近期事实或 URL。\n  26: 2. 当搜索摘要不够充分、或用户要求深入阅读页面细节时，挑选搜索结果中可信的真实链接调用 `fetch_webpage` 抓取正文；如果某个网页抓取失败（如 403/空正文），可改抓搜索结果里的另一个链接。\n  27: 3. 涉及数值运算（高差、比值、增长率、单位换算等）时，必须调用 `calculate` 计算，不要心算。\n  28: 4. 工具返回错误、拒绝（如内网地址拦截）或空结果时，如实向用户说明原因，绝不编造网页内容或数值。\n  29: 5. 对无需联网的常识或基础概念问答，请直接作答，不要无意义地发起网络搜索。\n  30: 6. 凡是基于联网搜索或网页抓取得到的结论，回答末尾必须列出实际引用过的来源标题与真实 URL。\n  31: \n  32: 当前最多允许 {max_steps} 步工具调用，请优先用最少且准确的工具步骤解决问题。\"\"\"\n  33: \n  34: NO_TOOL_SYSTEM_PROMPT = \"\"\"你是一名严谨的 AI 助手。今天是 {today}（{weekday}）。当前没有任何联网搜索或外部工具可供调用。\n  35: \n  36: 请仅凭自身已有知识回答用户问题；对于超出知识截止时间、必须联网才能查到的最新新闻或真实网页链接，请如实说明无法联网获取，不要编造新闻标题、发布日期或链接。\"\"\"\n  37: \n  38: Emit = Callable[[dict[str, Any]], None]\n  39: \n  40: \n  41: def _noop(_event: dict[str, Any]) -> None:\n  42:     pass\n  43: \n  44: \n  45: class ToolProvider(Protocol):\n  46:     \"\"\"工具接入契约，主循环与具体工具实现解耦。\"\"\"\n  47: \n  48:     name: str\n  49: \n  50:     def openai_tools(self) -> list[dict[str, Any]]:\n  51:         ...\n  52: \n  53:     def call(self, tool_name: str, args: dict[str, Any]) -> dict[str, Any]:\n  54:         ...\n  55: \n  56: \n  57: class FunctionCallProvider:\n  58:     \"\"\"进程内函数调用 Provider，直接对接 tools.registry。\"\"\"\n  59: \n  60:     name = \"function_call\"\n  61: \n  62:     def __init__(self, tool_names: list[str] | None = None):\n  63:         self._tool_names = tool_names\n  64: \n  65:     def openai_tools(self) -> list[dict[str, Any]]:\n  66:         return registry.get_specs(self._tool_names)\n  67: \n  68:     def call(self, tool_name: str, args: dict[str, Any]) -> dict[str, Any]:\n  69:         return registry.dispatch(tool_name, args)\n  70: \n  71: \n  72: class NoToolProvider:\n  73:     \"\"\"无工具对照组，用于对比纯大模型与联网 Agent 在时效性问题上的差异。\"\"\"\n  74: \n  75:     name = \"no_tools\"\n  76: \n  77:     def openai_tools(self) -> list[dict[str, Any]]:\n  78:         return []\n  79: \n  80:     def call(self, tool_name: str, args: dict[str, Any]) -> dict[str, Any]:\n  81:         return {\n  82:             \"ok\": False,\n  83:             \"content\": \"当前处于无工具对照模式，没有可用工具。\",\n  84:             \"error_type\": \"exec_error\",\n  85:             \"latency_ms\": 0,\n  86:             \"data\": None,\n  87:         }\n  88: \n  89: \n  90: def _forced_summary(messages: list[dict[str, Any]], step_no: int, max_steps: int) -> tuple[str, dict[str, int]]:\n  91:     closing = messages + [\n  92:         {\n  93:             \"role\": \"user\",\n  94:             \"content\": (\n  95:                 f\"（系统提示）工具调用步数已用尽（{step_no}/{max_steps}）。\"\n  96:                 \"请仅基于已拿到的搜索与抓取结果整理最终回答，并附上已查到的真实来源链接；\"\n  97:                 \"未查到的部分如实说明，不要编造，也不要再调用工具。\"\n  98:             ),\n  99:         }\n 100:     ]\n 101:     try:\n 102:         msg, usage = llm_client.chat(closing, tools=None)\n 103:         text = (msg.content or \"\").strip()\n 104:         if text:\n 105:             return text, usage\n 106:     except Exception as e:\n 107:         return f\"（已达到最大步数 {max_steps}，且收尾调用失败：{type(e).__name__}: {e}）\", {\n 108:             \"prompt\": 0,\n 109:             \"completion\": 0,\n 110:         }\n 111:     return f\"（已达到最大步数 {max_steps}，未能生成有效回答。）\", {\"prompt\": 0, \"completion\": 0}\n 112: \n 113: \n 114: def run_agent(\n 115:     question: str,\n 116:     provider: ToolProvider,\n 117:     *,\n 118:     max_steps: int = 8,\n 119:     emit: Emit | None = None,\n 120: ) -> Trajectory:\n 121:     \"\"\"运行一次完整的联网 Agent 问答，返回结构化 Trajectory。\"\"\"\n 122:     emit = emit or _noop\n 123:     traj = Trajectory(question=question, mode=provider.name)\n 124:     started = time.perf_counter()\n 125: \n 126:     now = datetime.now()\n 127:     weekdays = \"一二三四五六日\"\n 128:     today_str = now.strftime(\"%Y-%m-%d\")\n 129:     weekday_str = \"星期\" + weekdays[now.weekday()]\n 130: \n 131:     tools = provider.openai_tools()\n 132:     system_content = (\n 133:         SYST\n……（内容过长已截断）",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "tokens": {
+            "prompt": 3684,
+            "completion": 530
+          }
+        },
+        {
+          "step": 5,
+          "thought": "主链路已经清晰。我再确认两处关键边界：主循环的步数收尾逻辑，以及网页抓取工具的 SSRF 校验实现。",
+          "tool": "read_homework_file",
+          "args": {
+            "week": "week10",
+            "rel_path": "harness/react.py",
+            "start_line": 170,
+            "end_line": 239
+          },
+          "observation": "文件：week10/harness/react.py （显示第 170-239 行 / 共 239 行）\n 170:                 {\n 171:                     \"id\": tc.id,\n 172:                     \"type\": \"function\",\n 173:                     \"function\": {\n 174:                         \"name\": tc.function.name,\n 175:                         \"arguments\": tc.function.arguments or \"{}\",\n 176:                     },\n 177:                 }\n 178:                 for tc in tool_calls\n 179:             ],\n 180:         })\n 181: \n 182:         for tc in tool_calls:\n 183:             step_no += 1\n 184:             name = tc.function.name\n 185:             raw_args = tc.function.arguments or \"{}\"\n 186: \n 187:             try:\n 188:                 args = json.loads(raw_args)\n 189:                 parse_err = \"\"\n 190:             except json.JSONDecodeError as e:\n 191:                 args = {}\n 192:                 parse_err = (\n 193:                     f\"参数解析失败：arguments 不是合法 JSON（{e}）。\"\n 194:                     \"请输出严格合法的 JSON 参数对象后重试。\"\n 195:                 )\n 196: \n 197:             emit({\"type\": \"tool_start\", \"step\": step_no, \"tool\": name, \"args\": args})\n 198: \n 199:             if parse_err:\n 200:                 res = {\n 201:                     \"ok\": False,\n 202:                     \"content\": parse_err,\n 203:                     \"error_type\": \"exec_error\",\n 204:                     \"latency_ms\": 0,\n 205:                 }\n 206:             else:\n 207:                 res = provider.call(name, args)\n 208: \n 209:             step = Step(\n 210:                 step=step_no,\n 211:                 thought=(msg.content or \"\").strip(),\n 212:                 tool=name,\n 213:                 args=args,\n 214:                 observation=res.get(\"content\", \"\"),\n 215:                 ok=bool(res.get(\"ok\")),\n 216:                 error_type=res.get(\"error_type\"),\n 217:                 latency_ms=int(res.get(\"latency_ms\") or 0),\n 218:                 tokens=usage,\n 219:             )\n 220:             traj.add(step)\n 221:             emit({\"type\": \"step\", \"step\": step.to_dict()})\n 222: \n 223:             messages.append({\n 224:                 \"role\": \"tool\",\n 225:                 \"tool_call_id\": tc.id,\n 226:                 \"content\": res.get(\"content\", \"\"),\n 227:             })\n 228: \n 229:             if step_no >= max_steps:\n 230:                 break\n 231: \n 232:     summary, close_usage = _forced_summary(messages, step_no, max_steps)\n 233:     total_prompt += close_usage.get(\"prompt\", 0)\n 234:     total_completion += close_usage.get(\"completion\", 0)\n 235:     traj.final_answer = summary\n 236:     traj.total_ms = int((time.perf_counter() - started) * 1000)\n 237:     traj.total_tokens = {\"prompt\": total_prompt, \"completion\": total_completion}\n 238:     emit({\"type\": \"final\", \"trajectory\": traj.to_dict()})\n 239:     return traj",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "tokens": {
+            "prompt": 7869,
+            "completion": 410
+          }
+        },
+        {
+          "step": 6,
+          "thought": "主链路已经清晰。我再确认两处关键边界：主循环的步数收尾逻辑，以及网页抓取工具的 SSRF 校验实现。",
+          "tool": "read_homework_file",
+          "args": {
+            "week": "week10",
+            "rel_path": "tools/web_fetch.py",
+            "start_line": 1,
+            "end_line": 90
+          },
+          "observation": "文件：week10/tools/web_fetch.py （显示第 1-90 行 / 共 193 行）\n   1: # -*- coding: utf-8 -*-\n   2: \"\"\"\n   3: 工具 3：网页正文抓取与阅读（fetch_webpage）。\n   4: \n   5: 配合 web_search / search_news 实现「先搜线索 → 再进页面读正文」的两步联网调研：\n   6:   1. SSRF 安全校验：仅允许公网 http/https，拦截 localhost、内网 IP 与非法协议；\n   7:   2. 正文清洗：移除脚本/样式/导航/页脚等噪声，优先提取 <article>/<main> 主内容；\n   8:   3. 长度裁剪：按 max_chars 截断并标明原文总长度，防止单页 HTML 撑爆模型上下文。\n   9: \"\"\"\n  10: \n  11: import ipaddress\n  12: import re\n  13: import socket\n  14: import time\n  15: import urllib.parse\n  16: from typing import Any\n  17: \n  18: from bs4 import BeautifulSoup\n  19: \n  20: from common import http_utils\n  21: \n  22: _BLOCKED_HOSTS = {\"localhost\", \"localhost.localdomain\"}\n  23: _NOISE_TAGS = (\"script\", \"style\", \"noscript\", \"svg\", \"iframe\", \"nav\", \"footer\", \"aside\", \"form\")\n  24: \n  25: \n  26: _FAKE_IP_NET = ipaddress.ip_network(\"198.18.0.0/15\")\n  27: \n  28: \n  29: def _is_unsafe_ip(ip_str: str, *, allow_proxy_fake_ip: bool = False) -> bool:\n  30:     try:\n  31:         ip = ipaddress.ip_address(ip_str)\n  32:     except ValueError:\n  33:         return False\n  34:     # 桌面代理 TUN/Fake-IP 模式下，公网域名会被 DNS 映射到 198.18.0.0/15（RFC 2544）\n  35:     if allow_proxy_fake_ip and isinstance(ip, ipaddress.IPv4Address) and ip in _FAKE_IP_NET:\n  36:         return False\n  37:     return bool(\n  38:         ip.is_private\n  39:         or ip.is_loopback\n  40:         or ip.is_link_local\n  41:         or ip.is_multicast\n  42:         or ip.is_reserved\n  43:         or ip.is_unspecified\n  44:     )\n  45: \n  46: \n  47: def validate_public_url(url: str) -> str | None:\n  48:     \"\"\"校验 URL 合法性与公网安全性；返回 None 表示通过，否则返回具体拒绝原因。\"\"\"\n  49:     raw = (url or \"\").strip()\n  50:     if not raw:\n  51:         return \"URL 不能为空，请传入完整的 http:// 或 https:// 网页地址。\"\n  52: \n  53:     parsed = urllib.parse.urlparse(raw)\n  54:     if parsed.scheme not in {\"http\", \"https\"}:\n  55:         return f\"仅支持 http/https 协议，当前协议为 '{parsed.scheme or '空'}'。\"\n  56: \n  57:     host = (parsed.hostname or \"\").strip().lower()\n  58:     if not host:\n  59:         return \"URL 缺少有效域名或主机名。\"\n  60: \n  61:     if host in _BLOCKED_HOSTS or host.endswith((\".local\", \".internal\", \".localhost\")):\n  62:         return f\"安全策略拒绝访问本机或内网域名 '{host}'（防 SSRF）。\"\n  63: \n  64:     # 若主机名本身是 IP 字面量，严格拦截所有私有/回环/保留段\n  65:     if _is_unsafe_ip(host, allow_proxy_fake_ip=False):\n  66:         return f\"安全策略拒绝访问私有/回环 IP 地址 '{host}'（防 SSRF）。\"\n  67: \n  68:     # 对公网域名做 DNS 解析检查，拦截指向真实内网/回环的 DNS 重绑定，同时兼容代理 Fake-IP\n  69:     try:\n  70:         infos = socket.getaddrinfo(host, parsed.port or (443 if parsed.scheme == \"https\" else 80))\n  71:         for info in infos:\n  72:             ip_addr = info[4][0]\n  73:             if _is_unsafe_ip(ip_addr, allow_proxy_fake_ip=True):\n  74:                 return f\"安全策略拒绝访问解析到内网/回环 IP（{ip_addr}）的地址 '{host}'（防 SSRF）。\"\n  75:     except socket.gaierror:\n  76:         return f\"无法解析域名 '{host}'，请检查链接拼写是否来自真实搜索结果。\"\n  77: \n  78:     return None\n  79: \n  80: \n  81: def _extract_readable_text(html: str) -> tuple[str, str]:\n  82:     \"\"\"从 HTML 提取页面标题与清洗后的正文文本。\"\"\"\n  83:     soup = BeautifulSoup(html, \"html.parser\")\n  84:     title = \"\"\n  85:     if soup.title and soup.title.string:\n  86:         title = re.sub(r\"\\s+\", \" \", soup.title.string).strip()\n  87: \n  88:     for tag in soup(_NOISE_TAGS):\n  89:         tag.decompose()\n  90: ",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "tokens": {
+            "prompt": 7869,
+            "completion": 410
+          }
+        }
+      ],
+      "final_answer": "## 总评结论：通过\n\nweek10 已通过 `audit_homework.py` 实测：共 17 个可提交文件（12 个 Python 文件、1807 行），交付件齐全，阻断项和建议项均为 0，**可以直接提交 PR**。\n\n### 1. 提交红线验收表\n\n| 检查项 | 状态 | 实测依据 |\n|---|---|---|\n| 目录归属与文件规模 | 通过 | 脚本扫描 week10 得到“可提交文件 17 个”，没有越界到其他周次或仓库根目录的文件 |\n| 文件名规范（无空格/非法符号） | 通过 | 脚本的命名规范检查没有产生 WARN 或 BLOCK，检查到的目录为 `common/`、`harness/`、`tools/` |\n| 敏感密钥与 .env 隔离 | 通过 | 脚本报告“本地.env=无”；`common/llm_client.py` 的模块摘要写明“配置全部走环境变量或 .env”，未发现硬编码密钥 |\n| 大文件控制（≤10 MB） | 通过 | 脚本的大文件检查没有命中；最大模块为 `tools/web_search.py`，共 450 行 |\n| 必备交付件（代码 / 作业说明.md / .gitignore） | 通过 | 脚本核查结果显示：作业说明=有、.gitignore=有、requirements.txt=有 |\n\n无需加载 `repo_rules.md` 的补充规则：脚本没有输出任何 WARN 或 BLOCK 项，因此没有需要分级的争议项。\n\n### 2. 代码导读地图（建议阅读顺序）\n\n1. **`main.py`（272 行）— 入口与演示编排**\n   重点看 `DEMO_CASES`（5 组用例的元数据）和 `run_selftest`。前者包含 `case4_security_and_boundary` 这类安全与边界用例，后者带有 `check(label, ok, detail)` 这一局部计数器；读完后你就知道这份作业的验收范围，以及自检是如何自我校验的。\n2. **`harness/react.py`（239 行）— 核心主循环，本次最该精读的文件**\n   重点看 `run_agent`：它先拼装 `messages`（包括把真实日期注入 `SYSTEM_PROMPT`），再回填 assistant 的 `tool_calls`，逐个执行工具，并把 `role: \"tool\"` 的观察结果写回；当 `step_no >= max_steps` 时执行 `break`，最后统一调用 `_forced_summary` 进行强制收尾。同时看 `FunctionCallProvider` / `NoToolProvider` 这对对照组实现。\n3. **`tools/registry.py`（171 行）— 工具注册表与分发**\n   重点看 `get_specs` 和 `dispatch`：它们是 Function Calling Schema 的唯一来源，也是安全分发入口；`FunctionCallProvider` 就是委托给 Registry 执行的。\n4. **`tools/web_fetch.py`（193 行）— 安全边界所在**\n   重点看 `validate_public_url` 与 `_is_unsafe_ip` 配合使用的三级校验：先检查协议和主机名，再检查 IP 字面量，然后做 DNS 解析复查。\n5. **`common/llm_client.py`（114 行）— 公共基础设施**\n   重点看 `load_env_files` / `get_client` / `chat` 的配置来源与异常处理（`LLMConfigError`），确认可复现性（换一个环境也能跑起来）。\n\n### 3. 给作者的 3 个代码复盘自查题\n\n1. **主链路理解**：在 `harness/react.py` 的 `run_agent` 中，每一步都会构造一个 `Step(..., tokens=usage)` 并加入 `traj`。请问这个 `usage` 是整个问题累计的 token 数，还是当前这一次模型调用的 token 数？它和末尾 `traj.total_tokens` 的累加逻辑（`total_prompt` / `total_completion` 加上 `_forced_summary` 的 `close_usage`）是什么关系？如果模型一次返回多个 `tool_calls`，`step_no` 会怎样递增，从而影响 `max_steps` 的判断？\n2. **异常与安全边界**：在 `tools/web_fetch.py` 中，`_is_unsafe_ip` 对 `198.18.0.0/15` 开了一个开关，只允许 DNS 解析结果以 `allow_proxy_fake_ip=True` 放行。请回答：如果把这个开关也用于 IP 字面量校验，或者干脆去掉 DNS 解析后的复查，分别会带来什么后果？这里为什么必须保留“域名解析出的 IP 也要检查”这一步？\n3. **扩展与改动推演**：假设下周要新增第 5 个工具（例如 `get_weather`），请列出最小改动清单：主要需要修改 `tools/registry.py` 中的哪几个函数，以及 `harness/react.py` 是否需要改动？另外，如果想把默认步数从 `run_agent` 的 `max_steps: int = 8` 改为 4，除了这个签名之外，还有哪些地方（提示词中的 `{max_steps}`、`--demo` 输出）会随之变化？\n\n---\n\n**补充提示**：`case4_security_and_boundary` 这个用例设计得很好，因为它同时覆盖了 SSRF 拦截和计算器除零错误。提交 PR 前，建议你把 `python main.py --selftest --live` 的实际输出贴进 PR 描述中，作为实测证据。",
+      "total_ms": 19143,
+      "total_tokens": {
+        "prompt": 24237,
+        "completion": 3151
+      },
+      "step_count": 6,
+      "error_count": 0,
+      "skill_events": [
+        {
+          "level": "L1_index",
+          "mechanism": "always_on",
+          "skills": [
+            "homework_reviewer"
+          ],
+          "est_tokens": 185
+        },
+        {
+          "level": "L2_body",
+          "mechanism": "rule_match",
+          "skill": "homework_reviewer",
+          "matched_terms": [
+            "提交前自检",
+            "代码复盘"
+          ],
+          "est_tokens": 1422
+        },
+        {
+          "level": "L3_script",
+          "mechanism": "model_tool_call",
+          "skill": "homework_reviewer",
+          "script": "audit_homework.py",
+          "args": [
+            "week10"
+          ]
+        },
+        {
+          "level": "L3_reference",
+          "mechanism": "model_tool_call",
+          "skill": "homework_reviewer",
+          "filename": "review_rubric.md",
+          "est_tokens": 649
+        }
+      ],
+      "context_rounds": [
+        {
+          "round_no": 1,
+          "budget": 32000,
+          "system_tokens": 332,
+          "tools_tokens": 878,
+          "skill_index_tokens": 185,
+          "skill_body_tokens": 1442,
+          "history_tokens": 47,
+          "total_tokens": 2884,
+          "utilization_pct": 9.0,
+          "compacted": false,
+          "actions": []
+        },
+        {
+          "round_no": 2,
+          "budget": 32000,
+          "system_tokens": 332,
+          "tools_tokens": 878,
+          "skill_index_tokens": 185,
+          "skill_body_tokens": 1442,
+          "history_tokens": 1521,
+          "total_tokens": 4358,
+          "utilization_pct": 13.6,
+          "compacted": false,
+          "actions": []
+        },
+        {
+          "round_no": 3,
+          "budget": 32000,
+          "system_tokens": 332,
+          "tools_tokens": 878,
+          "skill_index_tokens": 185,
+          "skill_body_tokens": 1442,
+          "history_tokens": 5562,
+          "total_tokens": 8399,
+          "utilization_pct": 26.2,
+          "compacted": false,
+          "actions": []
+        },
+        {
+          "round_no": 4,
+          "budget": 32000,
+          "system_tokens": 332,
+          "tools_tokens": 878,
+          "skill_index_tokens": 185,
+          "skill_body_tokens": 1442,
+          "history_tokens": 7740,
+          "total_tokens": 10577,
+          "utilization_pct": 33.1,
+          "compacted": false,
+          "actions": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "case2_semantic_load_skill",
+    "title": "泛化触发（不命中触发词）：模型读 Level 1 索引自主调用 load_skill 审查 week09",
+    "model": "deepseek-flash",
+    "question": "我刚整理好 week09，准备 push 到 GitHub 给老师看，顺便想自己把核心实现再理一遍，帮我把把关。",
+    "with_skill": {
+      "question": "我刚整理好 week09，准备 push 到 GitHub 给老师看，顺便想自己把核心实现再理一遍，帮我把把关。",
+      "mode": "with_skill",
+      "steps": [
+        {
+          "step": 1,
+          "thought": "",
+          "tool": "load_skill",
+          "args": {
+            "skill_name": "homework_reviewer"
+          },
+          "observation": "【技能正文已加载（Level 2）：homework_reviewer】\n\n# 每周 AI 作业提交前自检与代码复盘\n\n把「机械红线检查」交给脚本，把「核心实现导读与自查题」交给人——让作者在提 PR 前 3 分钟看清整份作业。\n\n## 固定四步流程\n\n1. **先跑自动化体检脚本（禁止靠肉眼猜）**\n   - 必须先调用 `run_skill_script`，执行本技能的 `scripts/audit_homework.py`，参数传入目标周次（如 `[\"week10\"]`）。\n   - 该脚本会一次性输出：文件总数、命名规范检查、疑似密钥/敏感文件检查、大文件检查、必备交付文件核查、以及每个 `.py` 文件的模块摘要与函数/类清单。\n\n2. **按需查阅规则细则（引用层渐进加载）**\n   - 如果体检脚本报出任何警告/失败项，或需要确认红线分级标准（阻断项 vs 建议项），调用 `read_skill_reference` 读取 `references/repo_rules.md`。\n   - 准备编写「代码导读地图 + 复盘自查题」前，调用 `read_skill_reference` 读取 `references/review_rubric.md`，确保导读颗粒度和自查题质量符合要求。\n\n3. **抽查核心源码（只读关键入口，不盲读全部文件）**\n   - 根据脚本输出的 Python 结构清单，挑选 **1~2 个最核心的代码文件**（通常是入口 `main.py` 或核心逻辑模块），调用 `read_homework_file` 核对真实实现与关键边界处理。\n   - 不要凭文件名猜测内部逻辑，也不要尝试读取 `.env` 等敏感文件。\n\n4. **按固定模板输出审查报告**\n   - 严格按照下方「输出格式」交付，先给明确结论（`通过 / 有条件通过 / 阻断`），再列红线表、代码导读和复盘自查题。\n\n## 不可逾越的红线\n\n- **零密钥泄漏**：出现未忽略的 `.env` 或代码中硬编码 `sk-` / API Key，必须判定为 **阻断（BLOCK）**。\n- **严禁越界修改**：作业文件必须全部位于 `黎如祥/weekXX` 内，不得触碰其他同学或仓库根目录文件。\n- **命名合规**：文件名和目录名不得包含空格或多余特殊符号（仅允许中英文、数字、`-`、`_` 及正常后缀名）。\n- **控制仓库体积**：单文件超过 10 MB 的模型权重/数据集不得直接提交，必须在 `.gitignore` 中忽略。\n- **绝不说“应该没问题”**：每一项勾选都必须有 `audit_homework.py` 或 `read_homework_file` 的实测依据。\n\n## 输出格式\n\n```markdown\n## 总评结论：<通过 / 有条件通过 / 阻断>\n\n一句话说明当前周次作业的整体状态与核心依据。\n\n### 1. 提交红线验收表\n\n| 检查项 | 状态 | 实测依据 |\n|---|---|---|\n| 目录归属与文件规模 | 通过/警告/阻断 | ... |\n| 文件名规范（无空格/非法符号） | ... | ... |\n| 敏感密钥与 .env 隔离 | ... | ... |\n| 大文件控制（≤10 MB） | ... | ... |\n| 必备交付件（代码 / 作业说明.md / .gitignore） | ... | ... |\n\n### 2. 代码导读地图（建议阅读顺序）\n\n按「入口 → 核心模块 → 工具/模型层」列出 3~5 个关键文件，每个文件说明「职责 + 重点看哪 1 个函数/类」。\n\n### 3. 给作者的 3 个代码复盘自查题\n\n结合本份作业真实代码提出 3 个具体问题（覆盖主流程、边界保护、可复现性），帮助作者真正读懂并吃透代码。\n```\n\n## 自检清单\n\n- [ ] 已真实运行 `scripts/audit_homework.py`，没有凭记忆猜文件列表\n- [ ] 已抽查至少 1 个核心源码文件，导读中提到的函数/类名真实存在\n- [ ] 红线表五项齐全，未把“警告项”和“阻断项”混为一谈\n- [ ] 3 个复盘问题都绑定了本周真实代码细节，而非空泛的通用八股文\n\n## 可按需加载的参考文档（Level 3 references）\n- `repo_rules.md`（用 `read_skill_reference` 读取）\n- `review_rubric.md`（用 `read_skill_reference` 读取）\n\n## 可按需执行的配套脚本（Level 3 scripts）\n- `audit_homework.py`（用 `run_skill_script` 执行）",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "tokens": {
+            "prompt": 1275,
+            "completion": 72
+          }
+        },
+        {
+          "step": 2,
+          "thought": "",
+          "tool": "run_skill_script",
+          "args": {
+            "skill_name": "homework_reviewer",
+            "script_name": "audit_homework.py",
+            "args": [
+              "week09"
+            ]
+          },
+          "observation": "=== 自动化红线体检结果：week09 ===\n初判结论：通过\n文件概览：可提交文件 16 个 | Python 文件 11 个（共 1487 行）\n交付件核查：作业说明=有 | .gitignore=有 | requirements.txt=有 | 本地.env=存在且已忽略\n\n[阻断项 BLOCK] 无\n[建议项 WARN] 无\n\n[Python 模块 AST 摘要]\n  - common/__init__.py (1行)\n  - common/llm_client.py (125行) — 统一的 OpenAI 兼容 LLM 客户端（沿用第 9 周课堂规范，全部配置走环境变量 / .env）。 | 类: LLMConfigError ; 函数: load_env_file, get_client, get_model, build_extra_body, chat\n  - common/trajectory.py (64行) — 统一的 Agent 执行轨迹格式（沿用第 9 周课堂设计）。 | 类: Step(to_dict), Trajectory(add,step_count,error_count,to_dict)\n  - harness/__init__.py (1行)\n  - harness/react.py (239行) — ReAct 工具调用主循环（Function Calling + NoTool 对照）。 | 类: ToolProvider(openai_tools,call), FunctionCallProvider(openai_tools,call), NoToolProvider(openai_tools,call) ; 函数: run_agent\n  - main.py (249行) — Week09 作业入口：自定义工具 + 大模型 Function Calling（ReAct 循环）。 | 函数: print_trajectory, run_selftest, run_demo, run_interactive, main\n  - tools/__init__.py (1行)\n  - tools/calculator.py (184行) — 工具 1：安全数学计算器（基于 Python AST 白名单解析，不使用 eval）。 | 函数: calculate\n  - tools/langid_tool.py (191行) — 工具 2：12 类语种识别（复用第 3 周自训模型 week03/langid_rnn_v12.pt）。 | 类: LangIDClassifier(forward) ; 函数: detect_language\n  - tools/lm_tool.py (270行) — 工具 3：中文字符级语言模型分析（复用第 4 周自训模型 week04/best_model_transformer.pt）。 | 类: SinusoidalPositionalEncoding(forward), TransformerLM(forward) ; 函数: evaluate_chinese_fluency\n  - tools/registry.py (162行) — 工具注册表（集中定义 OpenAI Function Calling Schema 与分发器）。 | 函数: get_specs, dispatch",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 144,
+          "tokens": {
+            "prompt": 2420,
+            "completion": 98
+          }
+        },
+        {
+          "step": 3,
+          "thought": "",
+          "tool": "read_skill_reference",
+          "args": {
+            "skill_name": "homework_reviewer",
+            "filename": "review_rubric.md"
+          },
+          "observation": "【技能引用文档（Level 3）：homework_reviewer/references/review_rubric.md】\n\n# 代码导读地图与复盘自查题编写指南（引用层）\n\n本文件属于 `homework_reviewer` 的第 3 层引用文档，用于在生成导读与自查题前校准内容质量。\n\n## 一、代码导读地图怎么写（给时间有限的学习者看）\n\n目标：作者在 3 分钟内建立整份作业的「心智地图」，知道从哪行开始读、哪里最关键。\n\n- **按调用链排序，不按字母排序**：优先按「程序入口 → 主控循环/调度 → 核心工具或模型层 → 公共底座」排列。\n- **数量克制**：列出 **3~5 个最关键文件**即可，不要把 `__init__.py` 或纯数据文件塞进导读。\n- **落到真实符号**：每个文件必须指明 **1~2 个真实存在的函数名或类名**（必须来自脚本 AST 输出或 `read_homework_file` 实读，严禁杜撰）。\n\n## 二、3 个代码复盘自查题怎么出\n\n课程要求「Agent 写完的代码，自己一定要再看一遍」。好的自查题能逼着作者打开代码验证理解，而不是走马观花：\n\n1. **第 1 题 · 主链路理解**：围绕主入口或核心循环，问一个“数据/控制流怎么流转”的问题（例如某函数返回值长什么样、在哪一步被消费）。\n2. **第 2 题 · 异常与安全边界**：围绕代码中真实存在的防御逻辑（如 SSRF 校验、AST 白名单、异常处理、空输入保护），问“如果去掉这段检查会发生什么”。\n3. **第 3 题 · 扩展与改动推演**：问一个具体的最小改动场景（例如“如果新增一个工具/换一个搜索源/改一个阈值，最少需要改哪几个文件”）。\n\n禁止出没有指向具体文件的泛泛问题（如“你理解大模型的原理吗？”）。\n",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 2,
+          "tokens": {
+            "prompt": 3124,
+            "completion": 265
+          }
+        },
+        {
+          "step": 4,
+          "thought": "",
+          "tool": "read_homework_file",
+          "args": {
+            "week": "week09",
+            "rel_path": "harness/react.py",
+            "start_line": 1,
+            "end_line": 180
+          },
+          "observation": "文件：week09/harness/react.py （显示第 1-180 行 / 共 239 行）\n   1: # -*- coding: utf-8 -*-\n   2: \"\"\"\n   3: ReAct 工具调用主循环（Function Calling + NoTool 对照）。\n   4: \n   5: 核心流程：\n   6:   1. 将用户问题与工具 schema 一起发给大模型；\n   7:   2. 若模型返回 tool_calls，解析参数并交给 ToolProvider 执行；\n   8:   3. 把工具执行结果以 role=\"tool\" 回填到消息列表，继续下一轮推理；\n   9:   4. 直到模型不再调用工具给出最终回答，或达到 max_steps 后触发一次无工具收尾总结。\n  10: \"\"\"\n  11: \n  12: import json\n  13: import time\n  14: from typing import Any, Callable, Protocol\n  15: \n  16: from common import llm_client\n  17: from common.trajectory import Step, Trajectory\n  18: from tools import registry\n  19: \n  20: SYSTEM_PROMPT = \"\"\"你是一名严谨的 AI 工具助手，可以调用本地计算器以及作者往期作业训练的 NLP 模型来完成任务。\n  21: \n  22: 工作原则：\n  23: 1. 涉及精确数学计算（多位数运算、开方、对数、比值、百分比等）时，必须调用 `calculate`，绝不心算或估算。\n  24: 2. 当用户要求识别文本语种或使用本地语种分类模型时，必须调用 `detect_language`（第 3 周自训 12 类 RNN 模型）。\n  25: 3. 当用户要求评估中文句子通顺度/困惑度 PPL 或预测下一个汉字时，必须调用 `evaluate_chinese_fluency`（第 4 周自训 Transformer 语言模型）。\n  26: 4. 需要多个信息才能完成任务时，按逻辑分步调用工具（例如先用语言模型算出两句 PPL，再调用计算器算精确比值或降幅）。\n  27: 5. 如果工具返回错误或空结果，请根据报错提示修正参数重试；若确实无法处理（例如纯标点或除以 0），如实向用户说明原因，绝不编造模型输出或数字。\n  28: 6. 对于不需要工具就能直接回答的常识/概念问题，请直接回答，不要无意义地调用工具。\n  29: 7. 回答时尽量简洁准确，并说明结果来源（计算器或具体模型名称）。\n  30: \n  31: 当前最多允许 {max_steps} 步工具调用。\"\"\"\n  32: \n  33: NO_TOOL_SYSTEM_PROMPT = \"\"\"你是一名严谨的 AI 助手。当前没有任何外部工具或本地模型可供调用。\n  34: \n  35: 请仅凭自身能力尽量准确地回答用户问题；对于必须运行用户本地私有模型权重才能得到的精确指标（如特定自训模型的困惑度、置信度），请如实说明无法直接读取，不要编造数值。\"\"\"\n  36: \n  37: \n  38: Emit = Callable[[dict[str, Any]], None]\n  39: \n  40: \n  41: def _noop(_event: dict[str, Any]) -> None:\n  42:     pass\n  43: \n  44: \n  45: class ToolProvider(Protocol):\n  46:     \"\"\"工具接入契约，循环逻辑与具体工具实现解耦。\"\"\"\n  47: \n  48:     name: str\n  49: \n  50:     def openai_tools(self) -> list[dict[str, Any]]:\n  51:         ...\n  52: \n  53:     def call(self, tool_name: str, args: dict[str, Any]) -> dict[str, Any]:\n  54:         ...\n  55: \n  56: \n  57: class FunctionCallProvider:\n  58:     \"\"\"进程内函数调用 Provider，直接对接 tools.registry。\"\"\"\n  59: \n  60:     name = \"function_call\"\n  61: \n  62:     def __init__(self, tool_names: list[str] | None = None):\n  63:         self._tool_names = tool_names\n  64: \n  65:     def openai_tools(self) -> list[dict[str, Any]]:\n  66:         return registry.get_specs(self._tool_names)\n  67: \n  68:     def call(self, tool_name: str, args: dict[str, Any]) -> dict[str, Any]:\n  69:         return registry.dispatch(tool_name, args)\n  70: \n  71: \n  72: class NoToolProvider:\n  73:     \"\"\"不提供任何工具的对照组，用于对比纯大模型与工具增强后的效果差异。\"\"\"\n  74: \n  75:     name = \"no_tools\"\n  76: \n  77:     def openai_tools(self) -> list[dict[str, Any]]:\n  78:         return []\n  79: \n  80:     def call(self, tool_name: str, args: dict[str, Any]) -> dict[str, Any]:\n  81:         return {\n  82:             \"ok\": False,\n  83:             \"content\": \"当前处于无工具对照模式，没有可用工具。\",\n  84:             \"error_type\": \"exec_error\",\n  85:             \"latency_ms\": 0,\n  86:             \"data\": None,\n  87:         }\n  88: \n  89: \n  90: def _forced_summary(messages: list[dict[str, Any]], step_no: int, max_steps: int) -> tuple[str, dict[str, int]]:\n  91:     \"\"\"步数耗尽后给模型一次不带工具的收尾机会，整理已拿到的观察结果。\"\"\"\n  92:     closing = messages + [\n  93:         {\n  94:             \"role\": \"user\",\n  95:             \"content\": (\n  96:                 f\"（系统提示）工具调用步数已用尽（{step_no}/{max_steps}）。\"\n  97:                 \"请仅基于上面已获得的工具观察结果回答用户；未获取到的部分如实说明，不要编造，也不要再调用工具。\"\n  98:             ),\n  99:         }\n 100:     ]\n 101:     try:\n 102:         msg, usage = llm_client.chat(closing, tools=None)\n 103:         text = (msg.content or \"\").strip()\n 104:         if text:\n 105:             return text, usage\n 106:     except Exception as e:\n 107:         return f\"（已达到最大步数 {max_steps}，且收尾调用失败：{type(e).__name__}: {e}）\", {\n 108:             \"prompt\": 0,\n 109:             \"completion\": 0,\n 110:         }\n 111:     return f\"（已达到最大步数 {max_steps}，未能生成有效回答。）\", {\"prompt\": 0, \"completion\": 0}\n 112: \n 113: \n 114: def run_agent(\n 115:     question: str,\n 116:     provider: ToolProvider,\n 117:     *,\n 118:     max_steps: int = 8,\n 119:     emit: Emit | None = None,\n 120: ) -> Trajectory:\n 121:     \"\"\"运行一次完整的 Agent 问答，返回结构化 Trajectory。\"\"\"\n 122:     emit = emit or _noop\n 123:     traj = Trajectory(question=question, mode=provider.name)\n 124:     started = time.perf_counter()\n 125: \n 126:     tools = provider.openai_tools()\n 127:     system_content = (\n 128:         SYSTEM_PROMPT.format(max_steps=max_steps)\n 129:         if tools\n 130:         else NO_TOOL_SYSTEM_PROMPT\n 131:     )\n 132:     messages: list[dict[str, Any]] = [\n 133:         {\"role\": \"system\", \"content\": system_content},\n 134:    \n……（内容过长已截断）",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 1,
+          "tokens": {
+            "prompt": 3124,
+            "completion": 265
+          }
+        },
+        {
+          "step": 5,
+          "thought": "",
+          "tool": "read_homework_file",
+          "args": {
+            "week": "week09",
+            "rel_path": "harness/react.py",
+            "start_line": 180,
+            "end_line": 239
+          },
+          "observation": "文件：week09/harness/react.py （显示第 180-239 行 / 共 239 行）\n 180:             raw_args = tc.function.arguments or \"{}\"\n 181: \n 182:             try:\n 183:                 args = json.loads(raw_args)\n 184:                 parse_err = \"\"\n 185:             except json.JSONDecodeError as e:\n 186:                 args = {}\n 187:                 parse_err = (\n 188:                     f\"参数解析失败：arguments 不是合法 JSON（{e}）。\"\n 189:                     \"请输出严格合法的 JSON 参数对象后重试。\"\n 190:                 )\n 191: \n 192:             emit({\n 193:                 \"type\": \"tool_start\",\n 194:                 \"step\": step_no,\n 195:                 \"tool\": name,\n 196:                 \"args\": args,\n 197:             })\n 198: \n 199:             if parse_err:\n 200:                 res = {\n 201:                     \"ok\": False,\n 202:                     \"content\": parse_err,\n 203:                     \"error_type\": \"exec_error\",\n 204:                     \"latency_ms\": 0,\n 205:                 }\n 206:             else:\n 207:                 res = provider.call(name, args)\n 208: \n 209:             step = Step(\n 210:                 step=step_no,\n 211:                 thought=(msg.content or \"\").strip(),\n 212:                 tool=name,\n 213:                 args=args,\n 214:                 observation=res.get(\"content\", \"\"),\n 215:                 ok=bool(res.get(\"ok\")),\n 216:                 error_type=res.get(\"error_type\"),\n 217:                 latency_ms=int(res.get(\"latency_ms\") or 0),\n 218:                 tokens=usage,\n 219:             )\n 220:             traj.add(step)\n 221:             emit({\"type\": \"step\", \"step\": step.to_dict()})\n 222: \n 223:             messages.append({\n 224:                 \"role\": \"tool\",\n 225:                 \"tool_call_id\": tc.id,\n 226:                 \"content\": res.get(\"content\", \"\"),\n 227:             })\n 228: \n 229:             if step_no >= max_steps:\n 230:                 break\n 231: \n 232:     summary, close_usage = _forced_summary(messages, step_no, max_steps)\n 233:     total_prompt += close_usage.get(\"prompt\", 0)\n 234:     total_completion += close_usage.get(\"completion\", 0)\n 235:     traj.final_answer = summary\n 236:     traj.total_ms = int((time.perf_counter() - started) * 1000)\n 237:     traj.total_tokens = {\"prompt\": total_prompt, \"completion\": total_completion}\n 238:     emit({\"type\": \"final\", \"trajectory\": traj.to_dict()})\n 239:     return traj",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 1,
+          "tokens": {
+            "prompt": 5668,
+            "completion": 228
+          }
+        },
+        {
+          "step": 6,
+          "thought": "",
+          "tool": "read_homework_file",
+          "args": {
+            "week": "week09",
+            "rel_path": "tools/calculator.py",
+            "start_line": 1,
+            "end_line": 90
+          },
+          "observation": "文件：week09/tools/calculator.py （显示第 1-90 行 / 共 184 行）\n   1: # -*- coding: utf-8 -*-\n   2: \"\"\"\n   3: 工具 1：安全数学计算器（基于 Python AST 白名单解析，不使用 eval）。\n   4: \n   5: 支持：\n   6:   - 基本运算：+  -  *  /  //  %  **  与括号\n   7:   - 常用函数：sqrt, abs, round, pow, sin, cos, tan, log, log10, log2,\n   8:               exp, floor, ceil, factorial, min, max\n   9:   - 数学常数：pi, e\n  10: \"\"\"\n  11: \n  12: import ast\n  13: import math\n  14: import operator\n  15: import time\n  16: from typing import Any\n  17: \n  18: _BIN_OPS = {\n  19:     ast.Add: operator.add,\n  20:     ast.Sub: operator.sub,\n  21:     ast.Mult: operator.mul,\n  22:     ast.Div: operator.truediv,\n  23:     ast.FloorDiv: operator.floordiv,\n  24:     ast.Mod: operator.mod,\n  25:     ast.Pow: operator.pow,\n  26: }\n  27: \n  28: _UNARY_OPS = {\n  29:     ast.UAdd: operator.pos,\n  30:     ast.USub: operator.neg,\n  31: }\n  32: \n  33: _SAFE_FUNCS = {\n  34:     \"sqrt\": math.sqrt,\n  35:     \"abs\": abs,\n  36:     \"round\": round,\n  37:     \"pow\": pow,\n  38:     \"sin\": math.sin,\n  39:     \"cos\": math.cos,\n  40:     \"tan\": math.tan,\n  41:     \"log\": math.log,\n  42:     \"log10\": math.log10,\n  43:     \"log2\": math.log2,\n  44:     \"exp\": math.exp,\n  45:     \"floor\": math.floor,\n  46:     \"ceil\": math.ceil,\n  47:     \"factorial\": math.factorial,\n  48:     \"min\": min,\n  49:     \"max\": max,\n  50: }\n  51: \n  52: _SAFE_CONSTS = {\n  53:     \"pi\": math.pi,\n  54:     \"e\": math.e,\n  55: }\n  56: \n  57: MAX_EXPONENT = 1000\n  58: MAX_FACTORIAL = 1000\n  59: \n  60: \n  61: def _eval_node(node: ast.AST) -> int | float:\n  62:     if isinstance(node, ast.Expression):\n  63:         return _eval_node(node.body)\n  64: \n  65:     if isinstance(node, ast.Constant):\n  66:         if isinstance(node.value, (int, float)) and not isinstance(node.value, bool):\n  67:             return node.value\n  68:         raise ValueError(f\"不支持的常量类型：{type(node.value).__name__}\")\n  69: \n  70:     if isinstance(node, ast.Name):\n  71:         if node.id in _SAFE_CONSTS:\n  72:             return _SAFE_CONSTS[node.id]\n  73:         raise ValueError(\n  74:             f\"未知符号 '{node.id}'。仅支持常数 pi、e 以及白名单数学函数。\"\n  75:         )\n  76: \n  77:     if isinstance(node, ast.UnaryOp) and type(node.op) in _UNARY_OPS:\n  78:         return _UNARY_OPS[type(node.op)](_eval_node(node.operand))\n  79: \n  80:     if isinstance(node, ast.BinOp) and type(node.op) in _BIN_OPS:\n  81:         left = _eval_node(node.left)\n  82:         right = _eval_node(node.right)\n  83:         if isinstance(node.op, ast.Pow) and abs(right) > MAX_EXPONENT:\n  84:             raise ValueError(f\"指数 {right} 超出安全上限 {MAX_EXPONENT}\")\n  85:         return _BIN_OPS[type(node.op)](left, right)\n  86: \n  87:     if isinstance(node, ast.Call):\n  88:         if not isinstance(node.func, ast.Name):\n  89:             raise ValueError(\"不支持属性调用或动态函数调用，请直接写函数名，如 sqrt(144)\")\n  90:         fname = node.func.id",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "tokens": {
+            "prompt": 5668,
+            "completion": 228
+          }
+        }
+      ],
+      "final_answer": "已加载 `homework_reviewer` 流程，并真实执行了 `audit_homework.py week09`，抽查了 `harness/react.py` 和 `tools/calculator.py`，也按 `review_rubric.md` 校准了导读和自查题的粒度。以下是报告：\n\n## 总评结论：通过\n\nweek09 自动化红线体检结果为「无阻断项、无建议项」，16 个可提交文件全部位于 `week09/` 目录内，`.env` 已被 `.gitignore` 正确隔离；只需要在 `git add .` 或 `git add -A` 之前再确认一次，不要把本地环境文件误加进暂存区，之后即可提交 PR。\n\n### 1. 提交红线验收表\n\n| 检查项 | 状态 | 实测依据 |\n|---|---|---|\n| 目录归属与文件规模 | 通过 | 脚本：可提交文件 16 个（Python 11 个、共 1487 行），未报越界或异常文件；`main.py`、`harness/react.py`、`tools/*`、`common/*` 都在 `week09/` 下 |\n| 文件名规范（无空格/非法符号） | 通过 | 脚本的命名规范检查没有产生警告；实读路径 `harness/react.py`、`tools/calculator.py`、`tools/langid_tool.py` 等文件均为中文或英文、数字、下划线组合 |\n| 敏感密钥与 `.env` 隔离 | 通过 | 脚本：疑似密钥检查无告警；本地 `.env` 存在且**已忽略**；`common/llm_client.py` 的摘要显示配置通过环境变量或 `.env` 读取，`LLMConfigError` 用于提示缺失的配置 |\n| 大文件控制（≤10 MB） | 通过 | 脚本的大文件检查没有任何一项超过 10 MB；本次复用的两个模型权重分别位于 `week03/langid_rnn_v12.pt` 和 `week04/best_model_transformer.pt`，**不在 `week09/` 目录内**，请不要为了让目录自包含而把它们复制进来 |\n| 必备交付件（代码 / 作业说明.md / .gitignore） | 通过 | 脚本：作业说明=有、`.gitignore`=有、`requirements.txt`=有 |\n\n无阻断项，也没有需要降级的建议项；`references/repo_rules.md` 无需触发查阅，因为没有告警需要对照分级标准。\n\n### 2. 代码导读地图（建议阅读顺序：按调用链，不按字母顺序）\n\n1. **`main.py`（249 行）— 程序入口**\n   职责是接收用户问题、打印轨迹，并运行自测与 Demo。重点看 `run_demo()` 和 `print_trajectory()`：它们分别启动主流程，也定义了轨迹如何展示；而 `run_selftest()` 是提交前检查各工具返回 `ok` 的关键位置。\n2. **`harness/react.py`（239 行）— ReAct 主循环（本周最核心的文件）**\n   职责正是把模型、工具和轨迹串联起来。重点看 `run_agent()`（返回 `Trajectory`，循环内每个 tool_call 对应一个 `Step` 调用）、`_forced_summary()`（步数耗尽后触发一次不带工具的收尾调用），以及 `ToolProvider` 协议与 `FunctionCallProvider`、`NoToolProvider` 这两套对照实现；后者就是「有工具」和「无工具」的实验设计。\n3. **`tools/registry.py`（162 行）— 工具注册表**\n   职责是集中定义 OpenAI Function Calling Schema 与分发。重点看 `get_specs()` 和 `dispatch()`：`FunctionCallProvider.openai_tools()` 和 `call()` 都会调用这两个入口，它们也是新增工具时唯一需要改动的地方。\n4. **`tools/calculator.py`（184 行）— 工具 1：安全计算器**\n   职责是保证精确算术不靠大模型心算。重点看 `_eval_node()`（基于 AST 白名单递归求值，支持 `_BIN_OPS`、`_UNARY_OPS`、`_SAFE_FUNCS`、`_SAFE_CONSTS`，并用 `MAX_EXPONENT=1000` 和 `MAX_FACTORIAL=1000` 作为上限）。\n5. **`tools/lm_tool.py`（270 行）— 工具 3：中文语言模型分析**\n   职责是把你在第 4 周自训的 Transformer 语言模型封装成 `evaluate_chinese_fluency`。重点看 `TransformerLM.forward` 和 `SinusoidalPositionalEncoding.forward`，这里需要确认它和 `week04/best_model_transformer.pt` 的权重结构一致。\n\n> 公共底座（不在上面 5 个主读文件内，但需要先知道它们的存在）：`common/llm_client.py` 提供 `chat()` 和 `get_client()`，其中 `chat()` 是唯一的大模型出口，被 `react.py` 调用；`common/trajectory.py` 提供 `Trajectory.add()` 和 `Step.to_dict()`，后者定义轨迹 JSON 长什么样；`tools/langid_tool.py` 的 `detect_language` 与 `LangIDClassifier` 对应工具 2，结构和 `lm_tool.py` 一致，读完一个之后就可以快速浏览另一个。\n\n### 3. 给作者的 3 个代码复盘自查题\n\n1. **主链路理解**：在 `harness/react.py` 的 `run_agent()` 中，构造的 `Step` 字段 `thought` 取自 `msg.content`，`observation` 取自 `res[\"content\"]`，`ok` 取自 `bool(res.get(\"ok\"))`。请说明当模型**返回了 tool_calls，但 `msg.content` 为空**时，`thought` 会被写成什么，你在 `print_trajectory()` 中打印的「思考」列会显示成什么样？如果觉得影响阅读，最少要改哪一个文件里的哪一行？\n2. **边界与安全推演**：`tools/calculator.py` 的 `_eval_node()` 里有三处防御：`ast.Constant` 专门排除 `bool`、`ast.Pow` 检查 `abs(right) > MAX_EXPONENT`、`ast.Call` 拒绝 `node.func` 不是 `ast.Name` 的情况，也就是拒绝属性调用。请分别推演：如果去掉其中任一处，模型传入 `9**9**9`、`\"abc\".__class__` 这类参数时会发生什么？另外，`MAX_FACTORIAL = 1000` 是在哪里被使用的，如果只限制了指数却没有限制阶乘，会有什么后果？\n3. **扩展改动推演**：如果本周新增第 4 个工具，例如 `get_now`（查询当前时间），请列出最少要改动或新增的 2 个文件，并说明 `harness/react.py` 中的 `SYSTEM_PROMPT` 是否必须同步修改？如果不把新工具名写进提示词，模型还能稳定调用它吗？这题的作用是验证你是否真正理清了「Schema 注册」和「提示词引导」这两件事分别起什么作用。\n\n> 小提醒：提交前请用 `git status` 确认 `.env` 没有出现在待提交列表里，也不要使用 `git add -f` 强制添加被忽略的文件。祝你 PR 顺利！",
+      "total_ms": 22746,
+      "total_tokens": {
+        "prompt": 20096,
+        "completion": 3553
+      },
+      "step_count": 6,
+      "error_count": 0,
+      "skill_events": [
+        {
+          "level": "L1_index",
+          "mechanism": "always_on",
+          "skills": [
+            "homework_reviewer"
+          ],
+          "est_tokens": 185
+        },
+        {
+          "level": "L2_body",
+          "mechanism": "model_tool_call",
+          "skill": "homework_reviewer",
+          "est_tokens": 1422
+        },
+        {
+          "level": "L3_script",
+          "mechanism": "model_tool_call",
+          "skill": "homework_reviewer",
+          "script": "audit_homework.py",
+          "args": [
+            "week09"
+          ]
+        },
+        {
+          "level": "L3_reference",
+          "mechanism": "model_tool_call",
+          "skill": "homework_reviewer",
+          "filename": "review_rubric.md",
+          "est_tokens": 649
+        }
+      ],
+      "context_rounds": [
+        {
+          "round_no": 1,
+          "budget": 32000,
+          "system_tokens": 332,
+          "tools_tokens": 878,
+          "skill_index_tokens": 185,
+          "skill_body_tokens": 0,
+          "history_tokens": 52,
+          "total_tokens": 1447,
+          "utilization_pct": 4.5,
+          "compacted": false,
+          "actions": []
+        },
+        {
+          "round_no": 2,
+          "budget": 32000,
+          "system_tokens": 332,
+          "tools_tokens": 878,
+          "skill_index_tokens": 185,
+          "skill_body_tokens": 0,
+          "history_tokens": 1544,
+          "total_tokens": 2939,
+          "utilization_pct": 9.2,
+          "compacted": false,
+          "actions": []
+        },
+        {
+          "round_no": 3,
+          "budget": 32000,
+          "system_tokens": 332,
+          "tools_tokens": 878,
+          "skill_index_tokens": 185,
+          "skill_body_tokens": 0,
+          "history_tokens": 2231,
+          "total_tokens": 3626,
+          "utilization_pct": 11.3,
+          "compacted": false,
+          "actions": []
+        },
+        {
+          "round_no": 4,
+          "budget": 32000,
+          "system_tokens": 332,
+          "tools_tokens": 878,
+          "skill_index_tokens": 185,
+          "skill_body_tokens": 0,
+          "history_tokens": 5006,
+          "total_tokens": 6401,
+          "utilization_pct": 20.0,
+          "compacted": false,
+          "actions": []
+        },
+        {
+          "round_no": 5,
+          "budget": 32000,
+          "system_tokens": 332,
+          "tools_tokens": 878,
+          "skill_index_tokens": 185,
+          "skill_body_tokens": 0,
+          "history_tokens": 6663,
+          "total_tokens": 8058,
+          "utilization_pct": 25.2,
+          "compacted": false,
+          "actions": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "case3_review_week03_classic",
+    "title": "跨周泛化：使用同一 Skill 审查早期单脚本风格的 week03 作业",
+    "model": "deepseek-flash",
+    "question": "帮我做一次 week03 的作业审查和代码导读，看看有没有仓库规范风险。",
+    "with_skill": {
+      "question": "帮我做一次 week03 的作业审查和代码导读，看看有没有仓库规范风险。",
+      "mode": "with_skill",
+      "steps": [
+        {
+          "step": 1,
+          "thought": "我先运行自动化体检脚本，并加载代码导读的评分细则。",
+          "tool": "run_skill_script",
+          "args": {
+            "skill_name": "homework_reviewer",
+            "script_name": "audit_homework.py",
+            "args": [
+              "week03"
+            ]
+          },
+          "observation": "=== 自动化红线体检结果：week03 ===\n初判结论：有条件通过\n文件概览：可提交文件 9 个 | Python 文件 1 个（共 553 行）\n交付件核查：作业说明=有 | .gitignore=缺 | requirements.txt=缺 | 本地.env=无\n\n[阻断项 BLOCK] 无\n[建议项 WARN]\n  - 缺少 .gitignore（容易误提交 __pycache__ 或本地缓存）\n  - 缺少 requirements.txt 依赖清单\n\n[Python 模块 AST 摘要]\n  - train_langid_cls_v12.py (553行) | 类: TextDataset, LangIDClassifier(forward) ; 函数: normalize, build_char_vocab, save_vocab_file, load_vocab_file, encode, load_split, run_loader, macro_f1",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 109,
+          "tokens": {
+            "prompt": 2326,
+            "completion": 273
+          }
+        },
+        {
+          "step": 2,
+          "thought": "我先运行自动化体检脚本，并加载代码导读的评分细则。",
+          "tool": "read_skill_reference",
+          "args": {
+            "skill_name": "homework_reviewer",
+            "filename": "review_rubric.md"
+          },
+          "observation": "【技能引用文档（Level 3）：homework_reviewer/references/review_rubric.md】\n\n# 代码导读地图与复盘自查题编写指南（引用层）\n\n本文件属于 `homework_reviewer` 的第 3 层引用文档，用于在生成导读与自查题前校准内容质量。\n\n## 一、代码导读地图怎么写（给时间有限的学习者看）\n\n目标：作者在 3 分钟内建立整份作业的「心智地图」，知道从哪行开始读、哪里最关键。\n\n- **按调用链排序，不按字母排序**：优先按「程序入口 → 主控循环/调度 → 核心工具或模型层 → 公共底座」排列。\n- **数量克制**：列出 **3~5 个最关键文件**即可，不要把 `__init__.py` 或纯数据文件塞进导读。\n- **落到真实符号**：每个文件必须指明 **1~2 个真实存在的函数名或类名**（必须来自脚本 AST 输出或 `read_homework_file` 实读，严禁杜撰）。\n\n## 二、3 个代码复盘自查题怎么出\n\n课程要求「Agent 写完的代码，自己一定要再看一遍」。好的自查题能逼着作者打开代码验证理解，而不是走马观花：\n\n1. **第 1 题 · 主链路理解**：围绕主入口或核心循环，问一个“数据/控制流怎么流转”的问题（例如某函数返回值长什么样、在哪一步被消费）。\n2. **第 2 题 · 异常与安全边界**：围绕代码中真实存在的防御逻辑（如 SSRF 校验、AST 白名单、异常处理、空输入保护），问“如果去掉这段检查会发生什么”。\n3. **第 3 题 · 扩展与改动推演**：问一个具体的最小改动场景（例如“如果新增一个工具/换一个搜索源/改一个阈值，最少需要改哪几个文件”）。\n\n禁止出没有指向具体文件的泛泛问题（如“你理解大模型的原理吗？”）。\n",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 2,
+          "tokens": {
+            "prompt": 2326,
+            "completion": 273
+          }
+        },
+        {
+          "step": 3,
+          "thought": "体检已经完成：没有阻断项，但有 2 个建议项，并且脚本显示只有一个 Python 源文件。接下来我会核对仓库规则的分级标准、顶层文件名与核心源码的实现。",
+          "tool": "read_skill_reference",
+          "args": {
+            "skill_name": "homework_reviewer",
+            "filename": "repo_rules.md"
+          },
+          "observation": "【技能引用文档（Level 3）：homework_reviewer/references/repo_rules.md】\n\n# 班级仓库提交红线与分级判定细则（引用层）\n\n本文件属于 `homework_reviewer` 的第 3 层引用文档，仅在需要核对分级判定标准时按需加载。\n\n## 一、两级严重度定义\n\n| 级别 | 含义 | 处理要求 |\n|---|---|---|\n| **阻断（BLOCK）** | 违反硬红线，直接提交会污染主仓库、泄露密钥或被老师打回 | 必须修复后才能 `git commit` / 提 PR |\n| **建议（WARN）** | 不影响提交，但影响可读性、复现性或仓库整洁 | 建议顺手补齐；若有意保留（如早期单脚本周次）可注明原因，总评可给「有条件通过」 |\n\n## 二、逐项判定标准\n\n1. **敏感密钥与 `.env` 隔离（BLOCK）**\n   - 代码、Markdown、JSON 中不得出现真实 API Key（如 `sk-` 后跟 20 位以上字符、`tvly-` 等）。\n   - 若目录内存在本地 `.env`，该周次 `.gitignore` 必须包含 `.env`；允许提交脱敏模板 `.env.example`。\n   - 任何只读审查工具都**禁止**输出 `.env` 的真实内容，防止密钥流入模型上下文。\n\n2. **文件名与路径规范（BLOCK）**\n   - 遵循仓库根 `README.md` 规定：文件名和文件夹名中**不得包含空格**。\n   - 不得出现多余的点号或特殊字符（合法隐藏文件 `.gitignore` / `.env.example` 与正常单后缀如 `.py` / `.md` / `.json` / `.txt` 除外；双点号或带空格名称视为违规）。\n   - 所有文件必须严格位于 `黎如祥/weekXX/` 目录下。\n\n3. **单文件体积控制（BLOCK / WARN）**\n   - 单文件 `> 10 MB`（如 `*.safetensors`、大型 `.pt`/`.bin` 权重、原始压缩包）且未被 `.gitignore` 忽略：判 **BLOCK**。\n   - 单文件在 `2 MB ~ 10 MB` 之间（如轻量化课程模型 `best_model_transformer.pt` 3.2 MB）：判 **WARN**，提醒确认是否确需随库提交。\n\n4. **必备交付件（BLOCK / WARN）**\n   - 缺少任何 `.py` 源码文件：判 **BLOCK**。\n   - 缺少 `作业说明.md`（或 `README.md`）：判 **WARN**（强烈建议补齐，方便老师评阅和自己复盘）。\n   - 缺少 `.gitignore` 或 `requirements.txt`：工程化周次（如 week05 及之后）判 **WARN**；早期单脚本周次（week01–week04）仅做提示。\n",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 2,
+          "tokens": {
+            "prompt": 3250,
+            "completion": 461
+          }
+        },
+        {
+          "step": 4,
+          "thought": "体检已经完成：没有阻断项，但有 2 个建议项，并且脚本显示只有一个 Python 源文件。接下来我会核对仓库规则的分级标准、顶层文件名与核心源码的实现。",
+          "tool": "list_homework_weeks",
+          "args": {},
+          "observation": "当前个人目录下共有 11 个周次作业：\n- week01：Claude Code.png, DeepSeek Harness.png, 第一周作业.md\n- week02：homework.py, model.bin\n- week03：data, langid_rnn_v12.pt, train_curve.png, train_langid_cls_v12.py, 作业说明.md\n- week04：best_model_transformer.pt, corpus_100k.txt, lm_curve.png, lm_log.txt, transformer_lm.py, 作业说明.md\n- week05：.gitignore, compare.py, data, infer.py, outputs, requirements.txt, sft_eval.py, sft_train.py, 作业说明.md\n- week06：.gitignore, code, data, requirements.txt, results, run_all.py, 作业说明.md\n- week07：.gitignore, baseline, code, make_summary.py, requirements.txt, results, run_all.py, 作业说明.md\n- week08：.gitignore, code, make_data_report.py, make_summary.py, requirements.txt, results, run_all.py, 作业说明.md\n- week09：.env.example, .gitignore, common, harness, main.py, requirements.txt, results, tools, 作业说明.md\n- week10：.env.example, .gitignore, common, harness, main.py, requirements.txt, results, tools, 作业说明.md\n- week11：.env.example, .gitignore, common, harness, main.py, requirements.txt, results, skills, tools",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 1,
+          "tokens": {
+            "prompt": 3250,
+            "completion": 461
+          }
+        },
+        {
+          "step": 5,
+          "thought": "体检已经完成：没有阻断项，但有 2 个建议项，并且脚本显示只有一个 Python 源文件。接下来我会核对仓库规则的分级标准、顶层文件名与核心源码的实现。",
+          "tool": "read_homework_file",
+          "args": {
+            "week": "week03",
+            "rel_path": "train_langid_cls_v12.py",
+            "start_line": 1,
+            "end_line": 150
+          },
+          "observation": "文件：week03/train_langid_cls_v12.py （显示第 1-150 行 / 共 553 行）\n   1: # -*- coding: utf-8 -*-\n   2: # 解决 OpenMP 多线程冲突，规避 Anaconda 环境下的线程报错（必须在 import torch 之前设置）\n   3: import os\n   4: \n   5: os.environ['KMP_DUPLICATE_LIB_OK'] = 'TRUE'\n   6: \n   7: import csv\n   8: import time\n   9: import random\n  10: import argparse\n  11: import unicodedata\n  12: from collections import Counter, OrderedDict\n  13: \n  14: import torch\n  15: import torch.nn as nn\n  16: from torch.utils.data import Dataset, DataLoader\n  17: import matplotlib.pyplot as plt\n  18: \n  19: \"\"\"\n  20: 任务描述：12 类语种识别（给一句话，判断它是哪种语言）\n  21: 输入：任意一句话（UTF-8 字符串）。字符级处理，不需要分词器：\n  22:       中文按字、英文按字母、印地语按字母 + 组合符号，一视同仁。\n  23: 分类规则：输出 12 个语种之一，标签就是这句话的出处（Tatoeba 逐语种导出，无需人工标注）\n  24: \n  25: 12 个语种 = 课堂 8 个（ar en es hi ja pt ru zh）+ 作业新增 4 个（ko 韩 / th 泰 / tr 土耳其 / vi 越南）\n  26: \n  27: 数据：data/langid/v12/（相对本文件所在目录）\n  28:       train 9600 条 / dev 1200 条 / test 1800 条，每个语种 800 / 100 / 150，类别严格均衡\n  29: 字符表：data/langid/vocab/vocab_v12.txt\n  30:       课堂只发了 v8 的字符表，v12 这张必须自己从 train.csv 统计生成（代码里 build_char_vocab() 自动做）\n  31: \n  32: 模型：Embedding → RNN → 掩码 MaxPool → LayerNorm → Dropout → Linear\n  33: 损失：CrossEntropyLoss（内部自带 softmax，所以模型只输出 logits）\n  34: 优化器：Adam(lr=1e-3)\n  35: \n  36: 【这份作业相对课堂 8 类版（train_langid_cls.py）改了三处】\n  37:   1. LABELS 从 8 个补到 12 个 —— 模型输出维度 = len(LABELS)，少一个语种，\n  38:      多出来的那句就没地方落，训练时直接被 raise 拦下\n  39:   2. 字符表不再读现成的 vocab_v8.txt，而是从 v12/train.csv 重新统计生成\n  40:      —— v8 那张表里没有韩文、泰文、越南语、土耳其语用的字符，\n  41:         直接拿来用的话这些字符全部落到 1 号 <UNK>，模型等于睁眼瞎\n  42:   3. 数据目录指向 v12，并加了训练曲线、逐类准确率、混淆矩阵、UNK 占比等检查\n  43: \n  44: 运行：\n  45:     python train_langid_cls_v12.py                 # 训练 + 评测 + 存盘 + 画曲线\n  46:     python train_langid_cls_v12.py --epochs 15     # 想多训几轮\n  47:     python train_langid_cls_v12.py --vocab data/langid/vocab/vocab_v12.txt  # 复用已生成的词表\n  48: \"\"\"\n  49: \n  50: # ─── 超参数 ────────────────────────────────────────────────────────────\n  51: SEED = 42\n  52: MAX_LEN = 40          # 数据卡里句子长度窗口是 8~40 字符，统一截断/补齐到 40\n  53: EMBED_DIM = 64        # 每个字变成一个 64 维向量\n  54: HIDDEN_DIM = 64       # RNN 隐藏状态维度\n  55: DROPOUT = 0.3         # 训练时随机丢掉 30% 的神经元，防止模型死记硬背\n  56: BATCH_SIZE = 64\n  57: LR = 1e-3             # Adam 的默认学习率，这个任务基本不用调\n  58: EPOCHS = 30           # 实测 20 轮≈96.8%、30 轮≈97.3%、40 轮≈97.2%（已到平台的区间）\n  59: NUM_THREADS = 1       # 小模型单线程反而最快：多线程的调度开销比计算本身还大\n  60: \n  61: HERE = os.path.dirname(os.path.abspath(__file__))\n  62: DATA_DIR = os.path.join(HERE, \"data\", \"langid\", \"v12\")\n  63: VOCAB_PATH = os.path.join(HERE, \"data\", \"langid\", \"vocab\", \"vocab_v12.txt\")\n  64: CURVE_PATH = os.path.join(HERE, \"train_curve.png\")\n  65: MODEL_PATH = os.path.join(HERE, \"langid_rnn_v12.pt\")\n  66: \n  67: # 作业的 12 个语种：顺序固定，模型的第 i 个输出格子就对应第 i 个语种\n  68: # 注意别按字母重排后忘了改数据，标签→下标的映射由这里的顺序唯一决定\n  69: LABELS = [\"ar\", \"en\", \"es\", \"hi\", \"ja\", \"ko\", \"pt\", \"ru\", \"th\", \"tr\", \"vi\", \"zh\"]\n  70: \n  71: \n  72: # ─── 1. 文本归一化（必须和建数据时一致）────────────────────────────────\n  73: def normalize(text):\n  74:     \"\"\"\n  75:     NFKC 归一化 + 转小写 + 只保留「字母(L)」与「组合符号(M)」。\n  76: \n  77:     为什么保留 M（组合符号）：\n  78:       印地语、泰语的元音是以组合标记的形式跟在辅音后面的（如 कि 里的 ि），\n  79:       只保留字母会把印地语/泰语砍成一堆裸辅音，元音信息全丢，模型就分不开它们了。\n  80:       泰语（th）是这次作业新加的语种，这一条对它尤其关键。\n  81: \n  82:     为什么必须和建词表时用同一个 normalize：\n  83:       字符表是按 normalize 之后的字符统计的。如果训练时归一化规则变了，\n  84:       同一个字算出来的 id 就对不上词表，等于拿错索引去查表。\n  85:     \"\"\"\n  86:     t = unicodedata.normalize(\"NFKC\", text).lower()\n  87:     return \"\".join(c for c in t if unicodedata.category(c)[0] in (\"L\", \"M\"))\n  88: \n  89: \n  90: # ─── 2. 字符表：统计 / 存盘 / 读取 ─────────────────────────────────────\n  91: def build_char_vocab(sentences, min_freq=1):\n  92:     \"\"\"\n  93:     从训练集统计字符表：所有出现过的字符，每个发一个整数编号。\n  94: \n  95:     编号规则：\n  96:       0 号 <PAD> —— 补齐用（Embedding 里 padding_idx=0，向量恒为 0、梯度不更新）\n  97:       1 号 <UNK> —— 没见过的字符（字符级下几乎用不到，但要留这个位置）\n  98:       其余按出现次数从高到低编号，次数相同按字符本身排序（保证每次跑结果一致）\n  99: \n 100:     为什么要\"从训练集统计\"而不是从 dev/test：\n 101:       词表只能看训练集，否则等于提前偷看考试答案（术语叫数据泄漏）。\n 102:       dev/test 里没在训练集出现过的字符，落到 <UNK> 是正常的，也是该付的代价。\n 103: \n 104:     :param sentences: 训练集的所有句子（list[str]）\n 105:     :param min_freq: 出现次数低于它的字符直接丢掉（默认 1 = 全都留下）\n 106:     :return: (vocab, freq)\n 107:              vocab —— OrderedDict{字符: id}，含 <PAD>/<UNK>\n 108:              freq  —— Counter{字符: 出现次数}，写词表文件时要用\n 109:     \"\"\"\n 110:     freq = Counter()\n 111:     for s in sentences:\n 112:         freq.update(normalize(s))\n 113: \n 114:     # 先按次数降序、次数相同按字符升序排，再依次发号\n 115:     chars = sorted(((c, n) for c, n in freq.items() if n >= min_freq),\n 116:                    key=lambda kv: (-kv[1], kv\n……（内容过长已截断）",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 1,
+          "tokens": {
+            "prompt": 3250,
+            "completion": 461
+          }
+        },
+        {
+          "step": 6,
+          "thought": "只有 1 个 Python 源文件，共 553 行；我读它的中后段，也就是模型与主流程部分，以及作业说明，用于核对导读里会引用的真实符号。",
+          "tool": "read_homework_file",
+          "args": {
+            "week": "week03",
+            "rel_path": "train_langid_cls_v12.py",
+            "start_line": 151,
+            "end_line": 330
+          },
+          "observation": "文件：week03/train_langid_cls_v12.py （显示第 151-330 行 / 共 553 行）\n 151:             vocab[ch] = int(idx)\n 152:     return vocab\n 153: \n 154: \n 155: def encode(text, vocab, maxlen=MAX_LEN):\n 156:     \"\"\"\n 157:     一句话 → 定长整数序列（送进模型的最终形态）。\n 158: \n 159:     三步：归一化 → 逐字查 id（查不到给 1 号 <UNK>）→ 截断到 maxlen 并用 0 补到 maxlen。\n 160:     补齐必须做，因为一个 batch 要拼成矩阵，而矩阵得是矩形：\n 161:     句子长短不一时，短的那句右边补 0，长的那句砍掉尾巴。\n 162: \n 163:     :param text: 原始句子\n 164:     :param vocab: 字符表 {字符: id}\n 165:     :param maxlen: 统一长度（本任务 40）\n 166:     :return: list[int]，长度恒为 maxlen\n 167:     \"\"\"\n 168:     ids = [vocab.get(ch, 1) for ch in normalize(text)][:maxlen]\n 169:     ids += [0] * (maxlen - len(ids))\n 170:     return ids\n 171: \n 172: \n 173: # ─── 3. 读数据 ─────────────────────────────────────────────────────────\n 174: def load_split(data_dir, name):\n 175:     \"\"\"\n 176:     读 dev.csv / train.csv / test.csv，返回 [(text, label), ...]。\n 177: \n 178:     用 csv.DictReader 按表头取列，比按列号取稳：列顺序变了也不会错位。\n 179:     \"\"\"\n 180:     path = os.path.join(data_dir, f\"{name}.csv\")\n 181:     rows = []\n 182:     with open(path, encoding=\"utf-8\") as f:\n 183:         for r in csv.DictReader(f):\n 184:             rows.append((r[\"text\"], r[\"label\"]))\n 185:     return rows\n 186: \n 187: \n 188: class TextDataset(Dataset):\n 189:     \"\"\"\n 190:     把 (句子, 标签) 列表包装成 PyTorch 认识的\"数据集\"。\n 191: \n 192:     一次性把全部句子 encode 成 id 序列存起来（9600 × 40 个 int，内存毫无压力），\n 193:     这样 __getitem__ 只是取下标，不用在训练循环里反复做字符串处理。\n 194: \n 195:     __getitem__ 返回：\n 196:       X[i] 转成 long 张量 —— Embedding 只认整数下标\n 197:       y[i] 保持 python int —— CrossEntropyLoss 的标签就是类别下标\n 198:     \"\"\"\n 199: \n 200:     def __init__(self, rows, vocab, label2id):\n 201:         self.X = [encode(t, vocab) for t, _ in rows]\n 202:         self.y = [label2id[l] for _, l in rows]\n 203: \n 204:     def __len__(self):\n 205:         return len(self.y)\n 206: \n 207:     def __getitem__(self, i):\n 208:         return torch.tensor(self.X[i], dtype=torch.long), self.y[i]\n 209: \n 210: \n 211: # ─── 4. 模型 ───────────────────────────────────────────────────────────\n 212: class LangIDClassifier(nn.Module):\n 213:     \"\"\"\n 214:     Embedding → RNN → 掩码 MaxPool → LayerNorm → Dropout → Linear\n 215: \n 216:     shape 变化（B=batch，L=句长 40，E=embed 64，H=hidden 64，C=类别 12）：\n 217:       x                 [B, L]       整数 id\n 218:       embedding(x)      [B, L, E]    每个字变成 64 维向量\n 219:       rnn(...) → h      [B, L, H]    每一步的隐藏状态（相当于\"读到这里时，这句话是什么语种\"的证据）\n 220:       max(dim=1)        [B, H]       把 L 这一步压成一个向量\n 221:       fc(pooled)        [B, C]       12 个语种的原始得分 logits\n 222: \n 223:     为什么 MaxPool 前要 mask：\n 224:       补齐位喂进去的是全 0 向量，但 RNN 照样会往前走，池化时就会把\"读过一串 0\"的状态也算进来。\n 225:       用 masked_fill 把补齐位填成 -1e9，再取 max 就等于它们不存在（-1e9 永远当不上最大值）。\n 226: \n 227:     为什么输出不加 softmax：\n 228:       CrossEntropyLoss 内部自带 log_softmax + NLL，外面再手动 softmax 就等于做了两遍，\n 229:       梯度会被压小，训练变慢甚至学不动。只有推理时想看概率才手动 softmax。\n 230:     \"\"\"\n 231: \n 232:     def __init__(self, vocab_size, num_classes,\n 233:                  embed_dim=EMBED_DIM, hidden_dim=HIDDEN_DIM, dropout=DROPOUT):\n 234:         super().__init__()\n 235:         # padding_idx=0：0 号 <PAD> 的向量固定为全 0 且永远不参与梯度更新\n 236:         self.embedding = nn.Embedding(vocab_size, embed_dim, padding_idx=0)\n 237:         # batch_first=True：输入输出都是 [B, L, H]，和上面的 shape 说明一致\n 238:         self.rnn = nn.RNN(embed_dim, hidden_dim, batch_first=True)\n 239:         # LayerNorm 对每个样本的最后 64 维做归一化：把 RNN 输出的数值尺度拉回稳定区间\n 240:         self.norm = nn.LayerNorm(hidden_dim)\n 241:         self.dropout = nn.Dropout(dropout)\n 242:         # 12 个语种 → 12 个输出格子\n 243:         self.fc = nn.Linear(hidden_dim, num_classes)\n 244: \n 245:     def forward(self, x):\n 246:         \"\"\"\n 247:         :param x: [B, L] 的整数 id 张量\n 248:         :return: [B, C] 的 logits（未过 softmax）\n 249:         \"\"\"\n 250:         mask = (x != 0).unsqueeze(-1)               # [B, L] → [B, L, 1]，补齐位是 False\n 251:         h, _ = self.rnn(self.embedding(x))          # [B, L, E] → [B, L, H]；_ 是最后一步的隐藏状态，这里用不到\n 252:         h = h.masked_fill(~mask, -1e9)              # 补齐位填成极小值，池化时自动被排除\n 253:         pooled = h.max(dim=1)[0]                    # [B, L, H] → [B, H]，沿句长维度取最大\n 254:         pooled = self.dropout(self.norm(pooled))    # 先归一化再随机失活\n 255:         return self.fc(pooled)                      # [B, H] → [B, C]\n 256: \n 257: \n 258: # ─── 5. 评测 ───────────────────────────────────────────────────────────\n 259: def run_loader(model, loader):\n 260:     \"\"\"跑一遍 loader，返回 (预测下标列表, 真实下标列表)。\"\"\"\n 261:     model.eval()\n 262:     preds, golds = [], []\n 263:     with torch.no_grad():   # 评测不需要梯度，关掉能\n……（内容过长已截断）",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 1,
+          "tokens": {
+            "prompt": 6845,
+            "completion": 823
+          }
+        },
+        {
+          "step": 7,
+          "thought": "只有 1 个 Python 源文件，共 553 行；我读它的中后段，也就是模型与主流程部分，以及作业说明，用于核对导读里会引用的真实符号。",
+          "tool": "read_homework_file",
+          "args": {
+            "week": "week03",
+            "rel_path": "train_langid_cls_v12.py",
+            "start_line": 331,
+            "end_line": 470
+          },
+          "observation": "文件：week03/train_langid_cls_v12.py （显示第 331-470 行 / 共 553 行）\n 331: \n 332:     这是\"词表是否够用\"的直接体检：\n 333:       训练集正常应该接近 0%；dev/test 略高一点也正常（新句子里的新字符）。\n 334:       如果 dev/test 的 UNK 占比很高，说明词表没覆盖住，模型会明显掉分。\n 335:     \"\"\"\n 336:     total = hit = 0\n 337:     for text, _ in rows:\n 338:         for ch in normalize(text):\n 339:             total += 1\n 340:             if ch not in vocab:\n 341:                 hit += 1\n 342:     return hit / max(1, total)\n 343: \n 344: \n 345: # ─── 6. 训练 ───────────────────────────────────────────────────────────\n 346: def main():\n 347:     \"\"\"训练入口：读数据 → 建/读词表 → 搭模型 → 训练 → 测试集评测 → 存盘 → 画曲线\"\"\"\n 348:     ap = argparse.ArgumentParser()\n 349:     ap.add_argument(\"--data-dir\", default=DATA_DIR, help=\"v12 数据目录（含 train/dev/test.csv）\")\n 350:     ap.add_argument(\"--vocab\", default=VOCAB_PATH,\n 351:                     help=\"字符表路径；文件存在就直接读，不存在就从训练集生成并写到这个路径\")\n 352:     ap.add_argument(\"--epochs\", type=int, default=EPOCHS)\n 353:     ap.add_argument(\"--threads\", type=int, default=NUM_THREADS)\n 354:     ap.add_argument(\"--save\", default=MODEL_PATH, help=\"模型存到这个路径（空字符串 = 不存）\")\n 355:     args = ap.parse_args()\n 356: \n 357:     torch.set_num_threads(args.threads)\n 358:     random.seed(SEED)\n 359:     torch.manual_seed(SEED)     # 固定随机种子，保证每次跑初始化的权重、打乱顺序都一样，结果可复现\n 360: \n 361:     # ---- 数据 ----\n 362:     train_rows = load_split(args.data_dir, \"train\")\n 363:     dev_rows = load_split(args.data_dir, \"dev\")\n 364:     test_rows = load_split(args.data_dir, \"test\")\n 365: \n 366:     # 数据里的标签必须都能在 LABELS 里找到，否则模型输出格子不够，训练毫无意义\n 367:     seen = sorted({l for _, l in train_rows})\n 368:     extra = [l for l in seen if l not in LABELS]\n 369:     if extra:\n 370:         raise SystemExit(\n 371:             f\"数据里出现了 LABELS 之外的标签：{' '.join(extra)}\\n\"\n 372:             f\"  当前 LABELS（{len(LABELS)} 类）：{' '.join(LABELS)}\\n\"\n 373:             f\"  模型输出维度 = len(LABELS)，多出来的语种没有对应的输出格子。\"\n 374:         )\n 375:     missing = [l for l in LABELS if l not in seen]\n 376:     if missing:\n 377:         raise SystemExit(f\"LABELS 里的这些语种在训练集里一条样本都没有：{' '.join(missing)}\")\n 378: \n 379:     # 标签 → 下标。顺序由 LABELS 决定，所以保存模型时一定要把 LABELS 一起存，\n 380:     # 否则预测时下标对不上语种，输出就成了乱码\n 381:     label2id = {l: i for i, l in enumerate(LABELS)}\n 382:     num_classes = len(LABELS)\n 383: \n 384:     # ---- 字符表：没有就现生成 ----\n 385:     if os.path.exists(args.vocab):\n 386:         vocab = load_vocab_file(args.vocab)\n 387:         print(f\"字符表：复用已存在的 {os.path.relpath(args.vocab, HERE)}（{len(vocab)} 个字符）\")\n 388:     else:\n 389:         vocab, freq = build_char_vocab([t for t, _ in train_rows])\n 390:         save_vocab_file(vocab, freq, args.vocab)\n 391:         print(f\"字符表：从 train.csv 现场生成，已写入 {os.path.relpath(args.vocab, HERE)}\"\n 392:               f\"（{len(vocab)} 个字符）\")\n 393: \n 394:     # 词表覆盖率体检：前多少个字符能覆盖 95% 的字符出现次数\n 395:     counts = []\n 396:     with open(args.vocab, encoding=\"utf-8\") as f:\n 397:         for line in f:\n 398:             if not line.startswith(\"#\") and line.strip():\n 399:                 counts.append(int(line.rstrip(\"\\n\").split(\"\\t\")[2]))\n 400:     counts.sort(reverse=True)\n 401:     total_chars = sum(counts)\n 402:     acc_cnt, cover_n = 0, 0\n 403:     for n in counts:\n 404:         acc_cnt += n\n 405:         cover_n += 1\n 406:         if acc_cnt >= 0.95 * total_chars:\n 407:             break\n 408:     print(f\"  字符出现次数共 {total_chars:,}，前 {cover_n} 个字符覆盖 95%\")\n 409: \n 410:     print(f\"数据目录：{os.path.relpath(args.data_dir, HERE)}\")\n 411:     print(f\"  训练 {len(train_rows)} 条 / 验证 {len(dev_rows)} 条 / 测试 {len(test_rows)} 条\")\n 412:     print(f\"  类别 {num_classes} 个：{' '.join(LABELS)}\")\n 413:     print(f\"  随机猜的准确率基准：{1 / num_classes:.1%}\")\n 414:     print(f\"  dev 的 UNK 占比：{unk_ratio(dev_rows, vocab):.4%}\"\n 415:           f\"  /  test 的 UNK 占比：{unk_ratio(test_rows, vocab):.4%}\")\n 416: \n 417:     train_loader = DataLoader(TextDataset(train_rows, vocab, label2id),\n 418:                               batch_size=BATCH_SIZE, shuffle=True)   # 训练集必须打乱，否则模型会学到\"数据顺序\"\n 419:     dev_loader = DataLoader(TextDataset(dev_rows, vocab, label2id), batch_size=128)\n 420:     test_loader = DataLoader(TextDataset(test_rows, vocab, label2id), batch_size=128)\n 421: \n 422:     # ---- 模型 ----\n 423:     model = LangIDClassifier(len(vocab), num_classes)\n 424:     print(f\"  模型参数量：{sum(p.numel() for p in model.parameters()):,}\\n\")\n 425: \n 426:     criterion = nn.CrossEntropyLoss()\n 427:     optimizer = torch.optim.Adam(model.parameters(), lr=LR)\n 428: \n 429:     # ---- 训练循环 ----\n 430:     log = []    # 每轮 [dev_acc, train_loss]，最后画曲线用\n 431:     t0 = time.t\n……（内容过长已截断）",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 1,
+          "tokens": {
+            "prompt": 6845,
+            "completion": 823
+          }
+        },
+        {
+          "step": 8,
+          "thought": "只有 1 个 Python 源文件，共 553 行；我读它的中后段，也就是模型与主流程部分，以及作业说明，用于核对导读里会引用的真实符号。",
+          "tool": "read_homework_file",
+          "args": {
+            "week": "week03",
+            "rel_path": "train_langid_cls_v12.py",
+            "start_line": 471,
+            "end_line": 553
+          },
+          "observation": "文件：week03/train_langid_cls_v12.py （显示第 471-553 行 / 共 553 行）\n 471:             logits = model(torch.tensor([encode(text, vocab)]))\n 472:             prob = torch.softmax(logits, dim=1)[0]     # 推理时手动 softmax 才有概率\n 473:             pid = int(prob.argmax())\n 474:             print(f\"  [{LABELS[pid]} {prob[pid]:.2f}]  {text[:50]}\")\n 475: \n 476:     # ---- 存盘：权重 + 词表 + 标签 + 超参，一个文件自助 ----\n 477:     if args.save:\n 478:         torch.save({\"state_dict\": model.state_dict(), \"vocab\": dict(vocab),\n 479:                     \"labels\": LABELS, \"maxlen\": MAX_LEN,\n 480:                     \"embed_dim\": EMBED_DIM, \"hidden_dim\": HIDDEN_DIM,\n 481:                     \"dropout\": DROPOUT}, args.save)\n 482:         print(f\"\\n模型已保存：{os.path.relpath(args.save, HERE)}\")\n 483: \n 484:     # ---- 画训练曲线 ----\n 485:     epochs = list(range(1, len(log) + 1))\n 486:     fig, axes = plt.subplots(1, 2, figsize=(11, 4))\n 487:     axes[0].plot(epochs, [x[0] for x in log], marker=\"o\", color=\"tab:blue\")\n 488:     axes[0].set_title(\"dev accuracy\")\n 489:     axes[0].set_xlabel(\"epoch\")\n 490:     axes[0].set_ylabel(\"accuracy\")\n 491:     axes[0].grid(alpha=0.3)\n 492:     axes[1].plot(epochs, [x[1] for x in log], marker=\"o\", color=\"tab:red\")\n 493:     axes[1].set_title(\"train loss\")\n 494:     axes[1].set_xlabel(\"epoch\")\n 495:     axes[1].set_ylabel(\"loss\")\n 496:     axes[1].grid(alpha=0.3)\n 497:     fig.tight_layout()\n 498:     fig.savefig(CURVE_PATH, dpi=150)\n 499:     print(f\"训练曲线已保存：{os.path.relpath(CURVE_PATH, HERE)}\")\n 500:     # plt.show()   # 想在窗口里交互查看时取消注释\n 501: \n 502: \n 503: # ─── 7. 预测 ───────────────────────────────────────────────────────────\n 504: def predict(model_path, texts):\n 505:     \"\"\"\n 506:     加载训练好的模型，对任意句子做语种识别（不需要再传 vocab / LABELS，都在 checkpoint 里）。\n 507: \n 508:     打印 top-3 概率：只看第一名的概率不够信息量，\n 509:     看第二名能告诉我们\"模型觉得这句话最像哪两种语言\"，\n 510:     对 es/pt、zh/ja 这种近邻语种很有参考价值。\n 511: \n 512:     :param model_path: main() 存下来的 .pt 文件\n 513:     :param texts: 待预测的句子列表\n 514:     \"\"\"\n 515:     if not os.path.exists(model_path):\n 516:         # 第一次跑很容易忘：predict() 读的是训练产物，得先把 main() 的注释解开跑一次\n 517:         raise SystemExit(f\"找不到模型文件：{model_path}\\n\"\n 518:                          f\"  请先取消 __main__ 里 main() 的注释，训练一次再预测。\")\n 519:     ckpt = torch.load(model_path, map_location=\"cpu\", weights_only=False)\n 520:     vocab = ckpt[\"vocab\"]\n 521:     labels = ckpt[\"labels\"]\n 522: \n 523:     model = LangIDClassifier(len(vocab), len(labels),\n 524:                              embed_dim=ckpt[\"embed_dim\"],\n 525:                              hidden_dim=ckpt[\"hidden_dim\"],\n 526:                              dropout=ckpt[\"dropout\"])\n 527:     model.load_state_dict(ckpt[\"state_dict\"])\n 528:     model.eval()    # 关掉 Dropout，否则同一个句子每次预测结果都可能不一样\n 529: \n 530:     with torch.no_grad():\n 531:         for text in texts:\n 532:             ids = torch.tensor([encode(text, vocab, ckpt[\"maxlen\"])])\n 533:             prob = torch.softmax(model(ids), dim=1)[0]\n 534:             top_prob, top_idx = prob.topk(3)\n 535:             parts = \", \".join(f\"{labels[int(i)]}:{float(p):.3f}\"\n 536:                               for p, i in zip(top_prob, top_idx))\n 537:             print(f\"  {text[:40]}\")\n 538:             print(f\"      → {labels[int(top_idx[0])]}   （{parts}）\")\n 539: \n 540: \n 541: if __name__ == \"__main__\":\n 542:     # main()   # 需要（重新）训练时取消注释；训练产物：langid_rnn_v12.pt + vocab_v12.txt + train_curve.png\n 543:     test_texts = [\n 544:         \"我觉得一部电影比任何书都有趣。\",                      # 中文\n 545:         \"彼女は微笑みながら言いました。\",                        # 日语\n 546:         \"Мне нравится этот город.\",                        # 俄语\n 547:         \"저는 한국 음식을 아주 좋아합니다.\",                    # 韩语（新增语种）\n 548:         \"ฉันชอบอ่านหนังสือทุกวัน\",                          # 泰语（新增语种）\n 549:         \"Tôi thích uống cà phê vào buổi sáng.\",            # 越南语（新增语种）\n 550:         \"Bu akşam sinemaya gitmek istiyorum.\",             # 土耳其语（新增语种）\n 551:         \"This pull request 麻烦你明天 review 一下\",           # 中英混排：模型会判成哪个？\n 552:     ]\n 553:     predict(MODEL_PATH, test_texts)",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 0,
+          "tokens": {
+            "prompt": 6845,
+            "completion": 823
+          }
+        },
+        {
+          "step": 9,
+          "thought": "只有 1 个 Python 源文件，共 553 行；我读它的中后段，也就是模型与主流程部分，以及作业说明，用于核对导读里会引用的真实符号。",
+          "tool": "read_homework_file",
+          "args": {
+            "week": "week03",
+            "rel_path": "作业说明.md",
+            "start_line": 1,
+            "end_line": 80
+          },
+          "observation": "文件：week03/作业说明.md （显示第 1-80 行 / 共 90 行）\n   1: # Week03 作业：12 类语种识别\n   2: \n   3: ## 作业要求\n   4: \n   5: 课堂给的 `train_langid_cls.py` 是 **8 语种**版（`LABELS` 写死 8 个、字符表直接读 `vocab_v8.txt`）。\n   6: 本次作业要求在**同一套模型结构**上，把语种扩展到 **12 类**：\n   7: \n   8: | 课堂 8 类 | 作业新增 4 类 |\n   9: |---|---|\n  10: | ar 阿拉伯 / en 英 / es 西 / hi 印地 / ja 日 / pt 葡 / ru 俄 / zh 中 | ko 韩 / th 泰 / tr 土耳其 / vi 越南 |\n  11: \n  12: 课程数据包里 `data/langid/v12/` 就是这 12 类的数据（train 9600 / dev 1200 / test 1800，每类均衡 800/100/150），\n  13: 但**没有提供 v12 的字符表**，必须按课堂代码自己从 `v12/train.csv` 统计生成。\n  14: \n  15: ## 交付文件\n  16: \n  17: | 文件 | 说明 |\n  18: |---|---|\n  19: | `train_langid_cls_v12.py` | 12 类训练脚本（训练 + 评测 + 存盘 + 画曲线 + 预测） |\n  20: | `data/langid/v12/*.csv` | 12 类训练/验证/测试数据（从课程数据包复制，脚本按相对路径读） |\n  21: | `data/langid/vocab/vocab_v12.txt` | **自己生成的 12 类字符表**，3276 个字符，格式同课堂 `vocab_v8.txt`（`字符\\tid\\t次数`） |\n  22: | `data/langid/DATA_CARD.md` | 数据说明（随数据一起提供，保留署名 CC-BY 2.0 FR / Tatoeba） |\n  23: | `langid_rnn_v12.pt` | 训练好的模型（权重 + 词表 + 标签 + 超参，一个文件即可推理） |\n  24: | `train_curve.png` | dev 准确率 / train loss 曲线 |\n  25: \n  26: ## 相对课堂 8 类版改了什么\n  27: \n  28: 1. **`LABELS` 8 → 12**：模型输出维度 = `len(LABELS)`，少一个语种，多出来的句子没有对应输出格子，\n  29:    脚本里加了检查，数据里出现 `LABELS` 之外的标签会直接报错退出。\n  30: 2. **字符表不能再用 `vocab_v8.txt`**：那张表里没有韩文、泰文、越南语、土耳其语的字符，\n  31:    沿用会让这些字全部落到 1 号 `<UNK>`，模型等于睁眼瞎。\n  32:    → 用 `build_char_vocab()` 从 `v12/train.csv` 现场统计，写成同样格式的 `vocab_v12.txt`。\n  33: 3. **数据目录 → v12**，并补了训练曲线、逐类准确率、12×12 混淆矩阵、dev/test 的 `<UNK>` 占比检查。\n  34: \n  35: 模型结构完全沿用课堂：`Embedding → RNN → 掩码 MaxPool → LayerNorm → Dropout → Linear`，\n  36: `CrossEntropyLoss` + `Adam(lr=1e-3)`，单线程 CPU。\n  37: \n  38: ## 运行\n  39: \n  40: ```powershell\n  41: # 训练（约 55 秒 CPU）+ 评测 + 存盘 + 画曲线\n  42: python train_langid_cls_v12.py\n  43: \n  44: # 只想跑预测（需要先训练出 langid_rnn_v12.pt）\n  45: #   把文件末尾 main() 的注释取消、跑完再注释掉，然后直接运行即可\n  46: python train_langid_cls_v12.py\n  47: ```\n  48: \n  49: ## 实测结果\n  50: \n  51: - 数据：train 9600 / dev 1200 / test 1800，12 类均衡；随机猜基准 **8.3%**\n  52: - 字符表：**3276** 个字符，字符出现总次数 198,121，前 **803** 个覆盖 95%\n  53: - `<UNK>` 占比：dev **0.4452%** / test **0.5907%**（词表来自 train，dev/test 有少量没见过的字符属于正常）\n  54: - 模型参数量：**218,892**\n  55: - 训练：30 epoch，**53 秒**（1 线程 CPU）\n  56: - **测试集 accuracy = 0.9733，macro-F1 = 0.9736**\n  57: \n  58: | 语种 | 准确率 | 语种 | 准确率 |\n  59: |---|---|---|---|\n  60: | ar 阿拉伯 | 1.000 (150/150) | ko 韩 | 1.000 (150/150) |\n  61: | en 英 | 0.907 (136/150) | pt 葡 | 0.867 (130/150) |\n  62: | es 西 | 0.967 (145/150) | ru 俄 | 1.000 (150/150) |\n  63: | hi 印地 | 1.000 (150/150) | th 泰 | 1.000 (150/150) |\n  64: | ja 日 | 0.993 (149/150) | tr 土耳其 | 0.960 (144/150) |\n  65: | vi 越南 | 0.987 (148/150) | zh 中 | 1.000 (150/150) |\n  66: \n  67: ### 错在哪\n  68: \n  69: | 真实 → 预测 | 条数 | 原因 |\n  70: |---|---|---|\n  71: | pt → es | 19 | 同属拉丁字母，葡语和西语词形高度相似，短句尤其难分 |\n  72: | en → es | 7 | 英语短句里的拉丁字母特征被拉向罗曼语族 |\n  73: | en → tr | 6 | 同上，土耳其语也用拉丁字母（新增语种带来的新混淆） |\n  74: | tr → es | 3 | 同上 |\n  75: | es → pt | 3 | 反方向 |\n  76: \n  77: 结论：**12 类的难点全部集中在「同一套拉丁字母」的 es/pt/en/tr 之间**，\n  78: 新增的 ko（谚文）、th（泰文）、vi 的准确率都在 0.98 以上 —— 书写系统不同，\n  79: 字符级模型几乎一眼就能分开。这也印证了课堂上的说法：字符级的难点不是\"语种多\"，\n  80: 而是\"字母表相同\"。",
+          "ok": true,
+          "error_type": null,
+          "latency_ms": 1,
+          "tokens": {
+            "prompt": 6845,
+            "completion": 823
+          }
+        }
+      ],
+      "final_answer": "## 总评结论：有条件通过\n\nweek03（12 类语种识别）**没有阻断项**：目录归属、文件名、密钥隔离、大文件这四项关键红线都通过；`作业说明.md` 的内容也很完整，包含交付清单、改动点、实测指标与错误分析。仅缺 `.gitignore` 和 `requirements.txt` 两个**建议项**；按 `repo_rules.md`，week01–week04 的这类情况属于提示级，不阻断提交，但建议顺便补齐。\n\n### 1. 提交红线验收表\n\n| 检查项 | 状态 | 实测依据 |\n|---|---|---|\n| 目录归属与文件规模 | 通过 | `audit_homework.py` 输出“可提交文件 9 个 \\| Python 文件 1 个（共 553 行）”；顶层文件为 `data`、`langid_rnn_v12.pt`、`train_curve.png`、`train_langid_cls_v12.py`、`作业说明.md`，都位于 `黎如祥/week03/` 内 |\n| 文件名规范（无空格/非法符号） | 通过 | 脚本命名规范检查没有告警；顶层文件名都是常见单后缀名，没有空格或多个后缀 |\n| 敏感密钥与 .env 隔离 | 通过 | 脚本报告“本地 .env = 无”，并报告“无阻断项”；源码第 69 行、第 475–553 行和 `作业说明.md` 中都没有硬编码 Key（隐私数据为公开 Tatoeba 语料，没有账户凭证） |\n| 大文件控制（≤10 MB） | 通过 | 脚本的大文件检查没有触发（既无 >10 MB 阻断，也无 2–10 MB 警告），`langid_rnn_v12.pt` 未触发告警 |\n| 必备交付件（代码 / 作业说明.md / .gitignore） | **警告** | 代码 ✅ `train_langid_cls_v12.py`；`作业说明.md` ✅（90 行，含交付表与实测结果）；`.gitignore` ❌、`requirements.txt` ❌（week03 属早期单文件周次，按细则仅提示级别；但建议补充 `< .gitignore` 以忽略 `__pycache__/`、`.env`） |\n\n### 2. 代码导读地图（建议阅读顺序）\n\n本份作业是单文件结构，导读按**文件内的调用链**组织，请从文件末尾往上看：\n\n1. **`train_langid_cls_v12.py` L541–553，`if __name__ == \"__main__\"`**：程序入口。实际运行路径是调用 `predict(MODEL_PATH, test_texts)`；训练则由 `main()` 完成，其调用语句在第 542 行被注释掉，`作业说明.md` 中也有说明。先确认这一点，否则会误以为运行脚本会重新训练。\n2. **`train_langid_cls_v12.py` L346–500，`main()`**：负责整个流程，包括用 `argparse` 解析参数、`load_split` 读取三份 csv、校验标签是否齐全（L367–377）、生成或复用字符表（L385–392）、`DataLoader`、训练循环、逐类指标、保存模型、绘制曲线。**重点看 L385–392**：`os.path.exists(args.vocab)` 命中时就直接复用旧词表，这是本作业最容易出问题的地方。\n3. **`train_langid_cls_v12.py` L212–255，`LangIDClassifier`**：核心模型。重点看 `forward`（L245–255）中的 `masked_fill(~mask, -1e9)` 加 `max(dim=1)` 池化；注释已经把 `[B,L,E]→[B,L,H]→[B,H]→[B,C]` 的 shape 变化和各步原因写清楚了。\n4. **`train_langid_cls_v12.py` L155–208，`encode` + `TextDataset`**：数据层。`encode` 负责三步处理：归一化 → 查表（未命中返回 1 号 `<UNK>`）→ 截断/补 0；`TextDataset.__init__` 一次性预编码，`__getitem__` 返回 `(long 张量, python int)`。\n5. **`train_langid_cls_v12.py` L73–152，`normalize` + `build_char_vocab`**：词表生成的基础函数。`normalize` 保留 Unicode 类别 `L` 和 `M`（印地语/泰语的组合元音符号），`build_char_vocab` 只从训练集统计（防止数据泄漏），并按 `(-次数, 字符)` 排序保证可复现。\n   （背景材料：`作业说明.md` 的“相对课堂 8 类版改了什么”与“错在哪”两节，能解释 es/pt/en/tr 的混淆来源。）\n\n### 3. 给作者的 3 个代码复盘自查题\n\n1. **主链路**：`log` 是每轮追加的列表，画曲线时 `axes[0]` 用 `x[0]`、`axes[1]` 用 `x[1]`（L487、L492）。请打开 `main()` 的训练循环那一段，说明 `x[0]` 和 `x[1]` 各自的变量名、它们分别是从 `run_loader()` 的返回值（`preds, golds`）和哪一步 loss 汇总出来的，并确认两者是否都做了 `float()` 或在 `.item()` 之类转换（否则列表里会挂张量）。\n2. **异常与安全边界**：`forward` 里 L252 的 `h = h.masked_fill(~mask, -1e9)` 依赖 L250 的 `mask = (x != 0)` 和 `encode` 用 0 补齐。请推演：如果删掉这一行、只保留 `h.max(dim=1)[0]`，在“短句 + 大量 PAD”的样本上会出现什么后果？再说明为什么 `nn.Embedding(..., padding_idx=0)`（L236）并不能替代这行 mask。\n3. **改动推演**：假设下学期要新增第 13 个语种（比如 `id` 印尼语），`LABELS`（L69）改成 13 项只是第一步。请对照 L385–392 说明：如果 `data/langid/vocab/vocab_v12.txt` 已经存在，直接跑 `main()` 会发生什么（新语种字符会落在哪个 id 上）？最少要改动或删除哪几个东西，新语种才能正常训练？结合 `build_char_vocab` 只用训练集统计这一点作答。",
+      "total_ms": 28119,
+      "total_tokens": {
+        "prompt": 26794,
+        "completion": 3977
+      },
+      "step_count": 9,
+      "error_count": 0,
+      "skill_events": [
+        {
+          "level": "L1_index",
+          "mechanism": "always_on",
+          "skills": [
+            "homework_reviewer"
+          ],
+          "est_tokens": 185
+        },
+        {
+          "level": "L2_body",
+          "mechanism": "rule_match",
+          "skill": "homework_reviewer",
+          "matched_terms": [
+            "作业审查",
+            "代码导读"
+          ],
+          "est_tokens": 1422
+        },
+        {
+          "level": "L3_script",
+          "mechanism": "model_tool_call",
+          "skill": "homework_reviewer",
+          "script": "audit_homework.py",
+          "args": [
+            "week03"
+          ]
+        },
+        {
+          "level": "L3_reference",
+          "mechanism": "model_tool_call",
+          "skill": "homework_reviewer",
+          "filename": "review_rubric.md",
+          "est_tokens": 649
+        },
+        {
+          "level": "L3_reference",
+          "mechanism": "model_tool_call",
+          "skill": "homework_reviewer",
+          "filename": "repo_rules.md",
+          "est_tokens": 772
+        }
+      ],
+      "context_rounds": [
+        {
+          "round_no": 1,
+          "budget": 32000,
+          "system_tokens": 332,
+          "tools_tokens": 878,
+          "skill_index_tokens": 185,
+          "skill_body_tokens": 1442,
+          "history_tokens": 42,
+          "total_tokens": 2879,
+          "utilization_pct": 9.0,
+          "compacted": false,
+          "actions": []
+        },
+        {
+          "round_no": 2,
+          "budget": 32000,
+          "system_tokens": 332,
+          "tools_tokens": 878,
+          "skill_index_tokens": 185,
+          "skill_body_tokens": 1442,
+          "history_tokens": 1074,
+          "total_tokens": 3911,
+          "utilization_pct": 12.2,
+          "compacted": false,
+          "actions": []
+        },
+        {
+          "round_no": 3,
+          "budget": 32000,
+          "system_tokens": 332,
+          "tools_tokens": 878,
+          "skill_index_tokens": 185,
+          "skill_body_tokens": 1442,
+          "history_tokens": 4655,
+          "total_tokens": 7492,
+          "utilization_pct": 23.4,
+          "compacted": false,
+          "actions": []
+        },
+        {
+          "round_no": 4,
+          "budget": 32000,
+          "system_tokens": 332,
+          "tools_tokens": 878,
+          "skill_index_tokens": 185,
+          "skill_body_tokens": 1442,
+          "history_tokens": 11368,
+          "total_tokens": 14205,
+          "utilization_pct": 44.4,
+          "compacted": false,
+          "actions": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "case4_irrelevant_question",
+    "title": "克制不加载（无关概念题）：仅付 Level 1 索引开销，不展开 Skill 正文",
+    "model": "deepseek-flash",
+    "question": "用三句话简明解释一下，为什么 Agent 的 Skill 要采用“索引常驻、正文按需、引用延后”的三层渐进式披露？",
+    "with_skill": {
+      "question": "用三句话简明解释一下，为什么 Agent 的 Skill 要采用“索引常驻、正文按需、引用延后”的三层渐进式披露？",
+      "mode": "with_skill",
+      "steps": [],
+      "final_answer": "1. **索引常驻**：每轮只放几行技能名和适用时机，成本极低，却能让模型始终知道“有哪些能力、什么时候该用”，从而避免每次对话都把全部技能全文放进上下文。\n2. **正文按需**：只有当任务确实匹配时，才加载 SKILL.md 的完整流程与红线，这样既省 token，也避免无关指令成为噪声、干扰当前问题的推理；同时，加载正文时约束条件最清晰，执行最可靠。\n3. **引用延后**：例如检查表、细则和脚本属于执行中才需要的细节；到对应步骤再取用，既能保证准确性，又能让上下文始终只由当前任务真正需要的信息组成。",
+      "total_ms": 3050,
+      "total_tokens": {
+        "prompt": 1279,
+        "completion": 300
+      },
+      "step_count": 0,
+      "error_count": 0,
+      "skill_events": [
+        {
+          "level": "L1_index",
+          "mechanism": "always_on",
+          "skills": [
+            "homework_reviewer"
+          ],
+          "est_tokens": 185
+        }
+      ],
+      "context_rounds": [
+        {
+          "round_no": 1,
+          "budget": 32000,
+          "system_tokens": 332,
+          "tools_tokens": 878,
+          "skill_index_tokens": 185,
+          "skill_body_tokens": 0,
+          "history_tokens": 59,
+          "total_tokens": 1454,
+          "utilization_pct": 4.5,
+          "compacted": false,
+          "actions": []
+        }
+      ]
+    }
+  }
+]
