@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week11 · Skills 能力与关联关系</title>
+<style>
+  :root{
+    --bg:#0e1420; --panel:#17202e; --panel2:#1e2a3a; --line:#2c3a4e;
+    --txt:#e6edf5; --sub:#93a5bc; --accent:#4ea1ff; --accent2:#7c6bff;
+    --green:#37c98f; --amber:#f0b45a; --red:#ef6b6b; --mono:"Cascadia Code",Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.6;padding:28px 22px 60px}
+  .wrap{max-width:1180px;margin:0 auto}
+  header h1{font-size:24px;font-weight:700;letter-spacing:.5px}
+  header p{color:var(--sub);margin-top:6px;font-size:14px}
+  .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .badge{font-size:12.5px;padding:5px 11px;border:1px solid var(--line);border-radius:20px;color:var(--sub)}
+  .badge b{color:var(--txt)}
+
+  /* 概览卡 */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .stat .num{font-size:26px;font-weight:700;color:var(--accent)}
+  .stat .lab{font-size:12.5px;color:var(--sub);margin-top:2px}
+
+  section{margin-top:34px}
+  .sec-title{font-size:17px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .sec-title::before{content:"";width:4px;height:16px;background:var(--accent);border-radius:2px}
+
+  /* 层级图 */
+  .tree{display:flex;flex-direction:column;gap:18px}
+  .lvl{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:18px}
+  .lvl-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .lvl-name{font-weight:600;font-size:15px}
+  .lvl-tag{font-size:12px;color:var(--sub)}
+  .nodes{display:grid;gap:12px}
+  .node{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .node .n-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .node .n-name{font-weight:600;font-family:var(--mono);font-size:14px}
+  .node .n-desc{color:var(--sub);font-size:13px;margin-top:6px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{font-size:11.5px;padding:3px 9px;border-radius:6px;background:#0f1824;color:var(--sub);border:1px solid var(--line)}
+  .chip.trig{color:var(--accent);border-color:#27445f}
+  .files{margin-top:12px;display:grid;gap:6px}
+  .file{display:flex;gap:10px;align-items:baseline;font-size:13px;font-family:var(--mono);color:#c8d6e6}
+  .file .kind{font-family:var(--mono);font-size:11px;color:var(--sub);width:64px;flex:none}
+  .file .what{color:var(--sub);font-family:inherit;font-size:12.5px}
+
+  /* 关联矩阵 */
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:var(--sub);font-weight:600;font-size:12.5px}
+  td .mono{font-family:var(--mono);color:var(--accent)}
+  .rel{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:6px}
+  .rel.pointer{background:#132b22;color:var(--green);border:1px solid #215441}
+  .rel.call{background:#2b2313;color:var(--amber);border:1px solid #544421}
+
+  /* 能力卡 */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .card h3{font-size:15px;font-family:var(--mono);margin-bottom:6px}
+  .card .sub{color:var(--sub);font-size:13px;margin-bottom:12px}
+  ul.feat{list-style:none;display:grid;gap:8px}
+  ul.feat li{font-size:13px;padding-left:18px;position:relative}
+  ul.feat li::before{content:"▸";position:absolute;left:0;color:var(--accent)}
+  .no{margin-top:12px;font-size:12.5px;color:var(--red);border-top:1px dashed var(--line);padding-top:10px}
+
+  /* 渐进披露流程 */
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .step .s-no{font-family:var(--mono);color:var(--accent2);font-size:13px}
+  .step h4{font-size:14px;margin:6px 0 4px}
+  .step p{font-size:12.5px;color:var(--sub)}
+  .step .cost{margin-top:8px;font-size:11.5px;color:var(--amber)}
+
+  footer{margin-top:40px;color:var(--sub);font-size:12px;border-top:1px solid var(--line);padding-top:16px}
+  @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.flow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Week11 · Skills 能力与文件关联关系</h1>
+  <p>第十一周作业样本：总引导（Hub）→ 子 skill → 引用/脚本，演示三层渐进式披露与二级关联</p>
+  <div class="badges">
+    <span class="badge">一级总引导 <b>1</b></span>
+    <span class="badge">二级子 skill <b>2</b></span>
+    <span class="badge">三级文件 <b>9</b></span>
+    <span class="badge">样本只读 · 复制自 .user_skills</span>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="num">2</div><div class="lab">示范 skill</div></div>
+  <div class="stat"><div class="num">3</div><div class="lab">披露层级</div></div>
+  <div class="stat"><div class="num">6</div><div class="lab">引用/脚本文件</div></div>
+  <div class="stat"><div class="num">2</div><div class="lab">frontmatter 字段（description / triggers）</div></div>
+</div>
+
+<!-- ============ 层级树 ============ -->
+<section>
+  <div class="sec-title">目录层级与关联树</div>
+  <div class="tree">
+
+    <!-- 一级 -->
+    <div class="lvl">
+      <div class="lvl-head">
+        <div class="lvl-name">一级 · 总引导 Hub（索引常驻）</div>
+        <div class="lvl-tag">每轮都在窗口里，成本几十 token</div>
+      </div>
+      <div class="nodes">
+        <div class="node">
+          <div class="n-head">
+            <span class="n-name">skills/SKILL.md</span>
+            <span class="chip trig">week11-skill-hub</span>
+          </div>
+          <div class="n-desc">总入口：只列「有哪些 skill、各管什么、何时用」，不写正文细节；负责把路由交给二级。</div>
+          <div class="chips">
+            <span class="chip">路由表</span><span class="chip">三级结构说明</span><span class="chip">设计要点</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 二级：dev-environment -->
+    <div class="lvl">
+      <div class="lvl-head">
+        <div class="lvl-name">二级 · dev-environment（工具台账）</div>
+        <div class="lvl-tag">判定命中后才读入正文，约几百 token</div>
+      </div>
+      <div class="nodes">
+        <div class="node">
+          <div class="n-head">
+            <span class="n-name">dev-environment/SKILL.md</span>
+            <span class="chip trig">调用编译器 / SDK / conda / Node / git / IDE 前核对路径版本</span>
+          </div>
+          <div class="n-desc">本机 Windows 开发工具的路径、版本、PATH 状态台账；规则：先查台账再调用，不在 PATH 的写全路径，调用前复核存在性，新工具即回写。</div>
+          <div class="files">
+            <div class="file"><span class="kind">reference</span><span>references/toolchain.md</span><span class="what">— 全量工具台账：JDK/JBR、Android SDK、Gradle/Maven、conda/Python、Node、Git、IDE、其他工具、模型资源</span></div>
+            <div class="file"><span class="kind">reference</span><span>references/build-stack.md</span><span class="what">— 已验证 Android 版本栈（AGP 8.13.2 / Kotlin 2.1.20 / compileSdk 35）与踩坑记录</span></div>
+            <div class="file"><span class="kind">script</span><span>scripts/check_paths.ps1</span><span class="what">— 23 条关键路径 Test-Path 体检，输出 OK/MISSING，缺失退出码 1</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 二级：ai-week-workflow -->
+    <div class="lvl">
+      <div class="lvl-head">
+        <div class="lvl-name">二级 · ai-week-workflow（每周学习流程）</div>
+        <div class="lvl-tag">命中「某周课件/作业」场景后才读入</div>
+      </div>
+      <div class="nodes">
+        <div class="node">
+          <div class="n-head">
+            <span class="n-name">ai-week-workflow/SKILL.md</span>
+            <span class="chip trig">学习梳理 · 讲课件代码 · 适配本机 · 跑实验 · 写报告</span>
+          </div>
+          <div class="n-desc">五阶段流程：内容梳理 → 讲老师代码 → 适配本机 → 做实验 → 汇总交付；六条硬约束与口径纪律。</div>
+          <div class="files">
+            <div class="file"><span class="kind">reference</span><span>references/environment.md</span><span class="what">— 本机环境快照：版本、CUDA、字体、git 全路径、4GB 显存可行配置</span></div>
+            <div class="file"><span class="kind">reference</span><span>references/experiment-template.md</span><span class="what">— 实验卡模板、报告骨架、汇总表头、合格判定四条</span></div>
+            <div class="file"><span class="kind">asset</span><span>assets/check_env.py</span><span class="what">— 通用环境自检：依赖 → 模型路径 → 数据条数 → 两模型前向（不训练）</span></div>
+            <div class="file"><span class="kind">script</span><span>scripts/init_week.ps1</span><span class="what">— 新建 weekNN：复制 code、清老师产物、硬链接权重、放自检脚本</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 关联关系矩阵 ============ -->
+<section>
+  <div class="sec-title">二级 → 三级 关联关系（正文怎么指向文件）</div>
+  <table>
+    <thead>
+      <tr><th>所属 skill</th><th>二级正文位置</th><th>三级文件</th><th>关联类型</th><th>正文里的触发/调用点</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="3">dev-environment</td>
+        <td class="mono">SKILL.md · 使用规则 1、4</td>
+        <td class="mono">references/toolchain.md</td>
+        <td><span class="rel pointer">指针引用</span></td>
+        <td>调用工具前先查台账取全路径；新增/升级工具后回写本表</td>
+      </tr>
+      <tr>
+        <td class="mono">SKILL.md · 使用规则 5</td>
+        <td class="mono">references/build-stack.md</td>
+        <td><span class="rel pointer">指针引用</span></td>
+        <td>搭 Android/Kotlin 工程、排版本兼容问题时读版本栈</td>
+      </tr>
+      <tr>
+        <td class="mono">build-stack.md · 排查顺序第 4 步</td>
+        <td class="mono">scripts/check_paths.ps1</td>
+        <td><span class="rel call">脚本调用</span></td>
+        <td>路径类问题时跑体检脚本，核对关键路径是否失效</td>
+      </tr>
+      <tr>
+        <td rowspan="4">ai-week-workflow</td>
+        <td class="mono">SKILL.md · 阶段 2 适配</td>
+        <td class="mono">scripts/init_week.ps1</td>
+        <td><span class="rel call">脚本调用</span></td>
+        <td>建周作业目录的复制/清空/硬链接/自检落地</td>
+      </tr>
+      <tr>
+        <td class="mono">SKILL.md · 阶段 2 适配</td>
+        <td class="mono">assets/check_env.py</td>
+        <td><span class="rel call">脚本调用</span></td>
+        <td>init_week.ps1 复制自检脚本到作业根目录运行</td>
+      </tr>
+      <tr>
+        <td class="mono">SKILL.md · 阶段 3 实验</td>
+        <td class="mono">references/experiment-template.md</td>
+        <td><span class="rel pointer">指针引用</span></td>
+        <td>实验卡与报告按模板填写：意义→假设→变量→做法→过程→结果→解读</td>
+      </tr>
+      <tr>
+        <td class="mono">SKILL.md · 资源说明</td>
+        <td class="mono">references/environment.md</td>
+        <td><span class="rel pointer">指针引用</span></td>
+        <td>需要核对本机版本、CUDA、显存配置、字体时查快照</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 能力清单 ============ -->
+<section>
+  <div class="sec-title">两个子 skill 能力对照</div>
+  <div class="cards">
+    <div class="card">
+      <h3>dev-environment</h3>
+      <div class="sub">本机开发环境台账 · 解决「工具在哪、什么版本、在不在 PATH」</div>
+      <ul class="feat">
+        <li>登记 JDK/JBR、Android SDK（adb/sdkmanager/emulator/build-tools/platforms/NDK/CMake）</li>
+        <li>登记 Gradle/Maven、conda 环境、Node、Git、IDE 与缓存目录</li>
+        <li>每条记录：版本 + 全路径 + PATH 状态 + 备注（用途/坑）</li>
+        <li>固定偏好：Python 只用 py312 全路径；git 不在 PATH 时写全路径；embedding 模型固定本地目录</li>
+        <li>体检脚本批量核对路径存在性，失效先定位再回写台账</li>
+      </ul>
+      <div class="no">不用于：业务逻辑编写、学习流程编排、实验报告撰写。</div>
+    </div>
+    <div class="card">
+      <h3>ai-week-workflow</h3>
+      <div class="sub">每周学习作业流程 · 解决「这周怎么从课件走到可交付结果」</div>
+      <ul class="feat">
+        <li>阶段 0 内容梳理：抽 PPT 文本 → 主线 → 任务视角骨架 → 数字表格标口径 → 自测题</li>
+        <li>阶段 1 讲老师代码：目录树 → 入口 → 数据流 → 关键函数 → 设计取舍 → 已知坑</li>
+        <li>阶段 2 适配本机：复制 code、清产物、硬链接权重、自检、基线复现</li>
+        <li>阶段 3 做实验：一次只改一个变量，实验卡七段式，结果必须本机实跑</li>
+        <li>阶段 4 交付：README + 报告（汇总表、踩坑表、未实测清单、简历三个数）</li>
+      </ul>
+      <div class="no">不用于：通用编程、简历撰写、飞书办公、与本周课程无关的问题。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 渐进披露 ============ -->
+<section>
+  <div class="sec-title">渐进式披露：三层各花多少窗口成本</div>
+  <div class="flow">
+    <div class="step">
+      <div class="s-no">L1 · 索引层</div>
+      <h4>总引导 / 技能索引</h4>
+      <p>名称 + 一句话 + 何时用，常驻每轮；只够说清「有这个 skill」。</p>
+      <div class="cost">成本：几十 token · 每轮都付</div>
+    </div>
+    <div class="step">
+      <div class="s-no">L2 · 正文层</div>
+      <h4>子 skill SKILL.md</h4>
+      <p>步骤、口径、输出格式、自检、坑；判定命中场景后才加载进窗口。</p>
+      <div class="cost">成本：每个几百 token · 命中才付</div>
+    </div>
+    <div class="step">
+      <div class="s-no">L3 · 引用层</div>
+      <h4>references / assets / scripts</h4>
+      <p>长台账、模板、脚本；做到对应步骤才去取，平时不占窗口。</p>
+      <div class="cost">成本：0 · 按需读取/执行</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  样本目录：<span class="mono">D:\BaiduNetdiskDownload\AILearningSpace\Python\hub-usME\庄群新\week11\skills</span>　·　真实生效副本位于 .user_skills/　·　页面为单文件离线版，数据内联，无外部依赖。
+</footer>
+
+</div>
+</body>
+</html>
