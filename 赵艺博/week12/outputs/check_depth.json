@@ -1,0 +1,10 @@
+{
+  "main_has_dispatch": true,
+  "sub_has_dispatch": false,
+  "sub_exec_blocked": true,
+  "blocked": {
+    "ok": false,
+    "content": "子代理不允许再派发或收取子代理。",
+    "error": "depth_limit"
+  }
+}
