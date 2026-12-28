@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>投研助手</title>
+  <style>
+    :root {
+      --bg: #10151c;
+      --panel: #182029;
+      --line: #2c3848;
+      --text: #eef3f8;
+      --muted: #93a1b3;
+      --accent: #3dcdb8;
+      --radius: 14px;
+      --font: "Segoe UI", "PingFang SC", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(1100px 520px at 8% -8%, #1a3a36 0%, transparent 55%),
+        radial-gradient(800px 420px at 100% 0%, #1e2c44 0%, transparent 48%),
+        var(--bg);
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 36px 20px 56px; }
+    h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.4rem); }
+    header p { margin: 12px 0 0; color: var(--muted); line-height: 1.6; }
+    .card {
+      margin-top: 22px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 96px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #121922;
+      color: var(--text);
+      padding: 12px;
+      font: inherit;
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    button, .chip {
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font: inherit;
+      cursor: pointer;
+    }
+    button.primary { background: var(--accent); color: #08221e; font-weight: 700; }
+    .chip { background: #223044; color: var(--text); }
+    .status { color: var(--muted); margin-top: 10px; min-height: 1.4em; }
+    .answer { white-space: pre-wrap; line-height: 1.7; }
+    .jobs { display: grid; gap: 8px; margin-top: 12px; }
+    .job { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; color: var(--muted); }
+    details { margin-top: 14px; color: var(--muted); }
+    pre { white-space: pre-wrap; word-break: break-word; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>投研助手</h1>
+      <p>直接提问即可。如果问题适合分头去查，我会同时处理几路调研，中间也可以先回答时间这类即时问题，最后再汇总给你。</p>
+    </header>
+
+    <section class="card">
+      <textarea id="q" placeholder="例如：请分别调研海康威视和萤石网络，同时告诉我现在几点，最后汇总。">请分别调研海康威视和萤石网络，同时告诉我现在几点，最后汇总。</textarea>
+      <div class="row">
+        <button class="chip" type="button" data-q="请分别调研海康威视和萤石网络，同时告诉我现在几点，最后汇总。">两家公司分头调研</button>
+        <button class="chip" type="button" data-q="现在几点了？">现在几点</button>
+        <button class="chip" type="button" data-q="萤石网络2024年营业收入是多少？">查萤石营收</button>
+        <button class="primary" id="go" type="button">提问</button>
+      </div>
+      <div class="status" id="status"></div>
+    </section>
+
+    <section class="card" id="out" hidden>
+      <div class="answer" id="answer"></div>
+      <div class="jobs" id="jobs"></div>
+      <details>
+        <summary>查看本次处理过程</summary>
+        <pre id="trace"></pre>
+      </details>
+    </section>
+  </div>
+  <script>
+    const q = document.getElementById("q");
+    const go = document.getElementById("go");
+    const status = document.getElementById("status");
+    const out = document.getElementById("out");
+    const answer = document.getElementById("answer");
+    const jobs = document.getElementById("jobs");
+    const trace = document.getElementById("trace");
+
+    document.querySelectorAll(".chip").forEach((el) => {
+      el.addEventListener("click", () => { q.value = el.dataset.q; });
+    });
+
+    async function ask() {
+      const query = q.value.trim();
+      if (!query) { status.textContent = "请先输入问题。"; return; }
+      go.disabled = true;
+      status.textContent = "正在处理…";
+      out.hidden = true;
+      try {
+        const res = await fetch("/api/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query, mode: "scripted" }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || "请求失败");
+        answer.textContent = data.final || "没有得到回答。";
+        jobs.innerHTML = "";
+        (data.jobs || []).forEach((job) => {
+          const div = document.createElement("div");
+          div.className = "job";
+          div.textContent = `${job.title} · ${job.status} · ${job.elapsed_ms} ms`;
+          jobs.appendChild(div);
+        });
+        trace.textContent = JSON.stringify(data.events || [], null, 2);
+        out.hidden = false;
+        status.textContent = "已完成。";
+      } catch (err) {
+        status.textContent = err.message || String(err);
+      } finally {
+        go.disabled = false;
+      }
+    }
+    go.addEventListener("click", ask);
+  </script>
+</body>
+</html>
