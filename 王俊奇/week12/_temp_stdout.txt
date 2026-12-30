@@ -1,0 +1,1598 @@
+<div class="doc" title="Function Call">
+  <div class="meta">来源：skills.pptx ｜ 由 pptx_to_md 自动整理</div>
+  <!-- 第 1 页 -->
+  <div class="slide" n="1" title="Function Call">
+    <div class="shape" id="2" name="Shape 0"></div>
+    <div class="shape" id="3" name="Shape 1"></div>
+    <div class="shape" id="4" name="Shape 2"></div>
+    <div class="shape" id="5" name="Shape 3"></div>
+    <div class="shape" id="6" name="Shape 4"></div>
+    <div class="shape" id="7" name="Shape 5"></div>
+    <div class="text" id="8" name="Text 6">
+      <div class="line">Function Call</div>
+    </div>
+    <div class="shape" id="9" name="Shape 7"></div>
+    <div class="text" id="10" name="Text 8">
+      <div class="line">MCP</div>
+    </div>
+    <div class="shape" id="11" name="Shape 9"></div>
+    <div class="text" id="12" name="Text 10">
+      <div class="line">RAG</div>
+    </div>
+    <div class="shape" id="13" name="Shape 11"></div>
+    <div class="text" id="14" name="Text 12">
+      <div class="line">Skills</div>
+    </div>
+    <div class="text" id="15" name="Text 13">
+      <div class="line">Skills</div>
+    </div>
+    <div class="text" id="16" name="Text 14">
+      <div class="line">重新定义 LLM 智能体的开发方式</div>
+    </div>
+    <div class="shape" id="17" name="Shape 15"></div>
+    <div class="text" id="18" name="Text 16">
+      <div class="line">新范式  ·  渐进式披露  ·  模块化认知</div>
+    </div>
+    <div class="text" id="19" name="Text 17">
+      <div class="line">LLM Agent 开发范式</div>
+    </div>
+    <div class="text" id="20" name="TextBox 19">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 2 页 -->
+  <div class="slide" n="2" title="Part 2  ·  概念辨析">
+    <div class="text" id="2" name="Text 0">
+      <div class="line">Part 2  ·  概念辨析</div>
+    </div>
+    <div class="text" id="3" name="Text 1">
+      <div class="line">非互斥关系 —— Skills 如何整合三者</div>
+    </div>
+    <div class="shape" id="4" name="Shape 2"></div>
+    <div class="shape" id="5" name="Shape 3"></div>
+    <div class="text" id="6" name="Text 4">
+      <div class="line">Function Call</div>
+    </div>
+    <div class="text" id="7" name="Text 5">
+      <div class="line">是 Skill 内部的执行原语，Skill 按需发起调用</div>
+    </div>
+    <div class="shape" id="8" name="Shape 6"></div>
+    <div class="text" id="9" name="Text 7">
+      <div class="line">MCP</div>
+    </div>
+    <div class="text" id="10" name="Text 8">
+      <div class="line">提供标准工具发现与调用协议，Skill 透明使用</div>
+    </div>
+    <div class="shape" id="11" name="Shape 9"></div>
+    <div class="text" id="12" name="Text 10">
+      <div class="line">RAG</div>
+    </div>
+    <div class="text" id="13" name="Text 11">
+      <div class="line">作为知识获取步骤内嵌于 Skill 流程中</div>
+    </div>
+    <div class="shape" id="14" name="Shape 12"></div>
+    <div class="text" id="15" name="Text 13">
+      <div class="line">Skills</div>
+    </div>
+    <div class="text" id="16" name="Text 14">
+      <div class="line">在三者之上提供统一的行为语义和 context 控制</div>
+    </div>
+    <div class="shape" id="17" name="Shape 15"></div>
+    <div class="shape" id="18" name="Shape 16"></div>
+    <div class="text" id="19" name="Text 17">
+      <div class="line">Skills</div>
+    </div>
+    <div class="text" id="20" name="Text 18">
+      <div class="line">模块化认知</div>
+    </div>
+    <div class="shape" id="21" name="Shape 19"></div>
+    <div class="text" id="22" name="Text 20">
+      <div class="line">Function</div>
+      <div class="line">Call</div>
+    </div>
+    <div class="shape" id="23" name="Shape 21"></div>
+    <div class="text" id="24" name="Text 22">
+      <div class="line">MCP</div>
+    </div>
+    <div class="shape" id="25" name="Shape 23"></div>
+    <div class="text" id="26" name="Text 24">
+      <div class="line">RAG</div>
+    </div>
+    <div class="shape" id="27" name="Shape 25"></div>
+    <div class="shape" id="28" name="Shape 26"></div>
+    <div class="shape" id="29" name="Shape 27"></div>
+    <div class="shape" id="30" name="Shape 28"></div>
+    <div class="text" id="31" name="Text 29">
+      <div class="line">四者不互斥：Skills 是上层调度者，Function Call、MCP、RAG 是其可选执行模块</div>
+    </div>
+    <div class="text" id="32" name="TextBox 31">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 3 页 -->
+  <div class="slide" n="3" title="03">
+    <div class="shape" id="2" name="Shape 0"></div>
+    <div class="shape" id="3" name="Shape 1"></div>
+    <div class="text" id="4" name="Text 2">
+      <div class="line">03</div>
+    </div>
+    <div class="text" id="5" name="Text 3">
+      <div class="line">渐进式披露</div>
+    </div>
+    <div class="shape" id="6" name="Shape 4"></div>
+    <div class="text" id="7" name="Text 5">
+      <div class="line">Context 节省 · 生命周期 · 收益分析</div>
+    </div>
+    <div class="text" id="8" name="TextBox 7">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 4 页 -->
+  <div class="slide" n="4" title="Part 3  ·  渐进式披露">
+    <div class="text" id="2" name="Text 0">
+      <div class="line">Part 3  ·  渐进式披露</div>
+    </div>
+    <div class="text" id="3" name="Text 1">
+      <div class="line">为什么 Prompt 越来越长是个问题？</div>
+    </div>
+    <div class="shape" id="4" name="Shape 2"></div>
+    <div class="text" id="5" name="Text 3">
+      <div class="line">实际 Agent 中的 Context 构成</div>
+    </div>
+    <div class="text" id="8" name="Text 6">
+      <div class="line">~15%  用户指令</div>
+    </div>
+    <div class="text" id="9" name="Text 7">
+      <div class="line">真正的任务描述</div>
+    </div>
+    <div class="text" id="12" name="Text 10">
+      <div class="line">~20%  对话历史</div>
+    </div>
+    <div class="text" id="13" name="Text 11">
+      <div class="line">上下文连续性</div>
+    </div>
+    <div class="text" id="16" name="Text 14">
+      <div class="line">~35%  工具定义</div>
+    </div>
+    <div class="text" id="17" name="Text 15">
+      <div class="line">所有 schema 描述</div>
+    </div>
+    <div class="text" id="20" name="Text 18">
+      <div class="line">~30%  系统 Prompt</div>
+    </div>
+    <div class="text" id="21" name="Text 19">
+      <div class="line">规则与约束说明</div>
+    </div>
+    <div class="shape" id="22" name="Shape 20"></div>
+    <div class="text" id="23" name="Text 21">
+      <div class="line">代价</div>
+    </div>
+    <div class="shape" id="24" name="Shape 22"></div>
+    <div class="text" id="25" name="Text 23">
+      <div class="line">65%+</div>
+    </div>
+    <div class="text" id="26" name="Text 24">
+      <div class="line">context 被非任务内容占用</div>
+    </div>
+    <div class="shape" id="27" name="Shape 25"></div>
+    <div class="text" id="28" name="Text 26">
+      <div class="line">2-3x</div>
+    </div>
+    <div class="text" id="29" name="Text 27">
+      <div class="line">请求成本随工具增加倍增</div>
+    </div>
+    <div class="shape" id="30" name="Shape 28"></div>
+    <div class="text" id="31" name="Text 29">
+      <div class="line">-40%</div>
+    </div>
+    <div class="text" id="32" name="Text 30">
+      <div class="line">有效推理深度显著下降</div>
+    </div>
+    <div class="shape" id="33" name="Shape 31"></div>
+    <div class="text" id="34" name="Text 32">
+      <div class="line">核心问题：所有能力定义一次性加载，大量 token 浪费在「当前用不到的」工具上</div>
+    </div>
+    <div class="text" id="35" name="TextBox 34">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 5 页 -->
+  <div class="slide" n="5" title="Part 3  ·  渐进式披露">
+    <div class="text" id="2" name="Text 0">
+      <div class="line">Part 3  ·  渐进式披露</div>
+    </div>
+    <div class="text" id="3" name="Text 1">
+      <div class="line">渐进式披露（Progressive Disclosure）</div>
+    </div>
+    <div class="shape" id="4" name="Shape 2"></div>
+    <div class="text" id="5" name="Text 3">
+      <div class="line">核心思想</div>
+    </div>
+    <div class="shape" id="6" name="Shape 4"></div>
+    <div class="text" id="7" name="Text 5">
+      <div class="line">常驻层（Always Loaded）</div>
+    </div>
+    <div class="shape" id="8" name="Shape 6"></div>
+    <div class="text" id="9" name="Text 7">
+      <div class="line">MEMORY.md 索引</div>
+      <div class="line">每条 Skill 仅一行摘要</div>
+      <div class="line">占用 &lt; 200 tokens</div>
+    </div>
+    <div class="shape" id="10" name="Shape 8"></div>
+    <div class="shape" id="11" name="Shape 9"></div>
+    <div class="text" id="12" name="Text 10">
+      <div class="line">触发层（On Demand）</div>
+    </div>
+    <div class="shape" id="13" name="Shape 11"></div>
+    <div class="text" id="14" name="Text 12">
+      <div class="line">匹配到触发条件后</div>
+      <div class="line">加载完整 Skill 定义</div>
+      <div class="line">约 500-2000 tokens</div>
+    </div>
+    <div class="shape" id="15" name="Shape 13"></div>
+    <div class="shape" id="16" name="Shape 14"></div>
+    <div class="text" id="17" name="Text 15">
+      <div class="line">执行层（In Context）</div>
+    </div>
+    <div class="shape" id="18" name="Shape 16"></div>
+    <div class="text" id="19" name="Text 17">
+      <div class="line">Skill 执行期间完整驻留</div>
+      <div class="line">可访问工具、知识、约束</div>
+      <div class="line">任务完成后可释放</div>
+    </div>
+    <div class="text" id="20" name="Text 18">
+      <div class="line">MEMORY.md 索引（常驻）示意</div>
+    </div>
+    <div class="shape" id="21" name="Shape 19"></div>
+    <div class="text" id="22" name="Text 20">
+      <div class="line">- [pptx](pptx.md) — PPT 生成与编辑</div>
+      <div class="line">- [feishu](feishu.md) — 飞书文档操作</div>
+      <div class="line">- [code-review](review.md) — 代码审查</div>
+      <div class="line">- [security-audit](security.md) — 安全审计</div>
+    </div>
+    <div class="text" id="23" name="Text 21">
+      <div class="line">pptx.md（触发后加载）示意</div>
+    </div>
+    <div class="shape" id="24" name="Shape 22"></div>
+    <div class="text" id="25" name="Text 23">
+      <div class="line">---</div>
+      <div class="line">name: pptx</div>
+      <div class="line">trigger: .pptx | slides | deck</div>
+      <div class="line">---</div>
+      <div class="line">## Reading: python -m markitdown</div>
+      <div class="line">## Creating: pptxgenjs</div>
+      <div class="line">## QA: pdftoppm → inspect</div>
+      <div class="line">...（约 800 tokens）</div>
+    </div>
+    <div class="text" id="26" name="TextBox 25">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 6 页 -->
+  <div class="slide" n="6" title="Part 3  ·  渐进式披露">
+    <div class="text" id="2" name="Text 0">
+      <div class="line">Part 3  ·  渐进式披露</div>
+    </div>
+    <div class="text" id="3" name="Text 1">
+      <div class="line">Skill 的加载生命周期</div>
+    </div>
+    <div class="shape" id="4" name="Shape 2"></div>
+    <div class="shape" id="5" name="Shape 3"></div>
+    <div class="text" id="6" name="Text 4">
+      <div class="line">01</div>
+      <div class="line">用户发消息</div>
+    </div>
+    <div class="shape" id="7" name="Shape 5"></div>
+    <div class="shape" id="8" name="Shape 6"></div>
+    <div class="text" id="9" name="Text 7">
+      <div class="line">02</div>
+      <div class="line">触发条件匹配</div>
+    </div>
+    <div class="shape" id="10" name="Shape 8"></div>
+    <div class="shape" id="11" name="Shape 9"></div>
+    <div class="text" id="12" name="Text 10">
+      <div class="line">03</div>
+      <div class="line">加载 Skill 定义</div>
+    </div>
+    <div class="shape" id="13" name="Shape 11"></div>
+    <div class="shape" id="14" name="Shape 12"></div>
+    <div class="text" id="15" name="Text 13">
+      <div class="line">04</div>
+      <div class="line">执行 Skill 流程</div>
+    </div>
+    <div class="shape" id="16" name="Shape 14"></div>
+    <div class="shape" id="17" name="Shape 15"></div>
+    <div class="text" id="18" name="Text 16">
+      <div class="line">05</div>
+      <div class="line">任务完成/释放</div>
+    </div>
+    <div class="text" id="19" name="Text 17">
+      <div class="line">Context 占用变化：</div>
+    </div>
+    <div class="shape" id="20" name="Shape 18"></div>
+    <div class="text" id="21" name="Text 19">
+      <div class="line">MEMORY.md</div>
+      <div class="line">(索引)</div>
+    </div>
+    <div class="shape" id="22" name="Shape 20"></div>
+    <div class="text" id="23" name="Text 21">
+      <div class="line">触发检测</div>
+      <div class="line">(+0)</div>
+    </div>
+    <div class="shape" id="24" name="Shape 22"></div>
+    <div class="text" id="25" name="Text 23">
+      <div class="line">+Skill定义</div>
+      <div class="line">(+800t)</div>
+    </div>
+    <div class="shape" id="26" name="Shape 24"></div>
+    <div class="text" id="27" name="Text 25">
+      <div class="line">执行中</div>
+      <div class="line">(完整驻留)</div>
+    </div>
+    <div class="shape" id="28" name="Shape 26"></div>
+    <div class="text" id="29" name="Text 27">
+      <div class="line">释放后</div>
+      <div class="line">(恢复索引)</div>
+    </div>
+    <div class="text" id="30" name="Text 28">
+      <div class="line">渐进式披露的收益</div>
+    </div>
+    <div class="shape" id="31" name="Shape 29"></div>
+    <div class="text" id="32" name="Text 30">
+      <div class="line">更低成本</div>
+    </div>
+    <div class="text" id="33" name="Text 31">
+      <div class="line">节省 30-50% token 消耗</div>
+    </div>
+    <div class="shape" id="34" name="Shape 32"></div>
+    <div class="text" id="35" name="Text 33">
+      <div class="line">更长推理</div>
+    </div>
+    <div class="text" id="36" name="Text 34">
+      <div class="line">context 专注于真正的推理链</div>
+    </div>
+    <div class="shape" id="37" name="Shape 35"></div>
+    <div class="text" id="38" name="Text 36">
+      <div class="line">更清晰</div>
+    </div>
+    <div class="text" id="39" name="Text 37">
+      <div class="line">只加载相关 Skill，减少干扰</div>
+    </div>
+    <div class="text" id="40" name="TextBox 39">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 7 页 -->
+  <div class="slide" n="7" title="Part 3  ·  渐进式披露">
+    <div class="text" id="2" name="Text 0">
+      <div class="line">Part 3  ·  渐进式披露</div>
+    </div>
+    <div class="text" id="3" name="Text 1">
+      <div class="line">Context 节省量化对比</div>
+    </div>
+    <div class="shape" id="4" name="Shape 2"></div>
+    <div class="text" id="5" name="Text 3">
+      <div class="line">方案对比（以 20 个 Skills 场景为例）</div>
+    </div>
+    <div class="shape" id="6" name="Shape 4"></div>
+    <div class="text" id="7" name="Text 5">
+      <div class="line">方案</div>
+    </div>
+    <div class="shape" id="8" name="Shape 6"></div>
+    <div class="text" id="9" name="Text 7">
+      <div class="line">初始加载</div>
+    </div>
+    <div class="shape" id="10" name="Shape 8"></div>
+    <div class="text" id="11" name="Text 9">
+      <div class="line">单次请求</div>
+    </div>
+    <div class="shape" id="12" name="Shape 10"></div>
+    <div class="text" id="13" name="Text 11">
+      <div class="line">有效推理空间</div>
+    </div>
+    <div class="shape" id="14" name="Shape 12"></div>
+    <div class="text" id="15" name="Text 13">
+      <div class="line">全量加载</div>
+    </div>
+    <div class="shape" id="16" name="Shape 14"></div>
+    <div class="text" id="17" name="Text 15">
+      <div class="line">~12,000 tokens</div>
+    </div>
+    <div class="shape" id="18" name="Shape 16"></div>
+    <div class="text" id="19" name="Text 17">
+      <div class="line">~12,000 tokens</div>
+    </div>
+    <div class="shape" id="20" name="Shape 18"></div>
+    <div class="text" id="21" name="Text 19">
+      <div class="line">很少</div>
+    </div>
+    <div class="shape" id="22" name="Shape 20"></div>
+    <div class="text" id="23" name="Text 21">
+      <div class="line">渐进式披露</div>
+    </div>
+    <div class="shape" id="24" name="Shape 22"></div>
+    <div class="text" id="25" name="Text 23">
+      <div class="line">~200 tokens</div>
+    </div>
+    <div class="shape" id="26" name="Shape 24"></div>
+    <div class="text" id="27" name="Text 25">
+      <div class="line">200 + 800 = 1,000</div>
+    </div>
+    <div class="shape" id="28" name="Shape 26"></div>
+    <div class="text" id="29" name="Text 27">
+      <div class="line">充足</div>
+    </div>
+    <div class="shape" id="30" name="Shape 28"></div>
+    <div class="text" id="31" name="Text 29">
+      <div class="line">节省量</div>
+    </div>
+    <div class="shape" id="32" name="Shape 30"></div>
+    <div class="text" id="33" name="Text 31">
+      <div class="line">-11,800 tokens</div>
+    </div>
+    <div class="shape" id="34" name="Shape 32"></div>
+    <div class="text" id="35" name="Text 33">
+      <div class="line">-11,000 tokens</div>
+    </div>
+    <div class="shape" id="36" name="Shape 34"></div>
+    <div class="text" id="37" name="Text 35">
+      <div class="line">+10x 空间</div>
+    </div>
+    <div class="text" id="38" name="Text 36">
+      <div class="line">带来的三大收益</div>
+    </div>
+    <div class="shape" id="39" name="Shape 37"></div>
+    <div class="shape" id="40" name="Shape 38"></div>
+    <div class="text" id="41" name="Text 39">
+      <div class="line">成本</div>
+    </div>
+    <div class="text" id="42" name="Text 40">
+      <div class="line">节省 60-90%</div>
+    </div>
+    <div class="text" id="43" name="Text 41">
+      <div class="line">token 消耗（取决于 Skill 数量）</div>
+    </div>
+    <div class="shape" id="44" name="Shape 42"></div>
+    <div class="shape" id="45" name="Shape 43"></div>
+    <div class="text" id="46" name="Text 44">
+      <div class="line">质量</div>
+    </div>
+    <div class="text" id="47" name="Text 45">
+      <div class="line">推理更深</div>
+    </div>
+    <div class="text" id="48" name="Text 46">
+      <div class="line">模型注意力集中于真正相关的内容</div>
+    </div>
+    <div class="shape" id="49" name="Shape 47"></div>
+    <div class="shape" id="50" name="Shape 48"></div>
+    <div class="text" id="51" name="Text 49">
+      <div class="line">响应速</div>
+    </div>
+    <div class="text" id="52" name="Text 50">
+      <div class="line">更低延迟</div>
+    </div>
+    <div class="text" id="53" name="Text 51">
+      <div class="line">更短的 prompt 处理时间更快</div>
+    </div>
+    <div class="text" id="54" name="TextBox 53">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 8 页 -->
+  <div class="slide" n="8" title="Part 3  ·  渐进式披露">
+    <div class="text" id="2" name="Text 0">
+      <div class="line">Part 3  ·  渐进式披露</div>
+    </div>
+    <div class="text" id="3" name="Text 1">
+      <div class="line">渐进式披露与其他 Context 管理策略的比较</div>
+    </div>
+    <div class="shape" id="4" name="Shape 2"></div>
+    <div class="shape" id="5" name="Shape 3"></div>
+    <div class="text" id="6" name="Text 4">
+      <div class="line">全量加载</div>
+    </div>
+    <div class="shape" id="7" name="Shape 5"></div>
+    <div class="text" id="8" name="Text 6">
+      <div class="line">优势</div>
+    </div>
+    <div class="shape" id="9" name="Shape 7"></div>
+    <div class="text" id="10" name="Text 8">
+      <div class="line">实现简单，无需调度逻辑</div>
+    </div>
+    <div class="shape" id="11" name="Shape 9"></div>
+    <div class="text" id="12" name="Text 10">
+      <div class="line">不足</div>
+    </div>
+    <div class="shape" id="13" name="Shape 11"></div>
+    <div class="text" id="14" name="Text 12">
+      <div class="line">Token 浪费严重，干扰推理，随工具增加线性膨胀</div>
+    </div>
+    <div class="shape" id="15" name="Shape 13"></div>
+    <div class="text" id="16" name="Text 14">
+      <div class="line">适用</div>
+    </div>
+    <div class="shape" id="17" name="Shape 15"></div>
+    <div class="text" id="18" name="Text 16">
+      <div class="line">小规模（&lt; 5 工具）场景</div>
+    </div>
+    <div class="shape" id="19" name="Shape 17"></div>
+    <div class="text" id="20" name="Text 18">
+      <div class="line">工具过滤</div>
+    </div>
+    <div class="shape" id="21" name="Shape 19"></div>
+    <div class="text" id="22" name="Text 20">
+      <div class="line">优势</div>
+    </div>
+    <div class="shape" id="23" name="Shape 21"></div>
+    <div class="text" id="24" name="Text 22">
+      <div class="line">按关键词过滤部分工具</div>
+    </div>
+    <div class="shape" id="25" name="Shape 23"></div>
+    <div class="text" id="26" name="Text 24">
+      <div class="line">不足</div>
+    </div>
+    <div class="shape" id="27" name="Shape 25"></div>
+    <div class="text" id="28" name="Text 26">
+      <div class="line">过滤逻辑本身易误判，不适合语义相近工具</div>
+    </div>
+    <div class="shape" id="29" name="Shape 27"></div>
+    <div class="text" id="30" name="Text 28">
+      <div class="line">适用</div>
+    </div>
+    <div class="shape" id="31" name="Shape 29"></div>
+    <div class="text" id="32" name="Text 30">
+      <div class="line">工具差异明显的场景</div>
+    </div>
+    <div class="shape" id="33" name="Shape 31"></div>
+    <div class="text" id="34" name="Text 32">
+      <div class="line">渐进式披露</div>
+    </div>
+    <div class="shape" id="35" name="Shape 33"></div>
+    <div class="text" id="36" name="Text 34">
+      <div class="line">优势</div>
+    </div>
+    <div class="shape" id="37" name="Shape 35"></div>
+    <div class="text" id="38" name="Text 36">
+      <div class="line">索引常驻 &lt; 200 token，按需精准加载，高度可控</div>
+    </div>
+    <div class="shape" id="39" name="Shape 37"></div>
+    <div class="text" id="40" name="Text 38">
+      <div class="line">不足</div>
+    </div>
+    <div class="shape" id="41" name="Shape 39"></div>
+    <div class="text" id="42" name="Text 40">
+      <div class="line">需设计触发条件，Skill 拆分需一定工程投入</div>
+    </div>
+    <div class="shape" id="43" name="Shape 41"></div>
+    <div class="text" id="44" name="Text 42">
+      <div class="line">适用</div>
+    </div>
+    <div class="shape" id="45" name="Shape 43"></div>
+    <div class="text" id="46" name="Text 44">
+      <div class="line">中大规模 Agent，Skills 化项目</div>
+    </div>
+    <div class="shape" id="47" name="Shape 45"></div>
+    <div class="text" id="48" name="Text 46">
+      <div class="line">动态检索</div>
+    </div>
+    <div class="shape" id="49" name="Shape 47"></div>
+    <div class="text" id="50" name="Text 48">
+      <div class="line">优势</div>
+    </div>
+    <div class="shape" id="51" name="Shape 49"></div>
+    <div class="text" id="52" name="Text 50">
+      <div class="line">完全动态，大规模知识库场景有优势</div>
+    </div>
+    <div class="shape" id="53" name="Shape 51"></div>
+    <div class="text" id="54" name="Text 52">
+      <div class="line">不足</div>
+    </div>
+    <div class="shape" id="55" name="Shape 53"></div>
+    <div class="text" id="56" name="Text 54">
+      <div class="line">检索延迟，精度不稳定，结构化行为描述不适合嵌入</div>
+    </div>
+    <div class="shape" id="57" name="Shape 55"></div>
+    <div class="text" id="58" name="Text 56">
+      <div class="line">适用</div>
+    </div>
+    <div class="shape" id="59" name="Shape 57"></div>
+    <div class="text" id="60" name="Text 58">
+      <div class="line">知识密集型场景（与 Skills 互补）</div>
+    </div>
+    <div class="text" id="61" name="TextBox 60">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 9 页 -->
+  <div class="slide" n="9" title="04">
+    <div class="shape" id="2" name="Shape 0"></div>
+    <div class="shape" id="3" name="Shape 1"></div>
+    <div class="text" id="4" name="Text 2">
+      <div class="line">04</div>
+    </div>
+    <div class="text" id="5" name="Text 3">
+      <div class="line">Skill 的形态多样性</div>
+    </div>
+    <div class="shape" id="6" name="Shape 4"></div>
+    <div class="text" id="7" name="Text 5">
+      <div class="line">纯代码 · 工作流 · 知识复合 · 元技能</div>
+    </div>
+    <div class="text" id="8" name="TextBox 7">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 10 页 -->
+  <div class="slide" n="10" title="Part 4  ·  形态多样性">
+    <div class="text" id="2" name="Text 0">
+      <div class="line">Part 4  ·  形态多样性</div>
+    </div>
+    <div class="text" id="3" name="Text 1">
+      <div class="line">Skill 的四种形态</div>
+    </div>
+    <div class="shape" id="4" name="Shape 2"></div>
+    <div class="shape" id="5" name="Shape 3"></div>
+    <div class="text" id="6" name="Text 4">
+      <div class="line">01</div>
+    </div>
+    <div class="text" id="7" name="Text 5">
+      <div class="line">纯代码工具</div>
+    </div>
+    <div class="shape" id="8" name="Shape 6"></div>
+    <div class="text" id="9" name="Text 7">
+      <div class="line">封装 Python/Shell 脚本，提供调用接口。Skill 本质是一个可执行的工具包装，包含输入验证、错误处理和标准输出格式。</div>
+    </div>
+    <div class="shape" id="10" name="Shape 8"></div>
+    <div class="text" id="11" name="Text 9">
+      <div class="line">典型场景</div>
+    </div>
+    <div class="text" id="12" name="Text 10">
+      <div class="line">文件格式转换、数据清洗、API 封装</div>
+    </div>
+    <div class="shape" id="13" name="Shape 11"></div>
+    <div class="text" id="14" name="Text 12">
+      <div class="line">02</div>
+    </div>
+    <div class="text" id="15" name="Text 13">
+      <div class="line">工作流编排</div>
+    </div>
+    <div class="shape" id="16" name="Shape 14"></div>
+    <div class="text" id="17" name="Text 15">
+      <div class="line">将多个步骤、条件分支和循环逻辑组合成一个可命名的流程。不含代码，纯粹是对 Agent 行为序列的描述和约束。</div>
+    </div>
+    <div class="shape" id="18" name="Shape 16"></div>
+    <div class="text" id="19" name="Text 17">
+      <div class="line">典型场景</div>
+    </div>
+    <div class="text" id="20" name="Text 18">
+      <div class="line">代码审查流程、文档生成流程</div>
+    </div>
+    <div class="shape" id="21" name="Shape 19"></div>
+    <div class="text" id="22" name="Text 20">
+      <div class="line">03</div>
+    </div>
+    <div class="text" id="23" name="Text 21">
+      <div class="line">知识复合型</div>
+    </div>
+    <div class="shape" id="24" name="Shape 22"></div>
+    <div class="text" id="25" name="Text 23">
+      <div class="line">领域知识 + 操作流程融为一体。Skill 内嵌专业判断规则，使 Agent 在执行时无需外部知识库即可做出准确决策。</div>
+    </div>
+    <div class="shape" id="26" name="Shape 24"></div>
+    <div class="text" id="27" name="Text 25">
+      <div class="line">典型场景</div>
+    </div>
+    <div class="text" id="28" name="Text 26">
+      <div class="line">安全审计、医疗问诊、法律合规检查</div>
+    </div>
+    <div class="shape" id="29" name="Shape 27"></div>
+    <div class="text" id="30" name="Text 28">
+      <div class="line">04</div>
+    </div>
+    <div class="text" id="31" name="Text 29">
+      <div class="line">元技能</div>
+    </div>
+    <div class="shape" id="32" name="Shape 30"></div>
+    <div class="text" id="33" name="Text 31">
+      <div class="line">管理和调度其他 Skill 的上层 Skill。负责识别任务需要哪些子 Skill、编排执行顺序、汇总结果，是多 Agent 架构的核心。</div>
+    </div>
+    <div class="shape" id="34" name="Shape 32"></div>
+    <div class="text" id="35" name="Text 33">
+      <div class="line">典型场景</div>
+    </div>
+    <div class="text" id="36" name="Text 34">
+      <div class="line">项目经理 Skill、多 Agent 协调器</div>
+    </div>
+    <div class="text" id="37" name="Text 35">
+      <div class="line">形态之间不互斥，一个 Skill 可同时具备工作流 + 知识复合的特征</div>
+    </div>
+    <div class="text" id="38" name="TextBox 37">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 11 页 -->
+  <div class="slide" n="11" title="Part 4  ·  形态多样性">
+    <div class="text" id="2" name="Text 0">
+      <div class="line">Part 4  ·  形态多样性</div>
+    </div>
+    <div class="text" id="3" name="Text 1">
+      <div class="line">一个完整 Skill 的结构剖析</div>
+    </div>
+    <div class="shape" id="4" name="Shape 2"></div>
+    <div class="text" id="5" name="Text 3">
+      <div class="line">结构说明</div>
+    </div>
+    <div class="shape" id="6" name="Shape 4"></div>
+    <div class="text" id="7" name="Text 5">
+      <div class="line">Frontmatter</div>
+    </div>
+    <div class="text" id="8" name="Text 6">
+      <div class="line">元数据：名称、描述、触发词、版本。供 MEMORY.md 索引引用，也是渐进式加载的触发依据。</div>
+    </div>
+    <div class="shape" id="9" name="Shape 7"></div>
+    <div class="text" id="10" name="Text 8">
+      <div class="line">指令主体</div>
+    </div>
+    <div class="text" id="11" name="Text 9">
+      <div class="line">完整的操作流程描述：步骤序列、条件分支、工具调用规范、输出格式要求。</div>
+    </div>
+    <div class="shape" id="12" name="Shape 10"></div>
+    <div class="text" id="13" name="Text 11">
+      <div class="line">内嵌知识</div>
+    </div>
+    <div class="text" id="14" name="Text 12">
+      <div class="line">领域规则、判断标准、常见模式。执行时随 Skill 加载，无需额外 RAG 检索。</div>
+    </div>
+    <div class="shape" id="15" name="Shape 13"></div>
+    <div class="text" id="16" name="Text 14">
+      <div class="line">QA 钩子</div>
+    </div>
+    <div class="text" id="17" name="Text 15">
+      <div class="line">自检清单：每步完成后需要验证的条件。保证 Skill 执行质量的内置机制。</div>
+    </div>
+    <div class="shape" id="18" name="Shape 16"></div>
+    <div class="text" id="19" name="Text 17">
+      <div class="line">示例：feishu Skill 结构</div>
+    </div>
+    <div class="shape" id="20" name="Shape 18"></div>
+    <div class="text" id="21" name="Text 19">
+      <div class="line">---</div>
+      <div class="line">name: feishu</div>
+      <div class="line">description: 飞书文档/表格操作</div>
+      <div class="line">trigger: feishu | 飞书 | wiki</div>
+      <div class="line">---</div>
+      <div class="line">## 操作规范</div>
+      <div class="line">- 读取: doc_read(doc_id)</div>
+      <div class="line">- 写入: doc_append(markdown)</div>
+      <div class="line">- 搜索: search_docs(query)</div>
+      <div class="line">## 内嵌知识</div>
+      <div class="line">- wiki URL 格式: /wiki/TOKEN</div>
+      <div class="line">- 禁止直接 WebFetch 飞书链接</div>
+      <div class="line">## 自检</div>
+      <div class="line">- [ ] token 有效性确认</div>
+      <div class="line">- [ ] 写入后读回验证</div>
+    </div>
+    <div class="shape" id="22" name="Shape 20"></div>
+    <div class="text" id="23" name="Text 21">
+      <div class="line">结构化的 Skill 定义让 Agent 行为可预期、可测试、可版本管理</div>
+    </div>
+    <div class="text" id="24" name="TextBox 23">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 12 页 -->
+  <div class="slide" n="12" title="01">
+    <div class="shape" id="2" name="Shape 0"></div>
+    <div class="shape" id="3" name="Shape 1"></div>
+    <div class="text" id="4" name="Text 2">
+      <div class="line">01</div>
+    </div>
+    <div class="text" id="5" name="Text 3">
+      <div class="line">背景与演进</div>
+    </div>
+    <div class="shape" id="6" name="Shape 4"></div>
+    <div class="text" id="7" name="Text 5">
+      <div class="line">工具时代 · 协议时代 · 范式时代</div>
+    </div>
+    <div class="text" id="8" name="TextBox 7">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 13 页 -->
+  <div class="slide" n="13" title="Part 4  ·  形态多样性">
+    <div class="text" id="2" name="Text 0">
+      <div class="line">Part 4  ·  形态多样性</div>
+    </div>
+    <div class="text" id="3" name="Text 1">
+      <div class="line">代码工具型 vs 工作流编排型</div>
+    </div>
+    <div class="shape" id="4" name="Shape 2"></div>
+    <div class="shape" id="5" name="Shape 3"></div>
+    <div class="text" id="6" name="Text 4">
+      <div class="line">代码工具型 Skill</div>
+    </div>
+    <div class="shape" id="7" name="Shape 5"></div>
+    <div class="text" id="8" name="Text 6">
+      <div class="line"># pptx_skill.py</div>
+      <div class="line">def render_slide(config: dict) -&gt; Path:</div>
+      <div class="line">"""Convert JS config to PPTX."""</div>
+      <div class="line">js = json_to_js(config)</div>
+      <div class="line">result = subprocess.run(</div>
+      <div class="line">["node", js_path],</div>
+      <div class="line">capture_output=True</div>
+      <div class="line">)</div>
+      <div class="line">return Path(result.stdout.strip())</div>
+      <div class="line">def qa_check(pptx_path: Path) -&gt; list:</div>
+      <div class="line">"""Run visual QA on slides."""</div>
+      <div class="line">pdf = convert_to_pdf(pptx_path)</div>
+      <div class="line">imgs = pdf_to_images(pdf)</div>
+      <div class="line">return inspect_images(imgs)</div>
+    </div>
+    <div class="text" id="9" name="Text 7">
+      <div class="line">特征：有明确输入输出，可单独测试，易集成到 CI/CD</div>
+    </div>
+    <div class="shape" id="10" name="Shape 8"></div>
+    <div class="shape" id="11" name="Shape 9"></div>
+    <div class="text" id="12" name="Text 10">
+      <div class="line">工作流编排型 Skill</div>
+    </div>
+    <div class="shape" id="13" name="Shape 11"></div>
+    <div class="text" id="14" name="Text 12">
+      <div class="line">---</div>
+      <div class="line">name: pr-review</div>
+      <div class="line">trigger: review PR | 代码审查</div>
+      <div class="line">---</div>
+      <div class="line">## 工作流</div>
+      <div class="line">1. 获取 diff: git diff main</div>
+      <div class="line">2. 分析变更范围 (影响范围)</div>
+      <div class="line">3. 检查项</div>
+      <div class="line">- 逻辑正确性</div>
+      <div class="line">- 安全漏洞</div>
+      <div class="line">- 性能影响</div>
+      <div class="line">4. 查阅相关文档 (RAG)</div>
+      <div class="line">5. 输出结构化报告</div>
+    </div>
+    <div class="text" id="15" name="Text 13">
+      <div class="line">特征：纯文本描述，无代码，灵活可修改，易于非工程师协作</div>
+    </div>
+    <div class="shape" id="16" name="Shape 14"></div>
+    <div class="text" id="17" name="Text 15">
+      <div class="line">选型依据：有明确计算逻辑 → 代码工具型；流程/判断为主 → 工作流型；两者结合 → 知识复合型</div>
+    </div>
+    <div class="text" id="18" name="TextBox 17">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 14 页 -->
+  <div class="slide" n="14" title="05">
+    <div class="shape" id="2" name="Shape 0"></div>
+    <div class="shape" id="3" name="Shape 1"></div>
+    <div class="text" id="4" name="Text 2">
+      <div class="line">05</div>
+    </div>
+    <div class="text" id="5" name="Text 3">
+      <div class="line">优秀 Skill 设计案例</div>
+    </div>
+    <div class="shape" id="6" name="Shape 4"></div>
+    <div class="text" id="7" name="Text 5">
+      <div class="line">五个新颖设计 · 覆盖不同形态与场景</div>
+    </div>
+    <div class="text" id="8" name="TextBox 7">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 15 页 -->
+  <div class="slide" n="15" title="Part 5  ·  设计案例">
+    <div class="text" id="2" name="Text 0">
+      <div class="line">Part 5  ·  设计案例</div>
+    </div>
+    <div class="text" id="3" name="Text 1">
+      <div class="line">优秀 Skill 的设计原则</div>
+    </div>
+    <div class="shape" id="4" name="Shape 2"></div>
+    <div class="text" id="5" name="Text 3">
+      <div class="line">共 5 条设计原则，每条对应一类常见误区</div>
+    </div>
+    <div class="shape" id="6" name="Shape 4"></div>
+    <div class="shape" id="7" name="Shape 5"></div>
+    <div class="text" id="8" name="Text 6">
+      <div class="line">1. 单一职责</div>
+    </div>
+    <div class="text" id="9" name="Text 7">
+      <div class="line">一个 Skill 做一件事，不要把代码审查和部署合并成一个 Skill。拆分后每个更易测试、更易复用。</div>
+    </div>
+    <div class="shape" id="10" name="Shape 8"></div>
+    <div class="shape" id="11" name="Shape 9"></div>
+    <div class="text" id="12" name="Text 10">
+      <div class="line">2. 触发词精准</div>
+    </div>
+    <div class="text" id="13" name="Text 11">
+      <div class="line">触发条件要足够窄，避免误触发。用具体动词（如 review PR）而非模糊词（如 help）。</div>
+    </div>
+    <div class="shape" id="14" name="Shape 12"></div>
+    <div class="shape" id="15" name="Shape 13"></div>
+    <div class="text" id="16" name="Text 14">
+      <div class="line">3. 上下文感知</div>
+    </div>
+    <div class="text" id="17" name="Text 15">
+      <div class="line">Skill 内应描述它需要哪些前置信息，并说明如何主动获取，而非假设用户已经提供。</div>
+    </div>
+    <div class="shape" id="18" name="Shape 16"></div>
+    <div class="shape" id="19" name="Shape 17"></div>
+    <div class="text" id="20" name="Text 18">
+      <div class="line">4. 输出契约</div>
+    </div>
+    <div class="text" id="21" name="Text 19">
+      <div class="line">明确定义输出格式：结构化 JSON、Markdown 报告或自然语言。下游 Skill 依赖可预期的输出。</div>
+    </div>
+    <div class="shape" id="22" name="Shape 20"></div>
+    <div class="shape" id="23" name="Shape 21"></div>
+    <div class="text" id="24" name="Text 22">
+      <div class="line">5. 自检机制</div>
+    </div>
+    <div class="text" id="25" name="Text 23">
+      <div class="line">内置 QA 步骤列表：执行完成后自我验证，减少对外部检查的依赖，提高 Skill 可靠性。</div>
+    </div>
+    <div class="shape" id="26" name="Shape 24"></div>
+    <div class="text" id="27" name="Text 25">
+      <div class="line">原则 1 是核心；原则 2-3 决定触发质量；原则 4-5 决定下游可用性</div>
+    </div>
+    <div class="text" id="28" name="TextBox 27">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 16 页 -->
+  <div class="slide" n="16" title="06">
+    <div class="shape" id="2" name="Shape 0"></div>
+    <div class="shape" id="3" name="Shape 1"></div>
+    <div class="text" id="4" name="Text 2">
+      <div class="line">06</div>
+    </div>
+    <div class="text" id="5" name="Text 3">
+      <div class="line">总结与展望</div>
+    </div>
+    <div class="shape" id="6" name="Shape 4"></div>
+    <div class="text" id="7" name="Text 5">
+      <div class="line">核心价值 · 挑战 · 未来方向</div>
+    </div>
+    <div class="text" id="8" name="TextBox 7">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 17 页 -->
+  <div class="slide" n="17" title="Part 6  ·  总结与展望">
+    <div class="text" id="2" name="Text 0">
+      <div class="line">Part 6  ·  总结与展望</div>
+    </div>
+    <div class="text" id="3" name="Text 1">
+      <div class="line">Skills 范式的核心价值主张</div>
+    </div>
+    <div class="shape" id="4" name="Shape 2"></div>
+    <div class="shape" id="5" name="Shape 3"></div>
+    <div class="text" id="6" name="Text 4">
+      <div class="line">Context 效率</div>
+    </div>
+    <div class="text" id="7" name="Text 5">
+      <div class="line">节省 60-90%</div>
+    </div>
+    <div class="text" id="8" name="Text 6">
+      <div class="line">token 消耗</div>
+    </div>
+    <div class="shape" id="9" name="Shape 7"></div>
+    <div class="shape" id="10" name="Shape 8"></div>
+    <div class="text" id="11" name="Text 9">
+      <div class="line">渐进式加载避免全量占用</div>
+    </div>
+    <div class="shape" id="12" name="Shape 10"></div>
+    <div class="text" id="13" name="Text 11">
+      <div class="line">每次只加载相关 Skill</div>
+    </div>
+    <div class="shape" id="14" name="Shape 12"></div>
+    <div class="text" id="15" name="Text 13">
+      <div class="line">更长推理链、更低成本</div>
+    </div>
+    <div class="shape" id="16" name="Shape 14"></div>
+    <div class="text" id="17" name="Text 15">
+      <div class="line">能力模块化</div>
+    </div>
+    <div class="text" id="18" name="Text 16">
+      <div class="line">可复用</div>
+    </div>
+    <div class="text" id="19" name="Text 17">
+      <div class="line">跨项目迁移</div>
+    </div>
+    <div class="shape" id="20" name="Shape 18"></div>
+    <div class="shape" id="21" name="Shape 19"></div>
+    <div class="text" id="22" name="Text 20">
+      <div class="line">Skill 是独立的行为单元</div>
+    </div>
+    <div class="shape" id="23" name="Shape 21"></div>
+    <div class="text" id="24" name="Text 22">
+      <div class="line">版本管理 + 团队协作</div>
+    </div>
+    <div class="shape" id="25" name="Shape 23"></div>
+    <div class="text" id="26" name="Text 24">
+      <div class="line">专家知识一次封装反复使用</div>
+    </div>
+    <div class="shape" id="27" name="Shape 25"></div>
+    <div class="text" id="28" name="Text 26">
+      <div class="line">系统可扩展</div>
+    </div>
+    <div class="text" id="29" name="Text 27">
+      <div class="line">无上限</div>
+    </div>
+    <div class="text" id="30" name="Text 28">
+      <div class="line">能力叠加</div>
+    </div>
+    <div class="shape" id="31" name="Shape 29"></div>
+    <div class="shape" id="32" name="Shape 30"></div>
+    <div class="text" id="33" name="Text 31">
+      <div class="line">新增 Skill 不影响已有功能</div>
+    </div>
+    <div class="shape" id="34" name="Shape 32"></div>
+    <div class="text" id="35" name="Text 33">
+      <div class="line">元技能支持多 Agent 协调</div>
+    </div>
+    <div class="shape" id="36" name="Shape 34"></div>
+    <div class="text" id="37" name="Text 35">
+      <div class="line">生态化：Skill 市场可期</div>
+    </div>
+    <div class="shape" id="38" name="Shape 36"></div>
+    <div class="text" id="39" name="Text 37">
+      <div class="line">Skills = 工具调用效率 + 知识可复用性 + 系统可扩展性，三者之积</div>
+    </div>
+    <div class="text" id="40" name="Text 38">
+      <div class="line">从工具调用到行为封装，LLM Agent 开发迈向模块化认知时代</div>
+    </div>
+    <div class="text" id="41" name="TextBox 40">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 18 页 -->
+  <div class="slide" n="18" title="Part 6  ·  总结与展望">
+    <div class="text" id="2" name="Text 0">
+      <div class="line">Part 6  ·  总结与展望</div>
+    </div>
+    <div class="text" id="3" name="Text 1">
+      <div class="line">当前挑战与开放问题</div>
+    </div>
+    <div class="shape" id="4" name="Shape 2"></div>
+    <div class="shape" id="5" name="Shape 3"></div>
+    <div class="shape" id="6" name="Shape 4"></div>
+    <div class="text" id="7" name="Text 5">
+      <div class="line">触发条件设计</div>
+    </div>
+    <div class="text" id="8" name="Text 6">
+      <div class="line">如何设计精准而不模糊的触发词，避免在相似任务间误触发或漏触发，目前主要靠人工调试。</div>
+    </div>
+    <div class="shape" id="9" name="Shape 7"></div>
+    <div class="shape" id="10" name="Shape 8"></div>
+    <div class="text" id="11" name="Text 9">
+      <div class="line">Skill 粒度权衡</div>
+    </div>
+    <div class="text" id="12" name="Text 10">
+      <div class="line">过细增加维护成本，过粗失去复用价值。缺乏自动化的粒度建议工具，依赖设计者经验。</div>
+    </div>
+    <div class="shape" id="13" name="Shape 11"></div>
+    <div class="shape" id="14" name="Shape 12"></div>
+    <div class="text" id="15" name="Text 13">
+      <div class="line">多 Skill 冲突</div>
+    </div>
+    <div class="text" id="16" name="Text 14">
+      <div class="line">当多个 Skill 同时被触发时，优先级和资源分配规则尚无标准化方案。</div>
+    </div>
+    <div class="shape" id="17" name="Shape 15"></div>
+    <div class="shape" id="18" name="Shape 16"></div>
+    <div class="text" id="19" name="Text 17">
+      <div class="line">Skill 发现与搜索</div>
+    </div>
+    <div class="text" id="20" name="Text 18">
+      <div class="line">随 Skill 数量增长，如何高效找到合适的已有 Skill（而非重复创建）是系统设计难题。</div>
+    </div>
+    <div class="text" id="21" name="Text 19">
+      <div class="line">这些挑战本身也是未来的研究机会 —— Skill 自动合成、自动评估的方向正在兴起</div>
+    </div>
+    <div class="text" id="22" name="TextBox 21">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 19 页 -->
+  <div class="slide" n="19" title="从工具调用">
+    <div class="shape" id="2" name="Shape 0"></div>
+    <div class="shape" id="3" name="Shape 1"></div>
+    <div class="text" id="4" name="Text 2">
+      <div class="line">从工具调用</div>
+    </div>
+    <div class="text" id="5" name="Text 3">
+      <div class="line">到行为封装</div>
+    </div>
+    <div class="shape" id="6" name="Shape 4"></div>
+    <div class="text" id="7" name="Text 5">
+      <div class="line">智能体迈向模块化认知</div>
+    </div>
+    <div class="shape" id="8" name="Shape 6"></div>
+    <div class="text" id="9" name="Text 7">
+      <div class="line">Skills 不替代 Function Call / MCP / RAG，而是将它们统一在行为语义层之上</div>
+    </div>
+    <div class="shape" id="10" name="Shape 8"></div>
+    <div class="text" id="11" name="Text 9">
+      <div class="line">渐进式披露是 Skills 的核心机制，Context 效率是其最大竞争优势</div>
+    </div>
+    <div class="shape" id="12" name="Shape 10"></div>
+    <div class="text" id="13" name="Text 11">
+      <div class="line">Skill 可以是代码、工作流或知识复合体 —— 形态服务于场景</div>
+    </div>
+    <div class="shape" id="14" name="Shape 12"></div>
+    <div class="text" id="15" name="Text 13">
+      <div class="line">模块化认知是 Agent 系统从「工具箱」走向「专家协作网络」的关键一步</div>
+    </div>
+    <div class="text" id="16" name="TextBox 15">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 20 页 -->
+  <div class="slide" n="20" title="Part 1  ·  背景与演进">
+    <div class="text" id="2" name="Text 0">
+      <div class="line">Part 1  ·  背景与演进</div>
+    </div>
+    <div class="text" id="3" name="Text 1">
+      <div class="line">当前范式面临的三大痛点</div>
+    </div>
+    <div class="shape" id="4" name="Shape 2"></div>
+    <div class="shape" id="5" name="Shape 3"></div>
+    <div class="text" id="6" name="Text 4">
+      <div class="line">工具膨胀</div>
+    </div>
+    <div class="shape" id="7" name="Shape 5"></div>
+    <div class="text" id="8" name="Text 6">
+      <div class="line">工具数量爆炸</div>
+    </div>
+    <div class="shape" id="9" name="Shape 7"></div>
+    <div class="text" id="10" name="Text 8">
+      <div class="line">随着功能增加，工具列表持续增长，数十乃至数百个工具定义涌入 system prompt，模型难以精确选择，误触发率显著上升。</div>
+    </div>
+    <div class="shape" id="11" name="Shape 9"></div>
+    <div class="text" id="12" name="Text 10">
+      <div class="line">上下文爆炸</div>
+    </div>
+    <div class="shape" id="13" name="Shape 11"></div>
+    <div class="text" id="14" name="Text 12">
+      <div class="line">Context 窗口膨胀</div>
+    </div>
+    <div class="shape" id="15" name="Shape 13"></div>
+    <div class="text" id="16" name="Text 14">
+      <div class="line">工具描述、示例与约束全部填入 prompt，有效推理空间被大幅压缩，每次请求成本上升，长任务下注意力严重分散。</div>
+    </div>
+    <div class="shape" id="17" name="Shape 15"></div>
+    <div class="text" id="18" name="Text 16">
+      <div class="line">能力模糊</div>
+    </div>
+    <div class="shape" id="19" name="Shape 17"></div>
+    <div class="text" id="20" name="Text 18">
+      <div class="line">能力边界不清晰</div>
+    </div>
+    <div class="shape" id="21" name="Shape 19"></div>
+    <div class="text" id="22" name="Text 20">
+      <div class="line">函数调用与知识检索混杂，缺乏统一抽象层。Agent 行为难以复用、测试和版本管理，团队协作认知开销极高。</div>
+    </div>
+    <div class="shape" id="23" name="Shape 21"></div>
+    <div class="text" id="24" name="Text 22">
+      <div class="line">核心矛盾：能力越强，上下文越重，推理越低效 —— Skills 范式正是为解决这一矛盾而生</div>
+    </div>
+    <div class="text" id="25" name="TextBox 24">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 21 页 -->
+  <div class="slide" n="21" title="Part 1  ·  背景与演进">
+    <div class="text" id="2" name="Text 0">
+      <div class="line">Part 1  ·  背景与演进</div>
+    </div>
+    <div class="text" id="3" name="Text 1">
+      <div class="line">LLM Agent 开发的演进路径</div>
+    </div>
+    <div class="shape" id="4" name="Shape 2"></div>
+    <div class="shape" id="5" name="Shape 3"></div>
+    <div class="text" id="6" name="Text 4">
+      <div class="line">阶段一</div>
+    </div>
+    <div class="text" id="7" name="Text 5">
+      <div class="line">Function Call</div>
+    </div>
+    <div class="shape" id="8" name="Shape 6"></div>
+    <div class="text" id="9" name="Text 7">
+      <div class="line">2023</div>
+    </div>
+    <div class="shape" id="10" name="Shape 8"></div>
+    <div class="text" id="11" name="Text 9">
+      <div class="line">模型直接调用</div>
+      <div class="line">结构化工具函数</div>
+      <div class="line">单次调用，结果回传</div>
+    </div>
+    <div class="shape" id="12" name="Shape 10"></div>
+    <div class="text" id="13" name="Text 11">
+      <div class="line">阶段二</div>
+    </div>
+    <div class="text" id="14" name="Text 12">
+      <div class="line">MCP / 工具协议</div>
+    </div>
+    <div class="shape" id="15" name="Shape 13"></div>
+    <div class="text" id="16" name="Text 14">
+      <div class="line">2024</div>
+    </div>
+    <div class="shape" id="17" name="Shape 15"></div>
+    <div class="text" id="18" name="Text 16">
+      <div class="line">标准化工具接口</div>
+      <div class="line">工具生态可互操作</div>
+      <div class="line">服务端工具注册</div>
+    </div>
+    <div class="shape" id="19" name="Shape 17"></div>
+    <div class="text" id="20" name="Text 18">
+      <div class="line">阶段三</div>
+    </div>
+    <div class="text" id="21" name="Text 19">
+      <div class="line">RAG</div>
+    </div>
+    <div class="shape" id="22" name="Shape 20"></div>
+    <div class="text" id="23" name="Text 21">
+      <div class="line">2023-24</div>
+    </div>
+    <div class="shape" id="24" name="Shape 22"></div>
+    <div class="text" id="25" name="Text 23">
+      <div class="line">外部知识检索</div>
+      <div class="line">注入生成上下文</div>
+      <div class="line">动态扩充知识边界</div>
+    </div>
+    <div class="shape" id="26" name="Shape 24"></div>
+    <div class="text" id="27" name="Text 25">
+      <div class="line">阶段四</div>
+    </div>
+    <div class="text" id="28" name="Text 26">
+      <div class="line">Skills</div>
+    </div>
+    <div class="shape" id="29" name="Shape 27"></div>
+    <div class="text" id="30" name="Text 28">
+      <div class="line">2024-25</div>
+    </div>
+    <div class="shape" id="31" name="Shape 29"></div>
+    <div class="text" id="32" name="Text 30">
+      <div class="line">封装行为 + 知识</div>
+      <div class="line">渐进式加载</div>
+      <div class="line">模块化认知单元</div>
+    </div>
+    <div class="shape" id="33" name="Shape 31"></div>
+    <div class="shape" id="34" name="Shape 32"></div>
+    <div class="shape" id="35" name="Shape 33"></div>
+    <div class="text" id="36" name="Text 34">
+      <div class="line">从单次调用到模块化认知，能力粒度不断提升</div>
+    </div>
+    <div class="text" id="37" name="TextBox 36">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 22 页 -->
+  <div class="slide" n="22" title="02">
+    <div class="shape" id="2" name="Shape 0"></div>
+    <div class="shape" id="3" name="Shape 1"></div>
+    <div class="text" id="4" name="Text 2">
+      <div class="line">02</div>
+    </div>
+    <div class="text" id="5" name="Text 3">
+      <div class="line">概念辨析</div>
+    </div>
+    <div class="shape" id="6" name="Shape 4"></div>
+    <div class="text" id="7" name="Text 5">
+      <div class="line">Function Call · MCP · RAG · Skills</div>
+    </div>
+    <div class="text" id="8" name="TextBox 7">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 23 页 -->
+  <div class="slide" n="23" title="Part 2  ·  概念辨析">
+    <div class="text" id="2" name="Text 0">
+      <div class="line">Part 2  ·  概念辨析</div>
+    </div>
+    <div class="text" id="3" name="Text 1">
+      <div class="line">Function Call —— 工具调用的基础机制</div>
+    </div>
+    <div class="shape" id="4" name="Shape 2"></div>
+    <div class="text" id="5" name="Text 3">
+      <div class="line">定义与特征</div>
+    </div>
+    <div class="shape" id="6" name="Shape 4"></div>
+    <div class="text" id="7" name="Text 5">
+      <div class="line">调用形式</div>
+    </div>
+    <div class="text" id="8" name="Text 6">
+      <div class="line">模型输出结构化 JSON，框架路由到函数执行</div>
+    </div>
+    <div class="shape" id="9" name="Shape 7"></div>
+    <div class="text" id="10" name="Text 8">
+      <div class="line">单次交互</div>
+    </div>
+    <div class="text" id="11" name="Text 9">
+      <div class="line">一次请求 → 工具调用 → 结果回传模型</div>
+    </div>
+    <div class="shape" id="12" name="Shape 10"></div>
+    <div class="text" id="13" name="Text 11">
+      <div class="line">定义方式</div>
+    </div>
+    <div class="text" id="14" name="Text 12">
+      <div class="line">在 prompt 中写入 schema（名称、参数、描述）</div>
+    </div>
+    <div class="shape" id="15" name="Shape 13"></div>
+    <div class="text" id="16" name="Text 14">
+      <div class="line">局限性</div>
+    </div>
+    <div class="text" id="17" name="Text 15">
+      <div class="line">工具增多时 schema 占用大量 token，难选择</div>
+    </div>
+    <div class="shape" id="18" name="Shape 16"></div>
+    <div class="text" id="19" name="Text 17">
+      <div class="line">典型调用 Schema</div>
+    </div>
+    <div class="shape" id="20" name="Shape 18"></div>
+    <div class="text" id="21" name="Text 19">
+      <div class="line">{</div>
+      <div class="line">"name": "search_web",</div>
+      <div class="line">"description": "Search the web",</div>
+      <div class="line">"parameters": {</div>
+      <div class="line">"type": "object",</div>
+      <div class="line">"properties": {</div>
+      <div class="line">"query": { "type": "string" }</div>
+      <div class="line">},</div>
+      <div class="line">"required": ["query"]</div>
+      <div class="line">}</div>
+      <div class="line">}</div>
+    </div>
+    <div class="shape" id="22" name="Shape 20"></div>
+    <div class="text" id="23" name="Text 21">
+      <div class="line">Function Call 是 Skills 的底层执行原语之一，Skills 在其上增加行为语义和上下文感知</div>
+    </div>
+    <div class="text" id="24" name="TextBox 23">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 24 页 -->
+  <div class="slide" n="24" title="Part 2  ·  概念辨析">
+    <div class="text" id="2" name="Text 0">
+      <div class="line">Part 2  ·  概念辨析</div>
+    </div>
+    <div class="text" id="3" name="Text 1">
+      <div class="line">MCP —— 工具生态的标准化协议</div>
+    </div>
+    <div class="shape" id="4" name="Shape 2"></div>
+    <div class="text" id="5" name="Text 3">
+      <div class="line">MCP 的核心价值</div>
+    </div>
+    <div class="shape" id="6" name="Shape 4"></div>
+    <div class="text" id="7" name="Text 5">
+      <div class="line">标准协议</div>
+    </div>
+    <div class="text" id="8" name="Text 6">
+      <div class="line">统一工具注册、发现与调用格式，跨 Agent 复用</div>
+    </div>
+    <div class="shape" id="9" name="Shape 7"></div>
+    <div class="text" id="10" name="Text 8">
+      <div class="line">服务端托管</div>
+    </div>
+    <div class="text" id="11" name="Text 9">
+      <div class="line">工具逻辑在远端，客户端只关注接口契约</div>
+    </div>
+    <div class="shape" id="12" name="Shape 10"></div>
+    <div class="text" id="13" name="Text 11">
+      <div class="line">动态发现</div>
+    </div>
+    <div class="text" id="14" name="Text 12">
+      <div class="line">运行时列举可用工具，无需硬编码全部 schema</div>
+    </div>
+    <div class="shape" id="15" name="Shape 13"></div>
+    <div class="text" id="16" name="Text 14">
+      <div class="line">与FC关系</div>
+    </div>
+    <div class="text" id="17" name="Text 15">
+      <div class="line">MCP 是 Function Call 的标准化扩展，底层仍是函数调用</div>
+    </div>
+    <div class="shape" id="18" name="Shape 16"></div>
+    <div class="text" id="19" name="Text 17">
+      <div class="line">MCP 架构层级</div>
+    </div>
+    <div class="shape" id="20" name="Shape 18"></div>
+    <div class="text" id="21" name="Text 19">
+      <div class="line">LLM / Agent</div>
+    </div>
+    <div class="shape" id="22" name="Shape 20"></div>
+    <div class="shape" id="23" name="Shape 21"></div>
+    <div class="text" id="24" name="Text 22">
+      <div class="line">MCP Client（协议层）</div>
+    </div>
+    <div class="shape" id="25" name="Shape 23"></div>
+    <div class="shape" id="26" name="Shape 24"></div>
+    <div class="text" id="27" name="Text 25">
+      <div class="line">MCP Server（工具服务）</div>
+    </div>
+    <div class="shape" id="28" name="Shape 26"></div>
+    <div class="shape" id="29" name="Shape 27"></div>
+    <div class="text" id="30" name="Text 28">
+      <div class="line">实际工具 / API / DB</div>
+    </div>
+    <div class="shape" id="31" name="Shape 29"></div>
+    <div class="text" id="32" name="Text 30">
+      <div class="line">MCP 解决工具互操作，但未解决 context 膨胀和行为语义问题 —— 这正是 Skills 补齐的</div>
+    </div>
+    <div class="text" id="33" name="TextBox 32">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 25 页 -->
+  <div class="slide" n="25" title="Part 2  ·  概念辨析">
+    <div class="text" id="2" name="Text 0">
+      <div class="line">Part 2  ·  概念辨析</div>
+    </div>
+    <div class="text" id="3" name="Text 1">
+      <div class="line">RAG —— 动态知识检索注入</div>
+    </div>
+    <div class="shape" id="4" name="Shape 2"></div>
+    <div class="text" id="5" name="Text 3">
+      <div class="line">RAG 的核心机制</div>
+    </div>
+    <div class="shape" id="6" name="Shape 4"></div>
+    <div class="text" id="7" name="Text 5">
+      <div class="line">检索触发</div>
+    </div>
+    <div class="text" id="8" name="Text 6">
+      <div class="line">用户 query 先向向量库检索相关文本片段</div>
+    </div>
+    <div class="shape" id="9" name="Shape 7"></div>
+    <div class="text" id="10" name="Text 8">
+      <div class="line">上下文注入</div>
+    </div>
+    <div class="text" id="11" name="Text 9">
+      <div class="line">检索结果拼入 prompt 提供知识背景</div>
+    </div>
+    <div class="shape" id="12" name="Shape 10"></div>
+    <div class="text" id="13" name="Text 11">
+      <div class="line">知识边界</div>
+    </div>
+    <div class="text" id="14" name="Text 12">
+      <div class="line">弥补模型训练截止后的知识缺失</div>
+    </div>
+    <div class="shape" id="15" name="Shape 13"></div>
+    <div class="text" id="16" name="Text 14">
+      <div class="line">局限性</div>
+    </div>
+    <div class="text" id="17" name="Text 15">
+      <div class="line">检索精度依赖嵌入质量，大量注入耗 token</div>
+    </div>
+    <div class="shape" id="18" name="Shape 16"></div>
+    <div class="text" id="19" name="Text 17">
+      <div class="line">RAG 流程示意</div>
+    </div>
+    <div class="shape" id="20" name="Shape 18"></div>
+    <div class="text" id="21" name="Text 19">
+      <div class="line">用户 Query</div>
+    </div>
+    <div class="shape" id="22" name="Shape 20"></div>
+    <div class="shape" id="23" name="Shape 21"></div>
+    <div class="text" id="24" name="Text 22">
+      <div class="line">向量检索 Top-K</div>
+    </div>
+    <div class="shape" id="25" name="Shape 23"></div>
+    <div class="shape" id="26" name="Shape 24"></div>
+    <div class="text" id="27" name="Text 25">
+      <div class="line">拼接 Prompt</div>
+    </div>
+    <div class="shape" id="28" name="Shape 26"></div>
+    <div class="shape" id="29" name="Shape 27"></div>
+    <div class="text" id="30" name="Text 28">
+      <div class="line">LLM 生成回答</div>
+    </div>
+    <div class="shape" id="31" name="Shape 29"></div>
+    <div class="text" id="32" name="Text 30">
+      <div class="line">RAG 可嵌入 Skill 内部作为知识获取步骤，两者是互补关系而非竞争</div>
+    </div>
+    <div class="text" id="33" name="TextBox 32">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <!-- 第 26 页 -->
+  <div class="slide" n="26" title="Part 2  ·  概念辨析">
+    <div class="text" id="2" name="Text 0">
+      <div class="line">Part 2  ·  概念辨析</div>
+    </div>
+    <div class="text" id="3" name="Text 1">
+      <div class="line">Skills —— 模块化认知单元</div>
+    </div>
+    <div class="shape" id="4" name="Shape 2"></div>
+    <div class="text" id="5" name="Text 3">
+      <div class="line">Skills 的本质特征</div>
+    </div>
+    <div class="shape" id="6" name="Shape 4"></div>
+    <div class="text" id="7" name="Text 5">
+      <div class="line">行为封装</div>
+    </div>
+    <div class="text" id="8" name="Text 6">
+      <div class="line">完整流程、判断逻辑和工具调用封装为命名单元</div>
+    </div>
+    <div class="shape" id="9" name="Shape 7"></div>
+    <div class="text" id="10" name="Text 8">
+      <div class="line">知识内聚</div>
+    </div>
+    <div class="text" id="11" name="Text 9">
+      <div class="line">Skill 内部携带领域知识与操作约束</div>
+    </div>
+    <div class="shape" id="12" name="Shape 10"></div>
+    <div class="text" id="13" name="Text 11">
+      <div class="line">按需加载</div>
+    </div>
+    <div class="text" id="14" name="Text 12">
+      <div class="line">只在需要时加入 context，平时仅暴露摘要</div>
+    </div>
+    <div class="shape" id="15" name="Shape 13"></div>
+    <div class="text" id="16" name="Text 14">
+      <div class="line">可组合</div>
+    </div>
+    <div class="text" id="17" name="Text 15">
+      <div class="line">Skill 可调用其他 Skill，形成层次化能力体系</div>
+    </div>
+    <div class="shape" id="18" name="Shape 16"></div>
+    <div class="text" id="19" name="Text 17">
+      <div class="line">一个 Skill 的结构</div>
+    </div>
+    <div class="shape" id="20" name="Shape 18"></div>
+    <div class="text" id="21" name="Text 19">
+      <div class="line">---</div>
+      <div class="line">name: code-review</div>
+      <div class="line">description: Review code changes</div>
+      <div class="line">trigger: user asks to review code</div>
+      <div class="line">---</div>
+      <div class="line">## Steps</div>
+      <div class="line">1. Read changed files</div>
+      <div class="line">2. Check: style, logic, security</div>
+      <div class="line">3. Retrieve relevant docs (RAG)</div>
+      <div class="line">4. Call lint tool (FC / MCP)</div>
+      <div class="line">5. Return structured report</div>
+    </div>
+    <div class="shape" id="22" name="Shape 20"></div>
+    <div class="text" id="23" name="Text 21">
+      <div class="line">Skill = 行为逻辑 + 内嵌知识 + 工具调用 + 渐进式 Context 管理</div>
+    </div>
+    <div class="text" id="24" name="TextBox 23">
+      <div class="line">八斗学院出品</div>
+      <div class="line">盗版必究</div>
+    </div>
+  </div>
+  <div class="theme">
+    <div class="theme-core">Function Call</div>
+    <!-- LLM 润色：用一句话概括全文核心，替换下方占位 -->
+    <div class="theme-summary">Function Call（待 LLM 补全）</div>
+    <div class="theme-sub">Function Call、Part 2  ·  概念辨析、03、Part 3  ·  渐进式披露、Part 3  ·  渐进式披露、Part 3  ·  渐进式披露、Part 3  ·  渐进式披露、Part 3  ·  渐进式披露</div>
+    <!-- LLM 润色：提炼 2-4 条关键论断，移除本行占位 -->
+    <div class="theme-claims">（待 LLM 提炼）</div>
+  </div>
+</div>
