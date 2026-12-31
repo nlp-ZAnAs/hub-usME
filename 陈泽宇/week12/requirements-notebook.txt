@@ -1,0 +1,5 @@
+# 实验对比图表生成与 Notebook 执行依赖
+matplotlib>=3.8
+nbformat>=5.9
+nbclient>=0.10
+ipykernel>=6.29

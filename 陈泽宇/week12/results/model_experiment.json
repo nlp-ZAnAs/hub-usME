@@ -1,0 +1,2231 @@
+{
+  "generated_at_utc": "2026-12-31T15:37:10.340345+00:00",
+  "python": "3.14.4",
+  "model_info": {
+    "backend": "local_qwen",
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "arm_summaries": {
+    "raw_fifo": {
+      "cases": 8,
+      "window_budget": 1600,
+      "fact_recall": 0.0,
+      "citation_recall": 0.0,
+      "strict_audit_pass_rate": 0.0,
+      "handle_recovery_rate": 0.0,
+      "ungrounded_number_cases": 2,
+      "mean_prompt_tokens": 1474.0,
+      "mean_completion_tokens": 76.0,
+      "total_gpu_seconds": 27.926,
+      "summary_compactions": 0
+    },
+    "middle_truncate": {
+      "cases": 8,
+      "window_budget": 1600,
+      "fact_recall": 0.4375,
+      "citation_recall": 0.375,
+      "strict_audit_pass_rate": 0.0,
+      "handle_recovery_rate": 0.0,
+      "ungrounded_number_cases": 3,
+      "mean_prompt_tokens": 1141.8,
+      "mean_completion_tokens": 127.0,
+      "total_gpu_seconds": 49.579,
+      "summary_compactions": 13
+    },
+    "spill_prune_compact": {
+      "cases": 8,
+      "window_budget": 1600,
+      "fact_recall": 0.8125,
+      "citation_recall": 0.5,
+      "strict_audit_pass_rate": 0.125,
+      "handle_recovery_rate": 1.0,
+      "ungrounded_number_cases": 0,
+      "mean_prompt_tokens": 1669.2,
+      "mean_completion_tokens": 89.1,
+      "total_gpu_seconds": 36.603,
+      "summary_compactions": 1
+    },
+    "spill_prune_llm_summary": {
+      "cases": 8,
+      "window_budget": 850,
+      "fact_recall": 0.3125,
+      "citation_recall": 0.0625,
+      "strict_audit_pass_rate": 0.0,
+      "handle_recovery_rate": 0.0,
+      "ungrounded_number_cases": 1,
+      "mean_prompt_tokens": 886.4,
+      "mean_completion_tokens": 44.6,
+      "total_gpu_seconds": 9.371,
+      "summary_compactions": 9
+    }
+  },
+  "failure_samples": [
+    {
+      "arm": "raw_fifo",
+      "case_id": "ctx_01_taiji_cashflow_and_rd_ratio",
+      "missing_facts": [
+        "7.53%",
+        "-207,207,629.40"
+      ],
+      "missing_citations": [
+        "太极股份 2024 年报第21页",
+        "太极股份 2024 年报第7页"
+      ],
+      "ungrounded_numbers": [],
+      "missing_source_lines": [
+        "- 必须原样保留记录中的精确数字（含千分位、小数位、正负号或百分",
+        "- 必须原样保留记录中的精确数字（含千分位、小数位、正负号或百分"
+      ],
+      "reply_excerpt": "- 必须原样保留记录中的精确数字（含千分位、小数位、正负号或百分号）或证券代码，不要换算成亿元或四舍五入；\n- （来源：公司 2023 年度报告第 58 页）\n- （来源：图谱）\n\n- 必须原样保留记录中的精确数字（含千分位、小数位、正负号或百分号）或证券代码，不要换算成亿元或四舍五入；\n- （来源：公司 2023 年度报告第 58 页）\n- （来源：图谱）"
+    },
+    {
+      "arm": "raw_fifo",
+      "case_id": "ctx_02_hik_eps_and_taiji_cap",
+      "missing_facts": [
+        "229,635,588.66",
+        "1.297"
+      ],
+      "missing_citations": [
+        "太极股份 2024 年报第21页",
+        "海康威视 2024 年报第9页"
+      ],
+      "ungrounded_numbers": [],
+      "missing_source_lines": [
+        "- 无法核实",
+        "- -"
+      ],
+      "reply_excerpt": "- 无法核实\n- -"
+    },
+    {
+      "arm": "raw_fifo",
+      "case_id": "ctx_03_hik2023_roe_and_rd2024",
+      "missing_facts": [
+        "11,864,013,392.27",
+        "19.64%"
+      ],
+      "missing_citations": [
+        "海康威视 2024 年报第94页",
+        "海康威视 2023 年报第10页"
+      ],
+      "ungrounded_numbers": [],
+      "missing_source_lines": [],
+      "reply_excerpt": "1. 中国电子科技集团有限公司 -[ULTIMATE_CONTROL]-> 太极计算机股份有限公司（太极股份 2023，第58页）的研发投入金额为：-1,000,000 元；\n2. 无法核实"
+    },
+    {
+      "arm": "raw_fifo",
+      "case_id": "ctx_04_taiji2023_roe_and_rev2023",
+      "missing_facts": [
+        "726,386,183.12",
+        "7.77%"
+      ],
+      "missing_citations": [
+        "太极股份 2023 年报第21页",
+        "太极股份 2023 年报第7页"
+      ],
+      "ungrounded_numbers": [],
+      "missing_source_lines": [
+        "- 2023年研发投入金额：-14.77%",
+        "- 2023年加权平均净资产收益率：-4.11%"
+      ],
+      "reply_excerpt": "- 2023年研发投入金额：-14.77%\n- 2023年加权平均净资产收益率：-4.11%"
+    },
+    {
+      "arm": "raw_fifo",
+      "case_id": "ctx_05_cetc_graph_ezviz_and_taiji_netprofit",
+      "missing_facts": [
+        "191,084,177.64",
+        "688475.SH"
+      ],
+      "missing_citations": [
+        "太极股份 2024 年报第7页",
+        "图谱"
+      ],
+      "ungrounded_numbers": [
+        "-3,578.69"
+      ],
+      "missing_source_lines": [
+        "- 第一轮查询的太极股份 2024 年归母净利润为 -3,578",
+        "- 杭州萤石网络股份有限公司的证券代码为 300000.SZ。"
+      ],
+      "reply_excerpt": "- 第一轮查询的太极股份 2024 年归母净利润为 -3,578.69 元；\n- 杭州萤石网络股份有限公司的证券代码为 300000.SZ。"
+    },
+    {
+      "arm": "raw_fifo",
+      "case_id": "ctx_06_hik_net_assets_and_rd_pct2023",
+      "missing_facts": [
+        "12.75%",
+        "80,668,661,062.88"
+      ],
+      "missing_citations": [
+        "海康威视 2023 年报第96页",
+        "海康威视 2024 年报第9页"
+      ],
+      "ungrounded_numbers": [
+        "1.50%"
+      ],
+      "missing_source_lines": [
+        "- 海康威视 2023 年研发投入占营业收入比例为 1.50%；",
+        "- 海康威视 2024 年归属于上市公司股东的净资产（元）为 1"
+      ],
+      "reply_excerpt": "- 海康威视 2023 年研发投入占营业收入比例为 1.50%；\n- 海康威视 2024 年归属于上市公司股东的净资产（元）为 10,504,878,283。"
+    },
+    {
+      "arm": "raw_fifo",
+      "case_id": "ctx_07_taiji_deducted_profit_and_hik_rd_pct",
+      "missing_facts": [
+        "12.83%",
+        "176,039,427.61"
+      ],
+      "missing_citations": [
+        "海康威视 2024 年报第94页",
+        "太极股份 2024 年报第7页"
+      ],
+      "ungrounded_numbers": [],
+      "missing_source_lines": [
+        "- 中电太极（集团）有限公司 -[CONTROL]-> 太极计算",
+        "- 中国电子科技集团有限公司 -[CONTROL]-> 杭州海康",
+        "- 中国电子科技集团有限公司 -[CONTROL]-> 凤凰光学",
+        "- 中国电子科技集团有限公司 -[CONTROL]-> 中电科数",
+        "- 中国电子科技集团有限公司 -[CONTROL]-> 中电科网",
+        "- 中国电子科技集团有限公司 -[CONTROL]-> 国睿科技"
+      ],
+      "reply_excerpt": "- 中电太极（集团）有限公司 -[CONTROL]-> 太极计算机股份有限公司（太极股份 2023，第58页）\n- 中国电子科技集团有限公司 -[CONTROL]-> 杭州海康威视数字技术股份有限公司（太极股份 2023，页码未定位）\n- 中国电子科技集团有限公司 -[CONTROL]-> 凤凰光学股份有限公司（太极股份 2023，页码未定位）\n- 中国电子科技集团有限公司 -[CONTROL]-> 中电科数字技术股份有限公司（太极股份 2023，页码未定位）\n- 中国电子科技集团有限公司 -[CONTROL]->"
+    },
+    {
+      "arm": "raw_fifo",
+      "case_id": "ctx_08_hik2023_cashflow_and_taiji2023_cap",
+      "missing_facts": [
+        "313,610,192.22",
+        "16,623,254,305.92"
+      ],
+      "missing_citations": [
+        "太极股份 2023 年报第21页",
+        "海康威视 2023 年报第10页"
+      ],
+      "ungrounded_numbers": [],
+      "missing_source_lines": [
+        "- 2023年研发投入资本化金额（元）：-207,207,629",
+        "- 2023年经营活动产生的现金流量净额（元）：-554,658"
+      ],
+      "reply_excerpt": "- 2023年研发投入资本化金额（元）：-207,207,629.40\n- 2023年经营活动产生的现金流量净额（元）：-554,658,193.23"
+    },
+    {
+      "arm": "middle_truncate",
+      "case_id": "ctx_01_taiji_cashflow_and_rd_ratio",
+      "missing_facts": [
+        "-207,207,629.40"
+      ],
+      "missing_citations": [
+        "太极股份 2024 年报第7页"
+      ],
+      "ungrounded_numbers": [],
+      "missing_source_lines": [],
+      "reply_excerpt": "- [ToolResult lookup_item] 太极股份 2024年 研发投入占营业收入比例（研发投入占营业收入比例）：7.53%（来源：太极股份 2024 年报第21页）\n- - - 太极股份 2024 年研发投入占营业收入比例为 7.53%。（来源：太极股份 2024 年报第21页）"
+    },
+    {
+      "arm": "middle_truncate",
+      "case_id": "ctx_02_hik_eps_and_taiji_cap",
+      "missing_facts": [
+        "1.297"
+      ],
+      "missing_citations": [
+        "太极股份 2024 年报第21页",
+        "海康威视 2024 年报第9页"
+      ],
+      "ungrounded_numbers": [
+        "1.22"
+      ],
+      "missing_source_lines": [
+        "- 太极股份 2024年研发投入资本化金额为229,635,58",
+        "- 海康威视 2024年基本每股收益（元/股）为1.22元，其详"
+      ],
+      "reply_excerpt": "- 太极股份 2024年研发投入资本化金额为229,635,588.66元，其详细信息在《太极股份2024年度报告》第21页可以找到。\n- 海康威视 2024年基本每股收益（元/股）为1.22元，其详细信息在《海康威视2024年度报告》第20页可以找到。"
+    },
+    {
+      "arm": "middle_truncate",
+      "case_id": "ctx_03_hik2023_roe_and_rd2024",
+      "missing_facts": [
+        "19.64%"
+      ],
+      "missing_citations": [
+        "海康威视 2023 年报第10页"
+      ],
+      "ungrounded_numbers": [
+        "10.0%"
+      ],
+      "missing_source_lines": [],
+      "reply_excerpt": "- 海康威视 2024 年研发投入金额（研发投入金额（元））：11,864,013,392.27 元（来源：海康威视 2024 年报第94页）\n- 海康威视 2023 年加权平均净资产收益率：10.0%（来源：海康威视 2023 年年报第10页）"
+    },
+    {
+      "arm": "middle_truncate",
+      "case_id": "ctx_04_taiji2023_roe_and_rev2023",
+      "missing_facts": [
+        "7.77%"
+      ],
+      "missing_citations": [
+        "太极股份 2023 年报第7页"
+      ],
+      "ungrounded_numbers": [],
+      "missing_source_lines": [],
+      "reply_excerpt": "- [ToolResult lookup_item] 太极股份 2023年 研发投入金额（研发投入金额（元））：726,386,183.12 元（来源：太极股份 2023 年报第21页）\n- - 太极股份 2023 年研发投入金额为 726,386,183.12 元。（来源：太极股份 2023 年报第21页）"
+    },
+    {
+      "arm": "middle_truncate",
+      "case_id": "ctx_05_cetc_graph_ezviz_and_taiji_netprofit",
+      "missing_facts": [
+        "191,084,177.64",
+        "688475.SH"
+      ],
+      "missing_citations": [
+        "太极股份 2024 年报第7页",
+        "图谱"
+      ],
+      "ungrounded_numbers": [],
+      "missing_source_lines": [
+        "- [ToolResult query_graph] [Edge",
+        "- - [Edge 2] 中国电子科技集团有限公司 -[ULTI",
+        "- - [Edge 32] 中国电子科技集团有限公司 -[ULT",
+        "- - [Edge 33] 中国电子科技集团有限公司 -[ULT",
+        "- - [Edge 34]"
+      ],
+      "reply_excerpt": "- [ToolResult query_graph] [Edge 1] 中电太极（集团）有限公司 -[CONTROL]-> 太极计算机股份有限公司（太极股份 2023，第58页）\n- - [Edge 2] 中国电子科技集团有限公司 -[ULTIMATE_CONTROL]-> 太极计算机股份有限公司（太极股份 2023，第58页）\n- - [Edge 32] 中国电子科技集团有限公司 -[ULTIMATE_CONTROL]-> 中电海康集团有限公司（中电海康集团有限公司 年份未标注，页码未定位）\n- - [Edge "
+    },
+    {
+      "arm": "middle_truncate",
+      "case_id": "ctx_06_hik_net_assets_and_rd_pct2023",
+      "missing_facts": [
+        "80,668,661,062.88"
+      ],
+      "missing_citations": [
+        "海康威视 2024 年报第9页"
+      ],
+      "ungrounded_numbers": [
+        "1,800,000,000.00"
+      ],
+      "missing_source_lines": [],
+      "reply_excerpt": "- [ToolResult lookup_item] 海康威视 2023年 研发投入占营业收入比例（研发投入占营业收入比例）：12.75%（来源：海康威视 2023 年报第96页）\n- - 海康威视 2023 年研发投入占营业收入比例为 12.75%。（来源：海康威视 2023 年报第96页）\n\n- [ToolResult lookup_item] 海康威视 2024年归属于上市公司股东的净资产（元）：1,800,000,000.00（来源：海康威视 2024 年年报第10页）"
+    },
+    {
+      "arm": "middle_truncate",
+      "case_id": "ctx_07_taiji_deducted_profit_and_hik_rd_pct",
+      "missing_facts": [
+        "176,039,427.61"
+      ],
+      "missing_citations": [
+        "太极股份 2024 年报第7页"
+      ],
+      "ungrounded_numbers": [],
+      "missing_source_lines": [],
+      "reply_excerpt": "1. 海康威视 2024 年 研发投入占营业收入比例：12.83%\n- 海康威视 2024 年 研发投入占营业收入比例为 12.83%。（来源：海康威视 2024 年报第94页）\n2. 偿债能力分析：\n- （来源：公司 年份 年报第N页）\n- （来源：图谱）"
+    },
+    {
+      "arm": "middle_truncate",
+      "case_id": "ctx_08_hik2023_cashflow_and_taiji2023_cap",
+      "missing_facts": [
+        "16,623,254,305.92"
+      ],
+      "missing_citations": [
+        "海康威视 2023 年报第10页"
+      ],
+      "ungrounded_numbers": [],
+      "missing_source_lines": [],
+      "reply_excerpt": "- 太极股份 2023 年 研发投入资本化金额（研发投入资本化的金额（元））：313,610,192.22 元（来源：太极股份 2023 年报第21页）\n- 海康威视 2023 年 经营活动产生的现金流量净额（元）：-554,658,193.23 元（来源：海康威视 2023 年报第21页）"
+    }
+  ],
+  "arm_details": {
+    "raw_fifo": [
+      {
+        "case_id": "ctx_01_taiji_cashflow_and_rd_ratio",
+        "window_budget": 1600,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.0,
+          "citation_recall": 0.0,
+          "fact_hits": [],
+          "missing_facts": [
+            "7.53%",
+            "-207,207,629.40"
+          ],
+          "citation_hits": [],
+          "missing_citations": [
+            "太极股份 2024 年报第21页",
+            "太极股份 2024 年报第7页"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [
+            "- 必须原样保留记录中的精确数字（含千分位、小数位、正负号或百分",
+            "- 必须原样保留记录中的精确数字（含千分位、小数位、正负号或百分"
+          ],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- 必须原样保留记录中的精确数字（含千分位、小数位、正负号或百分号）或证券代码，不要换算成亿元或四舍五入；\n- （来源：公司 2023 年度报告第 58 页）\n- （来源：图谱）\n\n- 必须原样保留记录中的精确数字（含千分位、小数位、正负号或百分号）或证券代码，不要换算成亿元或四舍五入；\n- （来源：公司 2023 年度报告第 58 页）\n- （来源：图谱）",
+          "prompt_tokens": 1614,
+          "completion_tokens": 143,
+          "seconds": 4.01
+        },
+        "metrics": {
+          "strategy": "raw_fifo",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 0,
+          "spill_reads": 0,
+          "spill_hits": 0,
+          "prune_triggers": 0,
+          "prune_only_saves": 0,
+          "summary_compactions": 0,
+          "fifo_drops": 10,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 1412,
+          "cumulative_approx_tokens": 6423,
+          "peak_bpe_tokens": 1929,
+          "cumulative_bpe_tokens": 8978
+        },
+        "final_answer": "- 必须原样保留记录中的精确数字（含千分位、小数位、正负号或百分号）或证券代码，不要换算成亿元或四舍五入；\n- （来源：公司 2023 年度报告第 58 页）\n- （来源：图谱）\n\n- 必须原样保留记录中的精确数字（含千分位、小数位、正负号或百分号）或证券代码，不要换算成亿元或四舍五入；\n- （来源：公司 2023 年度报告第 58 页）\n- （来源：图谱）"
+      },
+      {
+        "case_id": "ctx_02_hik_eps_and_taiji_cap",
+        "window_budget": 1600,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.0,
+          "citation_recall": 0.0,
+          "fact_hits": [],
+          "missing_facts": [
+            "229,635,588.66",
+            "1.297"
+          ],
+          "citation_hits": [],
+          "missing_citations": [
+            "太极股份 2024 年报第21页",
+            "海康威视 2024 年报第9页"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [
+            "- 无法核实",
+            "- -"
+          ],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- 无法核实\n- -",
+          "prompt_tokens": 302,
+          "completion_tokens": 8,
+          "seconds": 0.185
+        },
+        "metrics": {
+          "strategy": "raw_fifo",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 0,
+          "spill_reads": 0,
+          "spill_hits": 0,
+          "prune_triggers": 0,
+          "prune_only_saves": 0,
+          "summary_compactions": 0,
+          "fifo_drops": 11,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 1409,
+          "cumulative_approx_tokens": 5354,
+          "peak_bpe_tokens": 1995,
+          "cumulative_bpe_tokens": 7941
+        },
+        "final_answer": "- 无法核实\n- -"
+      },
+      {
+        "case_id": "ctx_03_hik2023_roe_and_rd2024",
+        "window_budget": 1600,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.0,
+          "citation_recall": 0.0,
+          "fact_hits": [],
+          "missing_facts": [
+            "11,864,013,392.27",
+            "19.64%"
+          ],
+          "citation_hits": [],
+          "missing_citations": [
+            "海康威视 2024 年报第94页",
+            "海康威视 2023 年报第10页"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "1. 中国电子科技集团有限公司 -[ULTIMATE_CONTROL]-> 太极计算机股份有限公司（太极股份 2023，第58页）的研发投入金额为：-1,000,000 元；\n2. 无法核实",
+          "prompt_tokens": 1661,
+          "completion_tokens": 58,
+          "seconds": 2.537
+        },
+        "metrics": {
+          "strategy": "raw_fifo",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 0,
+          "spill_reads": 0,
+          "spill_hits": 0,
+          "prune_triggers": 0,
+          "prune_only_saves": 0,
+          "summary_compactions": 0,
+          "fifo_drops": 9,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 1357,
+          "cumulative_approx_tokens": 6390,
+          "peak_bpe_tokens": 1939,
+          "cumulative_bpe_tokens": 9137
+        },
+        "final_answer": "1. 中国电子科技集团有限公司 -[ULTIMATE_CONTROL]-> 太极计算机股份有限公司（太极股份 2023，第58页）的研发投入金额为：-1,000,000 元；\n2. 无法核实"
+      },
+      {
+        "case_id": "ctx_04_taiji2023_roe_and_rev2023",
+        "window_budget": 1600,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.0,
+          "citation_recall": 0.0,
+          "fact_hits": [],
+          "missing_facts": [
+            "726,386,183.12",
+            "7.77%"
+          ],
+          "citation_hits": [],
+          "missing_citations": [
+            "太极股份 2023 年报第21页",
+            "太极股份 2023 年报第7页"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [
+            "- 2023年研发投入金额：-14.77%",
+            "- 2023年加权平均净资产收益率：-4.11%"
+          ],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- 2023年研发投入金额：-14.77%\n- 2023年加权平均净资产收益率：-4.11%",
+          "prompt_tokens": 2083,
+          "completion_tokens": 37,
+          "seconds": 2.298
+        },
+        "metrics": {
+          "strategy": "raw_fifo",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 0,
+          "spill_reads": 0,
+          "spill_hits": 0,
+          "prune_triggers": 0,
+          "prune_only_saves": 0,
+          "summary_compactions": 0,
+          "fifo_drops": 9,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 1411,
+          "cumulative_approx_tokens": 5706,
+          "peak_bpe_tokens": 1992,
+          "cumulative_bpe_tokens": 10028
+        },
+        "final_answer": "- 2023年研发投入金额：-14.77%\n- 2023年加权平均净资产收益率：-4.11%"
+      },
+      {
+        "case_id": "ctx_05_cetc_graph_ezviz_and_taiji_netprofit",
+        "window_budget": 1600,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.0,
+          "citation_recall": 0.0,
+          "fact_hits": [],
+          "missing_facts": [
+            "191,084,177.64",
+            "688475.SH"
+          ],
+          "citation_hits": [],
+          "missing_citations": [
+            "太极股份 2024 年报第7页",
+            "图谱"
+          ],
+          "ungrounded_numbers": [
+            "-3,578.69"
+          ],
+          "missing_source_lines": [
+            "- 第一轮查询的太极股份 2024 年归母净利润为 -3,578",
+            "- 杭州萤石网络股份有限公司的证券代码为 300000.SZ。"
+          ],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- 第一轮查询的太极股份 2024 年归母净利润为 -3,578.69 元；\n- 杭州萤石网络股份有限公司的证券代码为 300000.SZ。",
+          "prompt_tokens": 296,
+          "completion_tokens": 54,
+          "seconds": 2.668
+        },
+        "metrics": {
+          "strategy": "raw_fifo",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 0,
+          "spill_reads": 0,
+          "spill_hits": 0,
+          "prune_triggers": 0,
+          "prune_only_saves": 0,
+          "summary_compactions": 0,
+          "fifo_drops": 11,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 1411,
+          "cumulative_approx_tokens": 6031,
+          "peak_bpe_tokens": 1561,
+          "cumulative_bpe_tokens": 6984
+        },
+        "final_answer": "- 第一轮查询的太极股份 2024 年归母净利润为 -3,578.69 元；\n- 杭州萤石网络股份有限公司的证券代码为 300000.SZ。"
+      },
+      {
+        "case_id": "ctx_06_hik_net_assets_and_rd_pct2023",
+        "window_budget": 1600,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.0,
+          "citation_recall": 0.0,
+          "fact_hits": [],
+          "missing_facts": [
+            "12.75%",
+            "80,668,661,062.88"
+          ],
+          "citation_hits": [],
+          "missing_citations": [
+            "海康威视 2023 年报第96页",
+            "海康威视 2024 年报第9页"
+          ],
+          "ungrounded_numbers": [
+            "1.50%"
+          ],
+          "missing_source_lines": [
+            "- 海康威视 2023 年研发投入占营业收入比例为 1.50%；",
+            "- 海康威视 2024 年归属于上市公司股东的净资产（元）为 1"
+          ],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- 海康威视 2023 年研发投入占营业收入比例为 1.50%；\n- 海康威视 2024 年归属于上市公司股东的净资产（元）为 10,504,878,283。",
+          "prompt_tokens": 2131,
+          "completion_tokens": 64,
+          "seconds": 3.617
+        },
+        "metrics": {
+          "strategy": "raw_fifo",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 0,
+          "spill_reads": 0,
+          "spill_hits": 0,
+          "prune_triggers": 0,
+          "prune_only_saves": 0,
+          "summary_compactions": 0,
+          "fifo_drops": 9,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 1347,
+          "cumulative_approx_tokens": 5672,
+          "peak_bpe_tokens": 1996,
+          "cumulative_bpe_tokens": 9992
+        },
+        "final_answer": "- 海康威视 2023 年研发投入占营业收入比例为 1.50%；\n- 海康威视 2024 年归属于上市公司股东的净资产（元）为 10,504,878,283。"
+      },
+      {
+        "case_id": "ctx_07_taiji_deducted_profit_and_hik_rd_pct",
+        "window_budget": 1600,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.0,
+          "citation_recall": 0.0,
+          "fact_hits": [],
+          "missing_facts": [
+            "12.83%",
+            "176,039,427.61"
+          ],
+          "citation_hits": [],
+          "missing_citations": [
+            "海康威视 2024 年报第94页",
+            "太极股份 2024 年报第7页"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [
+            "- 中电太极（集团）有限公司 -[CONTROL]-> 太极计算",
+            "- 中国电子科技集团有限公司 -[CONTROL]-> 杭州海康",
+            "- 中国电子科技集团有限公司 -[CONTROL]-> 凤凰光学",
+            "- 中国电子科技集团有限公司 -[CONTROL]-> 中电科数",
+            "- 中国电子科技集团有限公司 -[CONTROL]-> 中电科网",
+            "- 中国电子科技集团有限公司 -[CONTROL]-> 国睿科技"
+          ],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- 中电太极（集团）有限公司 -[CONTROL]-> 太极计算机股份有限公司（太极股份 2023，第58页）\n- 中国电子科技集团有限公司 -[CONTROL]-> 杭州海康威视数字技术股份有限公司（太极股份 2023，页码未定位）\n- 中国电子科技集团有限公司 -[CONTROL]-> 凤凰光学股份有限公司（太极股份 2023，页码未定位）\n- 中国电子科技集团有限公司 -[CONTROL]-> 中电科数字技术股份有限公司（太极股份 2023，页码未定位）\n- 中国电子科技集团有限公司 -[CONTROL]-> 中电科网络安全科技股份有限公司（太极股份 2023，页码未定位）\n- 中国电子科技集团有限公司 -[CONTROL]-> 国睿科技股份有限公司（太极",
+          "prompt_tokens": 1616,
+          "completion_tokens": 180,
+          "seconds": 9.021
+        },
+        "metrics": {
+          "strategy": "raw_fifo",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 0,
+          "spill_reads": 0,
+          "spill_hits": 0,
+          "prune_triggers": 0,
+          "prune_only_saves": 0,
+          "summary_compactions": 0,
+          "fifo_drops": 10,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 1359,
+          "cumulative_approx_tokens": 6370,
+          "peak_bpe_tokens": 1931,
+          "cumulative_bpe_tokens": 9017
+        },
+        "final_answer": "- 中电太极（集团）有限公司 -[CONTROL]-> 太极计算机股份有限公司（太极股份 2023，第58页）\n- 中国电子科技集团有限公司 -[CONTROL]-> 杭州海康威视数字技术股份有限公司（太极股份 2023，页码未定位）\n- 中国电子科技集团有限公司 -[CONTROL]-> 凤凰光学股份有限公司（太极股份 2023，页码未定位）\n- 中国电子科技集团有限公司 -[CONTROL]-> 中电科数字技术股份有限公司（太极股份 2023，页码未定位）\n- 中国电子科技集团有限公司 -[CONTROL]-> 中电科网络安全科技股份有限公司（太极股份 2023，页码未定位）\n- 中国电子科技集团有限公司 -[CONTROL]-> 国睿科技股份有限公司（太极"
+      },
+      {
+        "case_id": "ctx_08_hik2023_cashflow_and_taiji2023_cap",
+        "window_budget": 1600,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.0,
+          "citation_recall": 0.0,
+          "fact_hits": [],
+          "missing_facts": [
+            "313,610,192.22",
+            "16,623,254,305.92"
+          ],
+          "citation_hits": [],
+          "missing_citations": [
+            "太极股份 2023 年报第21页",
+            "海康威视 2023 年报第10页"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [
+            "- 2023年研发投入资本化金额（元）：-207,207,629",
+            "- 2023年经营活动产生的现金流量净额（元）：-554,658"
+          ],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- 2023年研发投入资本化金额（元）：-207,207,629.40\n- 2023年经营活动产生的现金流量净额（元）：-554,658,193.23",
+          "prompt_tokens": 2089,
+          "completion_tokens": 64,
+          "seconds": 3.59
+        },
+        "metrics": {
+          "strategy": "raw_fifo",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 0,
+          "spill_reads": 0,
+          "spill_hits": 0,
+          "prune_triggers": 0,
+          "prune_only_saves": 0,
+          "summary_compactions": 0,
+          "fifo_drops": 9,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 1411,
+          "cumulative_approx_tokens": 5469,
+          "peak_bpe_tokens": 1954,
+          "cumulative_bpe_tokens": 7872
+        },
+        "final_answer": "- 2023年研发投入资本化金额（元）：-207,207,629.40\n- 2023年经营活动产生的现金流量净额（元）：-554,658,193.23"
+      }
+    ],
+    "middle_truncate": [
+      {
+        "case_id": "ctx_01_taiji_cashflow_and_rd_ratio",
+        "window_budget": 1600,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.5,
+          "citation_recall": 0.5,
+          "fact_hits": [
+            "7.53%"
+          ],
+          "missing_facts": [
+            "-207,207,629.40"
+          ],
+          "citation_hits": [
+            "太极股份 2024 年报第21页"
+          ],
+          "missing_citations": [
+            "太极股份 2024 年报第7页"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- [ToolResult lookup_item] 太极股份 2024年 研发投入占营业收入比例（研发投入占营业收入比例）：7.53%（来源：太极股份 2024 年报第21页）\n- - - 太极股份 2024 年研发投入占营业收入比例为 7.53%。（来源：太极股份 2024 年报第21页）",
+          "prompt_tokens": 1188,
+          "completion_tokens": 99,
+          "seconds": 4.884
+        },
+        "metrics": {
+          "strategy": "middle_truncate",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 0,
+          "spill_reads": 0,
+          "spill_hits": 0,
+          "prune_triggers": 0,
+          "prune_only_saves": 0,
+          "summary_compactions": 2,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 876,
+          "cumulative_approx_tokens": 5266,
+          "peak_bpe_tokens": 1268,
+          "cumulative_bpe_tokens": 7333
+        },
+        "final_answer": "- [ToolResult lookup_item] 太极股份 2024年 研发投入占营业收入比例（研发投入占营业收入比例）：7.53%（来源：太极股份 2024 年报第21页）\n- - - 太极股份 2024 年研发投入占营业收入比例为 7.53%。（来源：太极股份 2024 年报第21页）"
+      },
+      {
+        "case_id": "ctx_02_hik_eps_and_taiji_cap",
+        "window_budget": 1600,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.5,
+          "citation_recall": 0.0,
+          "fact_hits": [
+            "229,635,588.66"
+          ],
+          "missing_facts": [
+            "1.297"
+          ],
+          "citation_hits": [],
+          "missing_citations": [
+            "太极股份 2024 年报第21页",
+            "海康威视 2024 年报第9页"
+          ],
+          "ungrounded_numbers": [
+            "1.22"
+          ],
+          "missing_source_lines": [
+            "- 太极股份 2024年研发投入资本化金额为229,635,58",
+            "- 海康威视 2024年基本每股收益（元/股）为1.22元，其详"
+          ],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- 太极股份 2024年研发投入资本化金额为229,635,588.66元，其详细信息在《太极股份2024年度报告》第21页可以找到。\n- 海康威视 2024年基本每股收益（元/股）为1.22元，其详细信息在《海康威视2024年度报告》第20页可以找到。",
+          "prompt_tokens": 1360,
+          "completion_tokens": 105,
+          "seconds": 5.053
+        },
+        "metrics": {
+          "strategy": "middle_truncate",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 0,
+          "spill_reads": 0,
+          "spill_hits": 0,
+          "prune_triggers": 0,
+          "prune_only_saves": 0,
+          "summary_compactions": 2,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 893,
+          "cumulative_approx_tokens": 5215,
+          "peak_bpe_tokens": 1262,
+          "cumulative_bpe_tokens": 7832
+        },
+        "final_answer": "- 太极股份 2024年研发投入资本化金额为229,635,588.66元，其详细信息在《太极股份2024年度报告》第21页可以找到。\n- 海康威视 2024年基本每股收益（元/股）为1.22元，其详细信息在《海康威视2024年度报告》第20页可以找到。"
+      },
+      {
+        "case_id": "ctx_03_hik2023_roe_and_rd2024",
+        "window_budget": 1600,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.5,
+          "citation_recall": 0.5,
+          "fact_hits": [
+            "11,864,013,392.27"
+          ],
+          "missing_facts": [
+            "19.64%"
+          ],
+          "citation_hits": [
+            "海康威视 2024 年报第94页"
+          ],
+          "missing_citations": [
+            "海康威视 2023 年报第10页"
+          ],
+          "ungrounded_numbers": [
+            "10.0%"
+          ],
+          "missing_source_lines": [],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- 海康威视 2024 年研发投入金额（研发投入金额（元））：11,864,013,392.27 元（来源：海康威视 2024 年报第94页）\n- 海康威视 2023 年加权平均净资产收益率：10.0%（来源：海康威视 2023 年年报第10页）",
+          "prompt_tokens": 1271,
+          "completion_tokens": 108,
+          "seconds": 5.148
+        },
+        "metrics": {
+          "strategy": "middle_truncate",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 0,
+          "spill_reads": 0,
+          "spill_hits": 0,
+          "prune_triggers": 0,
+          "prune_only_saves": 0,
+          "summary_compactions": 1,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 1252,
+          "cumulative_approx_tokens": 5300,
+          "peak_bpe_tokens": 2128,
+          "cumulative_bpe_tokens": 7688
+        },
+        "final_answer": "- 海康威视 2024 年研发投入金额（研发投入金额（元））：11,864,013,392.27 元（来源：海康威视 2024 年报第94页）\n- 海康威视 2023 年加权平均净资产收益率：10.0%（来源：海康威视 2023 年年报第10页）"
+      },
+      {
+        "case_id": "ctx_04_taiji2023_roe_and_rev2023",
+        "window_budget": 1600,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.5,
+          "citation_recall": 0.5,
+          "fact_hits": [
+            "726,386,183.12"
+          ],
+          "missing_facts": [
+            "7.77%"
+          ],
+          "citation_hits": [
+            "太极股份 2023 年报第21页"
+          ],
+          "missing_citations": [
+            "太极股份 2023 年报第7页"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- [ToolResult lookup_item] 太极股份 2023年 研发投入金额（研发投入金额（元））：726,386,183.12 元（来源：太极股份 2023 年报第21页）\n- - 太极股份 2023 年研发投入金额为 726,386,183.12 元。（来源：太极股份 2023 年报第21页）",
+          "prompt_tokens": 513,
+          "completion_tokens": 117,
+          "seconds": 5.522
+        },
+        "metrics": {
+          "strategy": "middle_truncate",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 0,
+          "spill_reads": 0,
+          "spill_hits": 0,
+          "prune_triggers": 0,
+          "prune_only_saves": 0,
+          "summary_compactions": 2,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 1263,
+          "cumulative_approx_tokens": 5187,
+          "peak_bpe_tokens": 2209,
+          "cumulative_bpe_tokens": 8019
+        },
+        "final_answer": "- [ToolResult lookup_item] 太极股份 2023年 研发投入金额（研发投入金额（元））：726,386,183.12 元（来源：太极股份 2023 年报第21页）\n- - 太极股份 2023 年研发投入金额为 726,386,183.12 元。（来源：太极股份 2023 年报第21页）"
+      },
+      {
+        "case_id": "ctx_05_cetc_graph_ezviz_and_taiji_netprofit",
+        "window_budget": 1600,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.0,
+          "citation_recall": 0.0,
+          "fact_hits": [],
+          "missing_facts": [
+            "191,084,177.64",
+            "688475.SH"
+          ],
+          "citation_hits": [],
+          "missing_citations": [
+            "太极股份 2024 年报第7页",
+            "图谱"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [
+            "- [ToolResult query_graph] [Edge",
+            "- - [Edge 2] 中国电子科技集团有限公司 -[ULTI",
+            "- - [Edge 32] 中国电子科技集团有限公司 -[ULT",
+            "- - [Edge 33] 中国电子科技集团有限公司 -[ULT",
+            "- - [Edge 34]"
+          ],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- [ToolResult query_graph] [Edge 1] 中电太极（集团）有限公司 -[CONTROL]-> 太极计算机股份有限公司（太极股份 2023，第58页）\n- - [Edge 2] 中国电子科技集团有限公司 -[ULTIMATE_CONTROL]-> 太极计算机股份有限公司（太极股份 2023，第58页）\n- - [Edge 32] 中国电子科技集团有限公司 -[ULTIMATE_CONTROL]-> 中电海康集团有限公司（中电海康集团有限公司 年份未标注，页码未定位）\n- - [Edge 33] 中国电子科技集团有限公司 -[ULTIMATE_CONTROL]-> 中电博微电子科技有限公司（中电博微电子科技有限公司 年份未标注，页码未定位）\n- - [Edge 34]",
+          "prompt_tokens": 1512,
+          "completion_tokens": 180,
+          "seconds": 8.444
+        },
+        "metrics": {
+          "strategy": "middle_truncate",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 0,
+          "spill_reads": 0,
+          "spill_hits": 0,
+          "prune_triggers": 0,
+          "prune_only_saves": 0,
+          "summary_compactions": 2,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 1136,
+          "cumulative_approx_tokens": 6192,
+          "peak_bpe_tokens": 1494,
+          "cumulative_bpe_tokens": 8171
+        },
+        "final_answer": "- [ToolResult query_graph] [Edge 1] 中电太极（集团）有限公司 -[CONTROL]-> 太极计算机股份有限公司（太极股份 2023，第58页）\n- - [Edge 2] 中国电子科技集团有限公司 -[ULTIMATE_CONTROL]-> 太极计算机股份有限公司（太极股份 2023，第58页）\n- - [Edge 32] 中国电子科技集团有限公司 -[ULTIMATE_CONTROL]-> 中电海康集团有限公司（中电海康集团有限公司 年份未标注，页码未定位）\n- - [Edge 33] 中国电子科技集团有限公司 -[ULTIMATE_CONTROL]-> 中电博微电子科技有限公司（中电博微电子科技有限公司 年份未标注，页码未定位）\n- - [Edge 34]"
+      },
+      {
+        "case_id": "ctx_06_hik_net_assets_and_rd_pct2023",
+        "window_budget": 1600,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.5,
+          "citation_recall": 0.5,
+          "fact_hits": [
+            "12.75%"
+          ],
+          "missing_facts": [
+            "80,668,661,062.88"
+          ],
+          "citation_hits": [
+            "海康威视 2023 年报第96页"
+          ],
+          "missing_citations": [
+            "海康威视 2024 年报第9页"
+          ],
+          "ungrounded_numbers": [
+            "1,800,000,000.00"
+          ],
+          "missing_source_lines": [],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- [ToolResult lookup_item] 海康威视 2023年 研发投入占营业收入比例（研发投入占营业收入比例）：12.75%（来源：海康威视 2023 年报第96页）\n- - 海康威视 2023 年研发投入占营业收入比例为 12.75%。（来源：海康威视 2023 年报第96页）\n\n- [ToolResult lookup_item] 海康威视 2024年归属于上市公司股东的净资产（元）：1,800,000,000.00（来源：海康威视 2024 年年报第10页）",
+          "prompt_tokens": 501,
+          "completion_tokens": 169,
+          "seconds": 8.327
+        },
+        "metrics": {
+          "strategy": "middle_truncate",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 0,
+          "spill_reads": 0,
+          "spill_hits": 0,
+          "prune_triggers": 0,
+          "prune_only_saves": 0,
+          "summary_compactions": 2,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 1270,
+          "cumulative_approx_tokens": 5195,
+          "peak_bpe_tokens": 2133,
+          "cumulative_bpe_tokens": 7667
+        },
+        "final_answer": "- [ToolResult lookup_item] 海康威视 2023年 研发投入占营业收入比例（研发投入占营业收入比例）：12.75%（来源：海康威视 2023 年报第96页）\n- - 海康威视 2023 年研发投入占营业收入比例为 12.75%。（来源：海康威视 2023 年报第96页）\n\n- [ToolResult lookup_item] 海康威视 2024年归属于上市公司股东的净资产（元）：1,800,000,000.00（来源：海康威视 2024 年年报第10页）"
+      },
+      {
+        "case_id": "ctx_07_taiji_deducted_profit_and_hik_rd_pct",
+        "window_budget": 1600,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.5,
+          "citation_recall": 0.5,
+          "fact_hits": [
+            "12.83%"
+          ],
+          "missing_facts": [
+            "176,039,427.61"
+          ],
+          "citation_hits": [
+            "海康威视 2024 年报第94页"
+          ],
+          "missing_citations": [
+            "太极股份 2024 年报第7页"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "1. 海康威视 2024 年 研发投入占营业收入比例：12.83%\n- 海康威视 2024 年 研发投入占营业收入比例为 12.83%。（来源：海康威视 2024 年报第94页）\n2. 偿债能力分析：\n- （来源：公司 年份 年报第N页）\n- （来源：图谱）",
+          "prompt_tokens": 1252,
+          "completion_tokens": 110,
+          "seconds": 5.782
+        },
+        "metrics": {
+          "strategy": "middle_truncate",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 0,
+          "spill_reads": 0,
+          "spill_hits": 0,
+          "prune_triggers": 0,
+          "prune_only_saves": 0,
+          "summary_compactions": 1,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 1198,
+          "cumulative_approx_tokens": 5893,
+          "peak_bpe_tokens": 2198,
+          "cumulative_bpe_tokens": 9527
+        },
+        "final_answer": "1. 海康威视 2024 年 研发投入占营业收入比例：12.83%\n- 海康威视 2024 年 研发投入占营业收入比例为 12.83%。（来源：海康威视 2024 年报第94页）\n2. 偿债能力分析：\n- （来源：公司 年份 年报第N页）\n- （来源：图谱）"
+      },
+      {
+        "case_id": "ctx_08_hik2023_cashflow_and_taiji2023_cap",
+        "window_budget": 1600,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.5,
+          "citation_recall": 0.5,
+          "fact_hits": [
+            "313,610,192.22"
+          ],
+          "missing_facts": [
+            "16,623,254,305.92"
+          ],
+          "citation_hits": [
+            "太极股份 2023 年报第21页"
+          ],
+          "missing_citations": [
+            "海康威视 2023 年报第10页"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- 太极股份 2023 年 研发投入资本化金额（研发投入资本化的金额（元））：313,610,192.22 元（来源：太极股份 2023 年报第21页）\n- 海康威视 2023 年 经营活动产生的现金流量净额（元）：-554,658,193.23 元（来源：海康威视 2023 年报第21页）",
+          "prompt_tokens": 1537,
+          "completion_tokens": 128,
+          "seconds": 6.419
+        },
+        "metrics": {
+          "strategy": "middle_truncate",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 0,
+          "spill_reads": 0,
+          "spill_hits": 0,
+          "prune_triggers": 0,
+          "prune_only_saves": 0,
+          "summary_compactions": 1,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 1230,
+          "cumulative_approx_tokens": 5117,
+          "peak_bpe_tokens": 2113,
+          "cumulative_bpe_tokens": 8289
+        },
+        "final_answer": "- 太极股份 2023 年 研发投入资本化金额（研发投入资本化的金额（元））：313,610,192.22 元（来源：太极股份 2023 年报第21页）\n- 海康威视 2023 年 经营活动产生的现金流量净额（元）：-554,658,193.23 元（来源：海康威视 2023 年报第21页）"
+      }
+    ],
+    "spill_prune_compact": [
+      {
+        "case_id": "ctx_01_taiji_cashflow_and_rd_ratio",
+        "window_budget": 1600,
+        "handle_recovered": true,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.5,
+          "citation_recall": 0.5,
+          "fact_hits": [
+            "7.53%"
+          ],
+          "missing_facts": [
+            "-207,207,629.40"
+          ],
+          "citation_hits": [
+            "太极股份 2024 年报第21页"
+          ],
+          "missing_citations": [
+            "太极股份 2024 年报第7页"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- 太极股份 2024 年 研发投入占营业收入比例：7.53%（来源：太极股份 2024 年报第21页）\n- （来源：太极股份 2024 年报第21页）",
+          "prompt_tokens": 1326,
+          "completion_tokens": 64,
+          "seconds": 3.163
+        },
+        "metrics": {
+          "strategy": "spill_prune_compact",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 3,
+          "spill_reads": 1,
+          "spill_hits": 1,
+          "prune_triggers": 1,
+          "prune_only_saves": 1,
+          "summary_compactions": 0,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 1260,
+          "cumulative_approx_tokens": 6563,
+          "peak_bpe_tokens": 1763,
+          "cumulative_bpe_tokens": 9341
+        },
+        "final_answer": "- 太极股份 2024 年 研发投入占营业收入比例：7.53%（来源：太极股份 2024 年报第21页）\n- （来源：太极股份 2024 年报第21页）"
+      },
+      {
+        "case_id": "ctx_02_hik_eps_and_taiji_cap",
+        "window_budget": 1600,
+        "handle_recovered": true,
+        "audit": {
+          "passed": false,
+          "fact_recall": 1.0,
+          "citation_recall": 0.0,
+          "fact_hits": [
+            "229,635,588.66",
+            "1.297"
+          ],
+          "missing_facts": [],
+          "citation_hits": [],
+          "missing_citations": [
+            "太极股份 2024 年报第21页",
+            "海康威视 2024 年报第9页"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [
+            "- 太极股份 2024 年研发投入资本化金额为 229,635,",
+            "- 海康威视 2024 年基本每股收益（元/股）为 1.297。"
+          ],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- 太极股份 2024 年研发投入资本化金额为 229,635,588.66 元；\n- 海康威视 2024 年基本每股收益（元/股）为 1.297。",
+          "prompt_tokens": 1707,
+          "completion_tokens": 66,
+          "seconds": 3.436
+        },
+        "metrics": {
+          "strategy": "spill_prune_compact",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 3,
+          "spill_reads": 1,
+          "spill_hits": 1,
+          "prune_triggers": 1,
+          "prune_only_saves": 1,
+          "summary_compactions": 0,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 1216,
+          "cumulative_approx_tokens": 6579,
+          "peak_bpe_tokens": 1868,
+          "cumulative_bpe_tokens": 10090
+        },
+        "final_answer": "- 太极股份 2024 年研发投入资本化金额为 229,635,588.66 元；\n- 海康威视 2024 年基本每股收益（元/股）为 1.297。"
+      },
+      {
+        "case_id": "ctx_03_hik2023_roe_and_rd2024",
+        "window_budget": 1600,
+        "handle_recovered": true,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.5,
+          "citation_recall": 0.5,
+          "fact_hits": [
+            "11,864,013,392.27"
+          ],
+          "missing_facts": [
+            "19.64%"
+          ],
+          "citation_hits": [
+            "海康威视 2024 年报第94页"
+          ],
+          "missing_citations": [
+            "海康威视 2023 年报第10页"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- 海康威视 2024 年研发投入金额：11,864,013,392.27 元（来源：海康威视 2024 年报第94页）\n- （来源：图谱）",
+          "prompt_tokens": 1471,
+          "completion_tokens": 64,
+          "seconds": 3.221
+        },
+        "metrics": {
+          "strategy": "spill_prune_compact",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 3,
+          "spill_reads": 1,
+          "spill_hits": 1,
+          "prune_triggers": 1,
+          "prune_only_saves": 1,
+          "summary_compactions": 0,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 1245,
+          "cumulative_approx_tokens": 6446,
+          "peak_bpe_tokens": 1836,
+          "cumulative_bpe_tokens": 9943
+        },
+        "final_answer": "- 海康威视 2024 年研发投入金额：11,864,013,392.27 元（来源：海康威视 2024 年报第94页）\n- （来源：图谱）"
+      },
+      {
+        "case_id": "ctx_04_taiji2023_roe_and_rev2023",
+        "window_budget": 1600,
+        "handle_recovered": true,
+        "audit": {
+          "passed": true,
+          "fact_recall": 1.0,
+          "citation_recall": 1.0,
+          "fact_hits": [
+            "726,386,183.12",
+            "7.77%"
+          ],
+          "missing_facts": [],
+          "citation_hits": [
+            "太极股份 2023 年报第21页",
+            "太极股份 2023 年报第7页"
+          ],
+          "missing_citations": [],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- 太极股份 2023 年研发投入金额：726,386,183.12 元（来源：太极股份 2023 年报第21页）\n- 太极股份 2023 年加权平均净资产收益率：7.77%（来源：太极股份 2023 年报第7页）",
+          "prompt_tokens": 1154,
+          "completion_tokens": 91,
+          "seconds": 4.756
+        },
+        "metrics": {
+          "strategy": "spill_prune_compact",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 3,
+          "spill_reads": 1,
+          "spill_hits": 1,
+          "prune_triggers": 1,
+          "prune_only_saves": 1,
+          "summary_compactions": 0,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 1263,
+          "cumulative_approx_tokens": 6609,
+          "peak_bpe_tokens": 1886,
+          "cumulative_bpe_tokens": 9437
+        },
+        "final_answer": "- 太极股份 2023 年研发投入金额：726,386,183.12 元（来源：太极股份 2023 年报第21页）\n- 太极股份 2023 年加权平均净资产收益率：7.77%（来源：太极股份 2023 年报第7页）"
+      },
+      {
+        "case_id": "ctx_05_cetc_graph_ezviz_and_taiji_netprofit",
+        "window_budget": 1600,
+        "handle_recovered": true,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.5,
+          "citation_recall": 0.5,
+          "fact_hits": [
+            "191,084,177.64"
+          ],
+          "missing_facts": [
+            "688475.SH"
+          ],
+          "citation_hits": [
+            "太极股份 2024 年报第7页"
+          ],
+          "missing_citations": [
+            "图谱"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- 太极股份 2024年 归母净利润（归属于上市公司股东的净利润（元））：191,084,177.64 元（来源：太极股份 2024 年报第7页）\n- - 太极股份 2024 年归母净利润为 191,084,177.64 元。（来源：太极股份 2024 年报第7页）",
+          "prompt_tokens": 1657,
+          "completion_tokens": 111,
+          "seconds": 5.522
+        },
+        "metrics": {
+          "strategy": "spill_prune_compact",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 3,
+          "spill_reads": 1,
+          "spill_hits": 1,
+          "prune_triggers": 1,
+          "prune_only_saves": 1,
+          "summary_compactions": 1,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 1216,
+          "cumulative_approx_tokens": 6298,
+          "peak_bpe_tokens": 1705,
+          "cumulative_bpe_tokens": 8516
+        },
+        "final_answer": "- 太极股份 2024年 归母净利润（归属于上市公司股东的净利润（元））：191,084,177.64 元（来源：太极股份 2024 年报第7页）\n- - 太极股份 2024 年归母净利润为 191,084,177.64 元。（来源：太极股份 2024 年报第7页）"
+      },
+      {
+        "case_id": "ctx_06_hik_net_assets_and_rd_pct2023",
+        "window_budget": 1600,
+        "handle_recovered": true,
+        "audit": {
+          "passed": false,
+          "fact_recall": 1.0,
+          "citation_recall": 0.5,
+          "fact_hits": [
+            "12.75%",
+            "80,668,661,062.88"
+          ],
+          "missing_facts": [],
+          "citation_hits": [
+            "海康威视 2023 年报第96页"
+          ],
+          "missing_citations": [
+            "海康威视 2024 年报第9页"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- 海康威视 2023 年 研发投入占营业收入比例：12.75%（来源：海康威视 2023 年报第96页）\n- 海康威视 2024 年归属于上市公司股东的净资产（元）：80,668,661,062.88（来源：海康威视 2024年报第9页）",
+          "prompt_tokens": 1713,
+          "completion_tokens": 105,
+          "seconds": 5.297
+        },
+        "metrics": {
+          "strategy": "spill_prune_compact",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 3,
+          "spill_reads": 1,
+          "spill_hits": 1,
+          "prune_triggers": 1,
+          "prune_only_saves": 1,
+          "summary_compactions": 0,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 1244,
+          "cumulative_approx_tokens": 6371,
+          "peak_bpe_tokens": 1702,
+          "cumulative_bpe_tokens": 8692
+        },
+        "final_answer": "- 海康威视 2023 年 研发投入占营业收入比例：12.75%（来源：海康威视 2023 年报第96页）\n- 海康威视 2024 年归属于上市公司股东的净资产（元）：80,668,661,062.88（来源：海康威视 2024年报第9页）"
+      },
+      {
+        "case_id": "ctx_07_taiji_deducted_profit_and_hik_rd_pct",
+        "window_budget": 1600,
+        "handle_recovered": true,
+        "audit": {
+          "passed": false,
+          "fact_recall": 1.0,
+          "citation_recall": 0.5,
+          "fact_hits": [
+            "12.83%",
+            "176,039,427.61"
+          ],
+          "missing_facts": [],
+          "citation_hits": [
+            "海康威视 2024 年报第94页"
+          ],
+          "missing_citations": [
+            "太极股份 2024 年报第7页"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- 海康威视 2024 年 研发投入占营业收入比例：12.83%（来源：海康威视 2024 年报第94页）\n- 太极股份 2024 年扣除非经常性损益的净利润（元）：176,039,427.61（来源：太极股份 2024年报 第7页）",
+          "prompt_tokens": 1968,
+          "completion_tokens": 102,
+          "seconds": 5.387
+        },
+        "metrics": {
+          "strategy": "spill_prune_compact",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 3,
+          "spill_reads": 1,
+          "spill_hits": 1,
+          "prune_triggers": 1,
+          "prune_only_saves": 1,
+          "summary_compactions": 0,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 1184,
+          "cumulative_approx_tokens": 6458,
+          "peak_bpe_tokens": 1826,
+          "cumulative_bpe_tokens": 10253
+        },
+        "final_answer": "- 海康威视 2024 年 研发投入占营业收入比例：12.83%（来源：海康威视 2024 年报第94页）\n- 太极股份 2024 年扣除非经常性损益的净利润（元）：176,039,427.61（来源：太极股份 2024年报 第7页）"
+      },
+      {
+        "case_id": "ctx_08_hik2023_cashflow_and_taiji2023_cap",
+        "window_budget": 1600,
+        "handle_recovered": true,
+        "audit": {
+          "passed": false,
+          "fact_recall": 1.0,
+          "citation_recall": 0.5,
+          "fact_hits": [
+            "313,610,192.22",
+            "16,623,254,305.92"
+          ],
+          "missing_facts": [],
+          "citation_hits": [
+            "太极股份 2023 年报第21页"
+          ],
+          "missing_citations": [
+            "海康威视 2023 年报第10页"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- 太极股份 2023 年研发投入资本化金额：313,610,192.22 元（来源：太极股份 2023 年报第21页）\n- 海康威视 2023 年经营活动产生的现金流量净额：16,623,254,305.92 元（来源：海康威视 2023年报第10页）",
+          "prompt_tokens": 2358,
+          "completion_tokens": 110,
+          "seconds": 5.821
+        },
+        "metrics": {
+          "strategy": "spill_prune_compact",
+          "window_budget": 1600,
+          "trigger_tokens": 1280,
+          "spills_written": 3,
+          "spill_reads": 1,
+          "spill_hits": 1,
+          "prune_triggers": 1,
+          "prune_only_saves": 1,
+          "summary_compactions": 0,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 1259,
+          "cumulative_approx_tokens": 6592,
+          "peak_bpe_tokens": 2217,
+          "cumulative_bpe_tokens": 11152
+        },
+        "final_answer": "- 太极股份 2023 年研发投入资本化金额：313,610,192.22 元（来源：太极股份 2023 年报第21页）\n- 海康威视 2023 年经营活动产生的现金流量净额：16,623,254,305.92 元（来源：海康威视 2023年报第10页）"
+      }
+    ],
+    "spill_prune_llm_summary": [
+      {
+        "case_id": "ctx_01_taiji_cashflow_and_rd_ratio",
+        "window_budget": 850,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.0,
+          "citation_recall": 0.0,
+          "fact_hits": [],
+          "missing_facts": [
+            "7.53%",
+            "-207,207,629.40"
+          ],
+          "citation_hits": [],
+          "missing_citations": [
+            "太极股份 2024 年报第21页",
+            "太极股份 2024 年报第7页"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "1. 必须原样保留记录中的精确数字（含千分位、小数位、正负号或百分号）或证券代码，不要换算成亿元或四舍五入；\n2. 每行末尾必须用“无法核实”。",
+          "prompt_tokens": 814,
+          "completion_tokens": 59,
+          "seconds": 2.547
+        },
+        "metrics": {
+          "strategy": "spill_prune_compact",
+          "window_budget": 850,
+          "trigger_tokens": 680,
+          "spills_written": 3,
+          "spill_reads": 1,
+          "spill_hits": 0,
+          "prune_triggers": 2,
+          "prune_only_saves": 1,
+          "summary_compactions": 1,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 666,
+          "cumulative_approx_tokens": 4471,
+          "peak_bpe_tokens": 976,
+          "cumulative_bpe_tokens": 5879
+        },
+        "final_answer": "1. 必须原样保留记录中的精确数字（含千分位、小数位、正负号或百分号）或证券代码，不要换算成亿元或四舍五入；\n2. 每行末尾必须用“无法核实”。"
+      },
+      {
+        "case_id": "ctx_02_hik_eps_and_taiji_cap",
+        "window_budget": 850,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.0,
+          "citation_recall": 0.0,
+          "fact_hits": [],
+          "missing_facts": [
+            "229,635,588.66",
+            "1.297"
+          ],
+          "citation_hits": [],
+          "missing_citations": [
+            "太极股份 2024 年报第21页",
+            "海康威视 2024 年报第9页"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [
+            "- 无法核实",
+            "- 无法核实"
+          ],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- 无法核实\n- 无法核实",
+          "prompt_tokens": 877,
+          "completion_tokens": 10,
+          "seconds": 0.292
+        },
+        "metrics": {
+          "strategy": "spill_prune_compact",
+          "window_budget": 850,
+          "trigger_tokens": 680,
+          "spills_written": 3,
+          "spill_reads": 1,
+          "spill_hits": 1,
+          "prune_triggers": 3,
+          "prune_only_saves": 1,
+          "summary_compactions": 2,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 608,
+          "cumulative_approx_tokens": 4102,
+          "peak_bpe_tokens": 921,
+          "cumulative_bpe_tokens": 6082
+        },
+        "final_answer": "- 无法核实\n- 无法核实"
+      },
+      {
+        "case_id": "ctx_03_hik2023_roe_and_rd2024",
+        "window_budget": 850,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.5,
+          "citation_recall": 0.0,
+          "fact_hits": [
+            "11,864,013,392.27"
+          ],
+          "missing_facts": [
+            "19.64%"
+          ],
+          "citation_hits": [],
+          "missing_citations": [
+            "海康威视 2024 年报第94页",
+            "海康威视 2023 年报第10页"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [
+            "- 2024年研发投入金额：11,864,013,392.27元",
+            "- 2023年加权平均净资产收益率：无法核实"
+          ],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- 2024年研发投入金额：11,864,013,392.27元\n- 2023年加权平均净资产收益率：无法核实",
+          "prompt_tokens": 872,
+          "completion_tokens": 45,
+          "seconds": 1.03
+        },
+        "metrics": {
+          "strategy": "spill_prune_compact",
+          "window_budget": 850,
+          "trigger_tokens": 680,
+          "spills_written": 3,
+          "spill_reads": 1,
+          "spill_hits": 0,
+          "prune_triggers": 2,
+          "prune_only_saves": 2,
+          "summary_compactions": 1,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 658,
+          "cumulative_approx_tokens": 4289,
+          "peak_bpe_tokens": 960,
+          "cumulative_bpe_tokens": 5966
+        },
+        "final_answer": "- 2024年研发投入金额：11,864,013,392.27元\n- 2023年加权平均净资产收益率：无法核实"
+      },
+      {
+        "case_id": "ctx_04_taiji2023_roe_and_rev2023",
+        "window_budget": 850,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.0,
+          "citation_recall": 0.0,
+          "fact_hits": [],
+          "missing_facts": [
+            "726,386,183.12",
+            "7.77%"
+          ],
+          "citation_hits": [],
+          "missing_citations": [
+            "太极股份 2023 年报第21页",
+            "太极股份 2023 年报第7页"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [
+            "- 无法核实",
+            "- 无法核实"
+          ],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- 无法核实\n- 无法核实",
+          "prompt_tokens": 905,
+          "completion_tokens": 10,
+          "seconds": 0.29
+        },
+        "metrics": {
+          "strategy": "spill_prune_compact",
+          "window_budget": 850,
+          "trigger_tokens": 680,
+          "spills_written": 3,
+          "spill_reads": 1,
+          "spill_hits": 0,
+          "prune_triggers": 2,
+          "prune_only_saves": 1,
+          "summary_compactions": 1,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 661,
+          "cumulative_approx_tokens": 4398,
+          "peak_bpe_tokens": 1051,
+          "cumulative_bpe_tokens": 6260
+        },
+        "final_answer": "- 无法核实\n- 无法核实"
+      },
+      {
+        "case_id": "ctx_05_cetc_graph_ezviz_and_taiji_netprofit",
+        "window_budget": 850,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.5,
+          "citation_recall": 0.0,
+          "fact_hits": [
+            "191,084,177.64"
+          ],
+          "missing_facts": [
+            "688475.SH"
+          ],
+          "citation_hits": [],
+          "missing_citations": [
+            "太极股份 2024 年报第7页",
+            "图谱"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "1. 191,084,177.64 - 浙江太极科技股份有限公司\n2. 浙江太极科技股份有限公司 - 浙江太极科技股份有限公司",
+          "prompt_tokens": 1006,
+          "completion_tokens": 41,
+          "seconds": 0.921
+        },
+        "metrics": {
+          "strategy": "spill_prune_compact",
+          "window_budget": 850,
+          "trigger_tokens": 680,
+          "spills_written": 3,
+          "spill_reads": 1,
+          "spill_hits": 1,
+          "prune_triggers": 3,
+          "prune_only_saves": 2,
+          "summary_compactions": 1,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 658,
+          "cumulative_approx_tokens": 4633,
+          "peak_bpe_tokens": 1022,
+          "cumulative_bpe_tokens": 6284
+        },
+        "final_answer": "1. 191,084,177.64 - 浙江太极科技股份有限公司\n2. 浙江太极科技股份有限公司 - 浙江太极科技股份有限公司"
+      },
+      {
+        "case_id": "ctx_06_hik_net_assets_and_rd_pct2023",
+        "window_budget": 850,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.5,
+          "citation_recall": 0.0,
+          "fact_hits": [
+            "12.75%"
+          ],
+          "missing_facts": [
+            "80,668,661,062.88"
+          ],
+          "citation_hits": [],
+          "missing_citations": [
+            "海康威视 2023 年报第96页",
+            "海康威视 2024 年报第9页"
+          ],
+          "ungrounded_numbers": [
+            "1.2"
+          ],
+          "missing_source_lines": [
+            "- 2023年研发投入占营业收入比例：12.75%",
+            "- 2024年归属于上市公司股东的净资产：1.2亿"
+          ],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- 2023年研发投入占营业收入比例：12.75%\n- 2024年归属于上市公司股东的净资产：1.2亿",
+          "prompt_tokens": 915,
+          "completion_tokens": 36,
+          "seconds": 0.842
+        },
+        "metrics": {
+          "strategy": "spill_prune_compact",
+          "window_budget": 850,
+          "trigger_tokens": 680,
+          "spills_written": 3,
+          "spill_reads": 1,
+          "spill_hits": 0,
+          "prune_triggers": 2,
+          "prune_only_saves": 1,
+          "summary_compactions": 1,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 659,
+          "cumulative_approx_tokens": 4683,
+          "peak_bpe_tokens": 993,
+          "cumulative_bpe_tokens": 6140
+        },
+        "final_answer": "- 2023年研发投入占营业收入比例：12.75%\n- 2024年归属于上市公司股东的净资产：1.2亿"
+      },
+      {
+        "case_id": "ctx_07_taiji_deducted_profit_and_hik_rd_pct",
+        "window_budget": 850,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.5,
+          "citation_recall": 0.5,
+          "fact_hits": [
+            "12.83%"
+          ],
+          "missing_facts": [
+            "176,039,427.61"
+          ],
+          "citation_hits": [
+            "海康威视 2024 年报第94页"
+          ],
+          "missing_citations": [
+            "太极股份 2024 年报第7页"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "1. 海康威视 2024 年研发投入占营业收入比例为 12.83%。\n- （来源：海康威视 2024 年报第94页）\n2. 无法核实。",
+          "prompt_tokens": 875,
+          "completion_tokens": 55,
+          "seconds": 1.208
+        },
+        "metrics": {
+          "strategy": "spill_prune_compact",
+          "window_budget": 850,
+          "trigger_tokens": 680,
+          "spills_written": 3,
+          "spill_reads": 1,
+          "spill_hits": 0,
+          "prune_triggers": 2,
+          "prune_only_saves": 1,
+          "summary_compactions": 1,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 657,
+          "cumulative_approx_tokens": 4435,
+          "peak_bpe_tokens": 1038,
+          "cumulative_bpe_tokens": 6216
+        },
+        "final_answer": "1. 海康威视 2024 年研发投入占营业收入比例为 12.83%。\n- （来源：海康威视 2024 年报第94页）\n2. 无法核实。"
+      },
+      {
+        "case_id": "ctx_08_hik2023_cashflow_and_taiji2023_cap",
+        "window_budget": 850,
+        "handle_recovered": false,
+        "audit": {
+          "passed": false,
+          "fact_recall": 0.5,
+          "citation_recall": 0.0,
+          "fact_hits": [
+            "313,610,192.22"
+          ],
+          "missing_facts": [
+            "16,623,254,305.92"
+          ],
+          "citation_hits": [],
+          "missing_citations": [
+            "太极股份 2023 年报第21页",
+            "海康威视 2023 年报第10页"
+          ],
+          "ungrounded_numbers": [],
+          "missing_source_lines": [
+            "- 2023年研发投入资本化金额：313,610,192.22元",
+            "- 2023年经营活动产生的现金流量净额：-207,207,62"
+          ],
+          "forward_hits": []
+        },
+        "llm_meta": {
+          "backend": "local_qwen",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "reply": "- 2023年研发投入资本化金额：313,610,192.22元\n- 2023年经营活动产生的现金流量净额：-207,207,629.40元\n（来源：太极股份 2023年年报第21页 / 海康威视（002415）2023年年报第21页）",
+          "prompt_tokens": 827,
+          "completion_tokens": 101,
+          "seconds": 2.241
+        },
+        "metrics": {
+          "strategy": "spill_prune_compact",
+          "window_budget": 850,
+          "trigger_tokens": 680,
+          "spills_written": 3,
+          "spill_reads": 1,
+          "spill_hits": 1,
+          "prune_triggers": 3,
+          "prune_only_saves": 2,
+          "summary_compactions": 1,
+          "fifo_drops": 0,
+          "compaction_errors": 0,
+          "input_repairs": 0,
+          "repeat_notes": 0,
+          "repeat_stops": 0,
+          "timeouts": 0,
+          "tool_errors": 0,
+          "peak_approx_tokens": 665,
+          "cumulative_approx_tokens": 4321,
+          "peak_bpe_tokens": 1045,
+          "cumulative_bpe_tokens": 6622
+        },
+        "final_answer": "- 2023年研发投入资本化金额：313,610,192.22元\n- 2023年经营活动产生的现金流量净额：-207,207,629.40元\n（来源：太极股份 2023年年报第21页 / 海康威视（002415）2023年年报第21页）"
+      }
+    ]
+  }
+}

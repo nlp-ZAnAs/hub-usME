@@ -1,0 +1,4 @@
+# 本地 GPU 真模型实验（固定模型 Qwen/Qwen2.5-0.5B-Instruct）与真实 BPE 分词统计依赖
+torch>=2.2
+transformers>=4.43
+tokenizers>=0.19
