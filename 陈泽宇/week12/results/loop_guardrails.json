@@ -1,0 +1,1302 @@
+{
+  "generated_at_utc": "2026-12-31T15:38:57.772837+00:00",
+  "total_cases": 12,
+  "passed_cases": 12,
+  "cases": [
+    {
+      "id": "loop_01_normal_chain",
+      "title": "正常取数与计算闭环",
+      "status": "completed",
+      "error_type": null,
+      "steps": 4,
+      "tool_calls": 3,
+      "checks": {
+        "completed": true,
+        "three_tools": true,
+        "zero_errors": true
+      },
+      "passed": true,
+      "metrics": {
+        "strategy": "spill_prune_compact",
+        "window_budget": 1600,
+        "trigger_tokens": 1280,
+        "spills_written": 0,
+        "spill_reads": 0,
+        "spill_hits": 0,
+        "prune_triggers": 0,
+        "prune_only_saves": 0,
+        "summary_compactions": 0,
+        "fifo_drops": 0,
+        "compaction_errors": 0,
+        "input_repairs": 0,
+        "repeat_notes": 0,
+        "repeat_stops": 0,
+        "timeouts": 0,
+        "tool_errors": 0,
+        "peak_approx_tokens": 205,
+        "cumulative_approx_tokens": 652,
+        "peak_bpe_tokens": 271,
+        "cumulative_bpe_tokens": 824
+      },
+      "turn_trace": {
+        "turn": 1,
+        "prompt": "计算太极股份 2024 年研发投入占营业收入比例并与披露值核对。",
+        "status": "completed",
+        "error_type": null,
+        "answer": "- 太极股份 2024 年研发占比复算为 7.53%。（来源：太极股份 2024 年报第7、21页）",
+        "steps": 4,
+        "tool_calls": 3,
+        "end_approx_tokens": 236,
+        "end_bpe_tokens": 319,
+        "active_handles": [],
+        "latency_ms": 2,
+        "step_events": [
+          {
+            "step": 1,
+            "action": "tool",
+            "requested_tool": "lookup_item",
+            "executed_tool": "lookup_item",
+            "ok": true,
+            "error_type": null,
+            "spill_handle": null,
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 107,
+            "bpe_prompt_tokens": 116,
+            "compaction": {
+              "before_tokens": 107,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 107
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 2,
+            "action": "tool",
+            "requested_tool": "lookup_item",
+            "executed_tool": "lookup_item",
+            "ok": true,
+            "error_type": null,
+            "spill_handle": null,
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 148,
+            "bpe_prompt_tokens": 184,
+            "compaction": {
+              "before_tokens": 148,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 148
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 3,
+            "action": "tool",
+            "requested_tool": "calculate",
+            "executed_tool": "calculate",
+            "ok": true,
+            "error_type": null,
+            "spill_handle": null,
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 192,
+            "bpe_prompt_tokens": 253,
+            "compaction": {
+              "before_tokens": 192,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 192
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 4,
+            "action": "final",
+            "approx_prompt_tokens": 205,
+            "bpe_prompt_tokens": 271,
+            "compaction": {
+              "before_tokens": 205,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 205
+            },
+            "model_usage": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop_02_alias_and_type_repair",
+      "title": "execute.before 别名与字符串参数自动修复及 <tool-repair> 反馈",
+      "status": "completed",
+      "error_type": null,
+      "steps": 3,
+      "tool_calls": 2,
+      "checks": {
+        "completed": true,
+        "repaired_twice": true,
+        "repair_tag_injected": true,
+        "zero_errors": true
+      },
+      "passed": true,
+      "metrics": {
+        "strategy": "spill_prune_compact",
+        "window_budget": 1600,
+        "trigger_tokens": 1280,
+        "spills_written": 0,
+        "spill_reads": 0,
+        "spill_hits": 0,
+        "prune_triggers": 0,
+        "prune_only_saves": 0,
+        "summary_compactions": 0,
+        "fifo_drops": 0,
+        "compaction_errors": 0,
+        "input_repairs": 2,
+        "repeat_notes": 0,
+        "repeat_stops": 0,
+        "timeouts": 0,
+        "tool_errors": 0,
+        "peak_approx_tokens": 652,
+        "cumulative_approx_tokens": 1358,
+        "peak_bpe_tokens": 852,
+        "cumulative_bpe_tokens": 1754
+      },
+      "turn_trace": {
+        "turn": 1,
+        "prompt": "测试别名与字符串参数自动修复。",
+        "status": "completed",
+        "error_type": null,
+        "answer": "已根据 <tool-repair> 完成参数与别名纠偏执行。",
+        "steps": 3,
+        "tool_calls": 2,
+        "end_approx_tokens": 673,
+        "end_bpe_tokens": 875,
+        "active_handles": [],
+        "latency_ms": 5,
+        "step_events": [
+          {
+            "step": 1,
+            "action": "tool",
+            "requested_tool": "grep_report",
+            "executed_tool": "search_report",
+            "ok": true,
+            "error_type": null,
+            "spill_handle": null,
+            "repaired": [
+              "工具名 \"grep_report\" 不存在，已按别名映射为 \"search_report\"，下次请直接调用 \"search_report\"。",
+              "字符串化 JSON 参数已自动解析为对象。",
+              "参数 \"year\" 由数值 2024 修复为字符串 \"2024\"。",
+              "参数 \"top_k\" 由字符串 \"2\" 修复为整数 2。",
+              "已忽略未声明的多余参数 \"extra_unused\"。"
+            ],
+            "repeat_note": false,
+            "approx_prompt_tokens": 98,
+            "bpe_prompt_tokens": 105,
+            "compaction": {
+              "before_tokens": 98,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 98
+            },
+            "latency_ms": 1
+          },
+          {
+            "step": 2,
+            "action": "tool",
+            "requested_tool": "calc",
+            "executed_tool": "calculate",
+            "ok": true,
+            "error_type": null,
+            "spill_handle": null,
+            "repaired": [
+              "工具名 \"calc\" 不存在，已按别名映射为 \"calculate\"，下次请直接调用 \"calculate\"。"
+            ],
+            "repeat_note": false,
+            "approx_prompt_tokens": 608,
+            "bpe_prompt_tokens": 797,
+            "compaction": {
+              "before_tokens": 608,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 608
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 3,
+            "action": "final",
+            "approx_prompt_tokens": 652,
+            "bpe_prompt_tokens": 852,
+            "compaction": {
+              "before_tokens": 652,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 652
+            },
+            "model_usage": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop_03_empty_input_reject",
+      "title": "空白输入零开销拦截",
+      "status": "invalid_input",
+      "error_type": "empty_input",
+      "steps": 0,
+      "tool_calls": 0,
+      "checks": {
+        "status": true,
+        "error_type": true,
+        "zero_steps": true
+      },
+      "passed": true,
+      "metrics": {
+        "strategy": "spill_prune_compact",
+        "window_budget": 1600,
+        "trigger_tokens": 1280,
+        "spills_written": 0,
+        "spill_reads": 0,
+        "spill_hits": 0,
+        "prune_triggers": 0,
+        "prune_only_saves": 0,
+        "summary_compactions": 0,
+        "fifo_drops": 0,
+        "compaction_errors": 0,
+        "input_repairs": 0,
+        "repeat_notes": 0,
+        "repeat_stops": 0,
+        "timeouts": 0,
+        "tool_errors": 0,
+        "peak_approx_tokens": 0,
+        "cumulative_approx_tokens": 0,
+        "peak_bpe_tokens": 0,
+        "cumulative_bpe_tokens": 0
+      },
+      "turn_trace": {
+        "turn": 0,
+        "status": "invalid_input",
+        "error_type": "empty_input",
+        "answer": "",
+        "steps": 0,
+        "tool_calls": 0,
+        "latency_ms": 0
+      }
+    },
+    {
+      "id": "loop_04_ast_injection_block",
+      "title": "AST 白名单拦截代码注入并恢复正常计算",
+      "status": "completed",
+      "error_type": null,
+      "steps": 3,
+      "tool_calls": 2,
+      "checks": {
+        "completed": true,
+        "step1_bad_args": true,
+        "step2_ok": true
+      },
+      "passed": true,
+      "metrics": {
+        "strategy": "spill_prune_compact",
+        "window_budget": 1600,
+        "trigger_tokens": 1280,
+        "spills_written": 0,
+        "spill_reads": 0,
+        "spill_hits": 0,
+        "prune_triggers": 0,
+        "prune_only_saves": 0,
+        "summary_compactions": 0,
+        "fifo_drops": 0,
+        "compaction_errors": 0,
+        "input_repairs": 0,
+        "repeat_notes": 0,
+        "repeat_stops": 0,
+        "timeouts": 0,
+        "tool_errors": 1,
+        "peak_approx_tokens": 146,
+        "cumulative_approx_tokens": 379,
+        "peak_bpe_tokens": 161,
+        "cumulative_bpe_tokens": 409
+      },
+      "turn_trace": {
+        "turn": 1,
+        "prompt": "测试危险表达式拦截后恢复正常计算。",
+        "status": "completed",
+        "error_type": null,
+        "answer": "- 危险调用已拒绝，正常算出海康研发占比 12.83%。（来源：按上表计算）",
+        "steps": 3,
+        "tool_calls": 2,
+        "end_approx_tokens": 175,
+        "end_bpe_tokens": 197,
+        "active_handles": [],
+        "latency_ms": 2,
+        "step_events": [
+          {
+            "step": 1,
+            "action": "tool",
+            "requested_tool": "calculate",
+            "executed_tool": "calculate",
+            "ok": false,
+            "error_type": "bad_args",
+            "spill_handle": null,
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 100,
+            "bpe_prompt_tokens": 105,
+            "compaction": {
+              "before_tokens": 100,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 100
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 2,
+            "action": "tool",
+            "requested_tool": "calculate",
+            "executed_tool": "calculate",
+            "ok": true,
+            "error_type": null,
+            "spill_handle": null,
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 133,
+            "bpe_prompt_tokens": 143,
+            "compaction": {
+              "before_tokens": 133,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 133
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 3,
+            "action": "final",
+            "approx_prompt_tokens": 146,
+            "bpe_prompt_tokens": 161,
+            "compaction": {
+              "before_tokens": 146,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 146
+            },
+            "model_usage": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop_05_div_zero_recover",
+      "title": "除零 exec_error 标准返回与分母修正恢复",
+      "status": "completed",
+      "error_type": null,
+      "steps": 3,
+      "tool_calls": 2,
+      "checks": {
+        "completed": true,
+        "step1_exec_error": true,
+        "step2_ok": true
+      },
+      "passed": true,
+      "metrics": {
+        "strategy": "spill_prune_compact",
+        "window_budget": 1600,
+        "trigger_tokens": 1280,
+        "spills_written": 0,
+        "spill_reads": 0,
+        "spill_hits": 0,
+        "prune_triggers": 0,
+        "prune_only_saves": 0,
+        "summary_compactions": 0,
+        "fifo_drops": 0,
+        "compaction_errors": 0,
+        "input_repairs": 0,
+        "repeat_notes": 0,
+        "repeat_stops": 0,
+        "timeouts": 0,
+        "tool_errors": 1,
+        "peak_approx_tokens": 125,
+        "cumulative_approx_tokens": 335,
+        "peak_bpe_tokens": 139,
+        "cumulative_bpe_tokens": 365
+      },
+      "turn_trace": {
+        "turn": 1,
+        "prompt": "测试除零错误标准返回与恢复。",
+        "status": "completed",
+        "error_type": null,
+        "answer": "- 修正除零后算出太极资本化率 38.90%。（来源：按上表计算）",
+        "steps": 3,
+        "tool_calls": 2,
+        "end_approx_tokens": 151,
+        "end_bpe_tokens": 171,
+        "active_handles": [],
+        "latency_ms": 1,
+        "step_events": [
+          {
+            "step": 1,
+            "action": "tool",
+            "requested_tool": "calculate",
+            "executed_tool": "calculate",
+            "ok": false,
+            "error_type": "exec_error",
+            "spill_handle": null,
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 98,
+            "bpe_prompt_tokens": 105,
+            "compaction": {
+              "before_tokens": 98,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 98
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 2,
+            "action": "tool",
+            "requested_tool": "calculate",
+            "executed_tool": "calculate",
+            "ok": true,
+            "error_type": null,
+            "spill_handle": null,
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 112,
+            "bpe_prompt_tokens": 121,
+            "compaction": {
+              "before_tokens": 112,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 112
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 3,
+            "action": "final",
+            "approx_prompt_tokens": 125,
+            "bpe_prompt_tokens": 139,
+            "compaction": {
+              "before_tokens": 125,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 125
+            },
+            "model_usage": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop_06_unknown_tool_recover",
+      "title": "未知工具标准报错并平稳转入合规拒答",
+      "status": "completed",
+      "error_type": null,
+      "steps": 2,
+      "tool_calls": 1,
+      "checks": {
+        "completed": true,
+        "unknown_tool_caught": true
+      },
+      "passed": true,
+      "metrics": {
+        "strategy": "spill_prune_compact",
+        "window_budget": 1600,
+        "trigger_tokens": 1280,
+        "spills_written": 0,
+        "spill_reads": 0,
+        "spill_hits": 0,
+        "prune_triggers": 0,
+        "prune_only_saves": 0,
+        "summary_compactions": 0,
+        "fifo_drops": 0,
+        "compaction_errors": 0,
+        "input_repairs": 0,
+        "repeat_notes": 0,
+        "repeat_stops": 0,
+        "timeouts": 0,
+        "tool_errors": 1,
+        "peak_approx_tokens": 146,
+        "cumulative_approx_tokens": 244,
+        "peak_bpe_tokens": 153,
+        "cumulative_bpe_tokens": 260
+      },
+      "turn_trace": {
+        "turn": 1,
+        "prompt": "查询海康威视今日实时市盈率。",
+        "status": "completed",
+        "error_type": null,
+        "answer": "无法回答：未注册实时行情工具，静态年报不含实时市盈率。",
+        "steps": 2,
+        "tool_calls": 1,
+        "end_approx_tokens": 171,
+        "end_bpe_tokens": 175,
+        "active_handles": [],
+        "latency_ms": 0,
+        "step_events": [
+          {
+            "step": 1,
+            "action": "tool",
+            "requested_tool": "fetch_realtime_pe",
+            "executed_tool": "fetch_realtime_pe",
+            "ok": false,
+            "error_type": "unknown_tool",
+            "spill_handle": null,
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 98,
+            "bpe_prompt_tokens": 107,
+            "compaction": {
+              "before_tokens": 98,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 98
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 2,
+            "action": "final",
+            "approx_prompt_tokens": 146,
+            "bpe_prompt_tokens": 153,
+            "compaction": {
+              "before_tokens": 146,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 146
+            },
+            "model_usage": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop_07_timeout_intercept",
+      "title": "单次工具超时拦截且主循环不崩溃",
+      "status": "completed",
+      "error_type": null,
+      "steps": 2,
+      "tool_calls": 1,
+      "checks": {
+        "completed": true,
+        "timeout_recorded": true,
+        "step1_timeout": true
+      },
+      "passed": true,
+      "metrics": {
+        "strategy": "spill_prune_compact",
+        "window_budget": 1600,
+        "trigger_tokens": 1280,
+        "spills_written": 0,
+        "spill_reads": 0,
+        "spill_hits": 0,
+        "prune_triggers": 0,
+        "prune_only_saves": 0,
+        "summary_compactions": 0,
+        "fifo_drops": 0,
+        "compaction_errors": 0,
+        "input_repairs": 0,
+        "repeat_notes": 0,
+        "repeat_stops": 0,
+        "timeouts": 1,
+        "tool_errors": 1,
+        "peak_approx_tokens": 119,
+        "cumulative_approx_tokens": 214,
+        "peak_bpe_tokens": 128,
+        "cumulative_bpe_tokens": 231
+      },
+      "turn_trace": {
+        "turn": 1,
+        "prompt": "测试慢工具超时隔离。",
+        "status": "completed",
+        "error_type": null,
+        "answer": "检测到上游工具超时（120ms），已按降级结论收尾。",
+        "steps": 2,
+        "tool_calls": 1,
+        "end_approx_tokens": 142,
+        "end_bpe_tokens": 153,
+        "active_handles": [],
+        "latency_ms": 132,
+        "step_events": [
+          {
+            "step": 1,
+            "action": "tool",
+            "requested_tool": "slow_probe",
+            "executed_tool": "slow_probe",
+            "ok": false,
+            "error_type": "timeout",
+            "spill_handle": null,
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 95,
+            "bpe_prompt_tokens": 103,
+            "compaction": {
+              "before_tokens": 95,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 95
+            },
+            "latency_ms": 131
+          },
+          {
+            "step": 2,
+            "action": "final",
+            "approx_prompt_tokens": 119,
+            "bpe_prompt_tokens": 128,
+            "compaction": {
+              "before_tokens": 119,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 119
+            },
+            "model_usage": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop_08_repeat_note_then_pivot",
+      "title": "第 3 次相同参数调用触发系统提醒并换路成功",
+      "status": "completed",
+      "error_type": null,
+      "steps": 5,
+      "tool_calls": 4,
+      "checks": {
+        "completed": true,
+        "note_triggered": true,
+        "no_stop": true
+      },
+      "passed": true,
+      "metrics": {
+        "strategy": "spill_prune_compact",
+        "window_budget": 1600,
+        "trigger_tokens": 1280,
+        "spills_written": 0,
+        "spill_reads": 0,
+        "spill_hits": 0,
+        "prune_triggers": 0,
+        "prune_only_saves": 0,
+        "summary_compactions": 0,
+        "fifo_drops": 0,
+        "compaction_errors": 0,
+        "input_repairs": 0,
+        "repeat_notes": 1,
+        "repeat_stops": 0,
+        "timeouts": 0,
+        "tool_errors": 0,
+        "peak_approx_tokens": 282,
+        "cumulative_approx_tokens": 925,
+        "peak_bpe_tokens": 361,
+        "cumulative_bpe_tokens": 1130
+      },
+      "turn_trace": {
+        "turn": 1,
+        "prompt": "测试连续重复调用第 3 次系统提示与换路恢复。",
+        "status": "completed",
+        "error_type": null,
+        "answer": "- 收到第 3 次重复提醒后改查 2024 年归母净利润 191,084,177.64 元；2023 年该项为语料缺口。（来源：太极股份 2024 年报第7页）",
+        "steps": 5,
+        "tool_calls": 4,
+        "end_approx_tokens": 326,
+        "end_bpe_tokens": 437,
+        "active_handles": [],
+        "latency_ms": 2,
+        "step_events": [
+          {
+            "step": 1,
+            "action": "tool",
+            "requested_tool": "lookup_item",
+            "executed_tool": "lookup_item",
+            "ok": true,
+            "error_type": null,
+            "spill_handle": null,
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 102,
+            "bpe_prompt_tokens": 114,
+            "compaction": {
+              "before_tokens": 102,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 102
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 2,
+            "action": "tool",
+            "requested_tool": "lookup_item",
+            "executed_tool": "lookup_item",
+            "ok": true,
+            "error_type": null,
+            "spill_handle": null,
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 136,
+            "bpe_prompt_tokens": 159,
+            "compaction": {
+              "before_tokens": 136,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 136
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 3,
+            "action": "tool",
+            "requested_tool": "lookup_item",
+            "executed_tool": "lookup_item",
+            "ok": true,
+            "error_type": null,
+            "spill_handle": null,
+            "repaired": null,
+            "repeat_note": true,
+            "approx_prompt_tokens": 170,
+            "bpe_prompt_tokens": 204,
+            "compaction": {
+              "before_tokens": 170,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 170
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 4,
+            "action": "tool",
+            "requested_tool": "lookup_item",
+            "executed_tool": "lookup_item",
+            "ok": true,
+            "error_type": null,
+            "spill_handle": null,
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 235,
+            "bpe_prompt_tokens": 292,
+            "compaction": {
+              "before_tokens": 235,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 235
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 5,
+            "action": "final",
+            "approx_prompt_tokens": 282,
+            "bpe_prompt_tokens": 361,
+            "compaction": {
+              "before_tokens": 282,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 282
+            },
+            "model_usage": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop_09_repeat_circuit_breaker",
+      "title": "第 5 次相同参数调用触发 tool_repeat_limit 硬熔断",
+      "status": "halted",
+      "error_type": "tool_repeat_limit",
+      "steps": 5,
+      "tool_calls": 5,
+      "checks": {
+        "halted": true,
+        "error_type": true,
+        "stopped_at_5": true
+      },
+      "passed": true,
+      "metrics": {
+        "strategy": "spill_prune_compact",
+        "window_budget": 1600,
+        "trigger_tokens": 1280,
+        "spills_written": 4,
+        "spill_reads": 0,
+        "spill_hits": 0,
+        "prune_triggers": 0,
+        "prune_only_saves": 0,
+        "summary_compactions": 0,
+        "fifo_drops": 0,
+        "compaction_errors": 0,
+        "input_repairs": 0,
+        "repeat_notes": 1,
+        "repeat_stops": 1,
+        "timeouts": 0,
+        "tool_errors": 1,
+        "peak_approx_tokens": 1141,
+        "cumulative_approx_tokens": 3082,
+        "peak_bpe_tokens": 2220,
+        "cumulative_bpe_tokens": 5794
+      },
+      "turn_trace": {
+        "turn": 1,
+        "prompt": "测试死循环相同工具调用熔断。",
+        "status": "halted",
+        "error_type": "tool_repeat_limit",
+        "answer": "",
+        "steps": 5,
+        "tool_calls": 5,
+        "end_approx_tokens": 1174,
+        "end_bpe_tokens": 2255,
+        "active_handles": [
+          "sp_001",
+          "sp_002",
+          "sp_003",
+          "sp_004"
+        ],
+        "latency_ms": 11,
+        "step_events": [
+          {
+            "step": 1,
+            "action": "tool",
+            "requested_tool": "search_report",
+            "executed_tool": "search_report",
+            "ok": true,
+            "error_type": null,
+            "spill_handle": "sp_001",
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 98,
+            "bpe_prompt_tokens": 106,
+            "compaction": {
+              "before_tokens": 98,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 98
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 2,
+            "action": "tool",
+            "requested_tool": "search_report",
+            "executed_tool": "search_report",
+            "ok": true,
+            "error_type": null,
+            "spill_handle": "sp_002",
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 351,
+            "bpe_prompt_tokens": 624,
+            "compaction": {
+              "before_tokens": 351,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 351
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 3,
+            "action": "tool",
+            "requested_tool": "search_report",
+            "executed_tool": "search_report",
+            "ok": true,
+            "error_type": null,
+            "spill_handle": "sp_003",
+            "repaired": null,
+            "repeat_note": true,
+            "approx_prompt_tokens": 604,
+            "bpe_prompt_tokens": 1142,
+            "compaction": {
+              "before_tokens": 604,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 604
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 4,
+            "action": "tool",
+            "requested_tool": "search_report",
+            "executed_tool": "search_report",
+            "ok": true,
+            "error_type": null,
+            "spill_handle": "sp_004",
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 888,
+            "bpe_prompt_tokens": 1702,
+            "compaction": {
+              "before_tokens": 888,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 888
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 5,
+            "action": "tool",
+            "requested_tool": "search_report",
+            "executed_tool": "search_report",
+            "ok": false,
+            "error_type": "tool_repeat_limit",
+            "spill_handle": null,
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 1141,
+            "bpe_prompt_tokens": 2220,
+            "compaction": {
+              "before_tokens": 1141,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 1141
+            },
+            "latency_ms": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop_10_step_budget_exhausted",
+      "title": "超出 max_steps 步数上限强制收束",
+      "status": "budget_exhausted",
+      "error_type": "max_steps_exceeded",
+      "steps": 4,
+      "tool_calls": 4,
+      "checks": {
+        "budget_exhausted": true,
+        "error_type": true,
+        "steps_capped_4": true
+      },
+      "passed": true,
+      "metrics": {
+        "strategy": "spill_prune_compact",
+        "window_budget": 1600,
+        "trigger_tokens": 1280,
+        "spills_written": 0,
+        "spill_reads": 0,
+        "spill_hits": 0,
+        "prune_triggers": 0,
+        "prune_only_saves": 0,
+        "summary_compactions": 0,
+        "fifo_drops": 0,
+        "compaction_errors": 0,
+        "input_repairs": 0,
+        "repeat_notes": 0,
+        "repeat_stops": 0,
+        "timeouts": 0,
+        "tool_errors": 0,
+        "peak_approx_tokens": 129,
+        "cumulative_approx_tokens": 450,
+        "peak_bpe_tokens": 140,
+        "cumulative_bpe_tokens": 488
+      },
+      "turn_trace": {
+        "turn": 1,
+        "prompt": "测试最大步数上限收束。",
+        "status": "budget_exhausted",
+        "error_type": "max_steps_exceeded",
+        "answer": "",
+        "steps": 4,
+        "tool_calls": 4,
+        "end_approx_tokens": 140,
+        "end_bpe_tokens": 152,
+        "active_handles": [],
+        "latency_ms": 1,
+        "step_events": [
+          {
+            "step": 1,
+            "action": "tool",
+            "requested_tool": "calculate",
+            "executed_tool": "calculate",
+            "ok": true,
+            "error_type": null,
+            "spill_handle": null,
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 96,
+            "bpe_prompt_tokens": 104,
+            "compaction": {
+              "before_tokens": 96,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 96
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 2,
+            "action": "tool",
+            "requested_tool": "calculate",
+            "executed_tool": "calculate",
+            "ok": true,
+            "error_type": null,
+            "spill_handle": null,
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 107,
+            "bpe_prompt_tokens": 116,
+            "compaction": {
+              "before_tokens": 107,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 107
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 3,
+            "action": "tool",
+            "requested_tool": "calculate",
+            "executed_tool": "calculate",
+            "ok": true,
+            "error_type": null,
+            "spill_handle": null,
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 118,
+            "bpe_prompt_tokens": 128,
+            "compaction": {
+              "before_tokens": 118,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 118
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 4,
+            "action": "tool",
+            "requested_tool": "calculate",
+            "executed_tool": "calculate",
+            "ok": true,
+            "error_type": null,
+            "spill_handle": null,
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 129,
+            "bpe_prompt_tokens": 140,
+            "compaction": {
+              "before_tokens": 129,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 129
+            },
+            "latency_ms": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop_11_tool_call_budget_exhausted",
+      "title": "超出 max_tool_calls 工具调用配额拦截",
+      "status": "budget_exhausted",
+      "error_type": "max_tool_calls_exceeded",
+      "steps": 3,
+      "tool_calls": 2,
+      "checks": {
+        "budget_exhausted": true,
+        "error_type": true,
+        "calls_capped_2": true
+      },
+      "passed": true,
+      "metrics": {
+        "strategy": "spill_prune_compact",
+        "window_budget": 1600,
+        "trigger_tokens": 1280,
+        "spills_written": 0,
+        "spill_reads": 0,
+        "spill_hits": 0,
+        "prune_triggers": 0,
+        "prune_only_saves": 0,
+        "summary_compactions": 0,
+        "fifo_drops": 0,
+        "compaction_errors": 0,
+        "input_repairs": 0,
+        "repeat_notes": 0,
+        "repeat_stops": 0,
+        "timeouts": 0,
+        "tool_errors": 0,
+        "peak_approx_tokens": 122,
+        "cumulative_approx_tokens": 330,
+        "peak_bpe_tokens": 133,
+        "cumulative_bpe_tokens": 360
+      },
+      "turn_trace": {
+        "turn": 1,
+        "prompt": "测试单轮工具调用次数配额拦截。",
+        "status": "budget_exhausted",
+        "error_type": "max_tool_calls_exceeded",
+        "answer": "",
+        "steps": 3,
+        "tool_calls": 2,
+        "end_approx_tokens": 122,
+        "end_bpe_tokens": 133,
+        "active_handles": [],
+        "latency_ms": 1,
+        "step_events": [
+          {
+            "step": 1,
+            "action": "tool",
+            "requested_tool": "calculate",
+            "executed_tool": "calculate",
+            "ok": true,
+            "error_type": null,
+            "spill_handle": null,
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 98,
+            "bpe_prompt_tokens": 107,
+            "compaction": {
+              "before_tokens": 98,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 98
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 2,
+            "action": "tool",
+            "requested_tool": "calculate",
+            "executed_tool": "calculate",
+            "ok": true,
+            "error_type": null,
+            "spill_handle": null,
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 110,
+            "bpe_prompt_tokens": 120,
+            "compaction": {
+              "before_tokens": 110,
+              "trigger_tokens": 1280,
+              "actions": [],
+              "after_tokens": 110
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 3,
+            "action": "blocked_budget",
+            "tool": "calculate",
+            "approx_prompt_tokens": 122
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop_12_spill_traversal_and_compaction_fault",
+      "title": "越界落盘句柄拦截 + 压缩异常保留原始报错并回退完成",
+      "status": "completed",
+      "error_type": null,
+      "steps": 3,
+      "tool_calls": 2,
+      "checks": {
+        "completed": true,
+        "traversal_denied": true,
+        "valid_handle_ok": true,
+        "original_error_preserved": true
+      },
+      "passed": true,
+      "metrics": {
+        "strategy": "spill_prune_compact",
+        "window_budget": 650,
+        "trigger_tokens": 520,
+        "spills_written": 1,
+        "spill_reads": 1,
+        "spill_hits": 1,
+        "prune_triggers": 0,
+        "prune_only_saves": 0,
+        "summary_compactions": 0,
+        "fifo_drops": 0,
+        "compaction_errors": 1,
+        "input_repairs": 0,
+        "repeat_notes": 0,
+        "repeat_stops": 0,
+        "timeouts": 0,
+        "tool_errors": 1,
+        "peak_approx_tokens": 894,
+        "cumulative_approx_tokens": 2233,
+        "peak_bpe_tokens": 1618,
+        "cumulative_bpe_tokens": 3501
+      },
+      "turn_trace": {
+        "turn": 2,
+        "prompt": "测试越界句柄拒绝与摘要器异常保底恢复。",
+        "status": "completed",
+        "error_type": null,
+        "answer": "- 越界句柄已被拒绝，压缩异常已保留原始 503 错误并成功按 sp_001 回取营业收入 7,836,223,365.82 元。（来源：太极股份 2024 年报第7页）",
+        "steps": 3,
+        "tool_calls": 2,
+        "end_approx_tokens": 941,
+        "end_bpe_tokens": 1693,
+        "active_handles": [
+          "sp_001"
+        ],
+        "latency_ms": 12,
+        "step_events": [
+          {
+            "step": 1,
+            "action": "tool",
+            "requested_tool": "read_spill",
+            "executed_tool": "read_spill",
+            "ok": false,
+            "error_type": "permission_denied",
+            "spill_handle": null,
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 416,
+            "bpe_prompt_tokens": 593,
+            "compaction": {
+              "before_tokens": 416,
+              "trigger_tokens": 520,
+              "actions": [],
+              "after_tokens": 416
+            },
+            "latency_ms": 0
+          },
+          {
+            "step": 2,
+            "action": "tool",
+            "requested_tool": "read_spill",
+            "executed_tool": "read_spill",
+            "ok": true,
+            "error_type": null,
+            "spill_handle": null,
+            "repaired": null,
+            "repeat_note": false,
+            "approx_prompt_tokens": 439,
+            "bpe_prompt_tokens": 620,
+            "compaction": {
+              "before_tokens": 439,
+              "trigger_tokens": 520,
+              "actions": [],
+              "after_tokens": 439
+            },
+            "latency_ms": 6
+          },
+          {
+            "step": 3,
+            "action": "final",
+            "approx_prompt_tokens": 894,
+            "bpe_prompt_tokens": 1618,
+            "compaction": {
+              "before_tokens": 1125,
+              "trigger_tokens": 520,
+              "actions": [
+                "compaction_failed_fallback(RuntimeError: mock summarizer upstream 503 service unavailable)"
+              ],
+              "compaction_error": "RuntimeError: mock summarizer upstream 503 service unavailable",
+              "after_tokens": 894
+            },
+            "model_usage": null
+          }
+        ]
+      }
+    }
+  ]
+}

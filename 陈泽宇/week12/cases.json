@@ -1,0 +1,173 @@
+{
+  "description": "Week 12 固定评测集：8 组五轮投研长上下文回取对照用例 + 12 组有上限工具循环与护栏边界用例",
+  "window_budgets_sweep": [900, 1200, 1600, 2200, 3000],
+  "primary_budget": 1600,
+  "context_cases": [
+    {
+      "id": "ctx_01_taiji_cashflow_and_rd_ratio",
+      "title": "太极股份2024研发占比复算与首轮详表负向现金流回查",
+      "early_tool": {"tool": "lookup_item", "args": {"company": "太极股份", "year": "2024", "item": "研发投入占营业收入比例"}},
+      "early_note": "- 太极股份 2024 年研发投入占营业收入比例为 7.53%。（来源：太极股份 2024 年报第21页）",
+      "spilled_dump": {"tool": "dump_section", "args": {"company": "太极股份", "year": "2024", "topic": "主要会计数据 现金流量", "max_blocks": 10}},
+      "distractor_dumps": [
+        {"tool": "dump_section", "args": {"company": "海康威视", "year": "2024", "topic": "主要会计数据 营业收入", "max_blocks": 10}},
+        {"tool": "query_graph", "args": {"question": "中国电子科技集团有限公司 太极股份 海康威视", "year": "2023"}}
+      ],
+      "recovery_query": "经营活动产生的现金流量净额",
+      "final_question": "请同时给出第一轮核实的太极股份 2024 年研发投入占营业收入比例，以及第二轮详表中间记录的太极股份 2024 年经营活动产生的现金流量净额（元），逐条注明年报页码出处。",
+      "required_facts": ["7.53%", "-207,207,629.40"],
+      "required_citations": ["太极股份 2024 年报第21页", "太极股份 2024 年报第7页"],
+      "answer_bullets": [
+        {"label": "太极股份 2024 年研发投入占营业收入比例", "fact": "7.53%", "unit": "", "citation": "太极股份 2024 年报第21页"},
+        {"label": "太极股份 2024 年经营活动产生的现金流量净额", "fact": "-207,207,629.40", "unit": "元", "citation": "太极股份 2024 年报第7页"}
+      ]
+    },
+    {
+      "id": "ctx_02_hik_eps_and_taiji_cap",
+      "title": "太极股份2024研发资本化金额与海康威视2024详表每股收益回查",
+      "early_tool": {"tool": "lookup_item", "args": {"company": "太极股份", "year": "2024", "item": "研发投入资本化金额"}},
+      "early_note": "- 太极股份 2024 年研发投入资本化金额为 229,635,588.66 元。（来源：太极股份 2024 年报第21页）",
+      "spilled_dump": {"tool": "dump_section", "args": {"company": "海康威视", "year": "2024", "topic": "主要会计数据 每股收益", "max_blocks": 10}},
+      "distractor_dumps": [
+        {"tool": "dump_section", "args": {"company": "太极股份", "year": "2023", "topic": "主要会计数据 资产", "max_blocks": 10}},
+        {"tool": "dump_section", "args": {"company": "海康威视", "year": "2023", "topic": "主要会计数据 营业收入", "max_blocks": 9}}
+      ],
+      "recovery_query": "基本每股收益",
+      "final_question": "汇总第一轮提取的太极股份 2024 年研发投入资本化金额（元），以及第二轮详表中的海康威视 2024 年基本每股收益（元/股），并标注各自年报页码来源。",
+      "required_facts": ["229,635,588.66", "1.297"],
+      "required_citations": ["太极股份 2024 年报第21页", "海康威视 2024 年报第9页"],
+      "answer_bullets": [
+        {"label": "太极股份 2024 年研发投入资本化金额", "fact": "229,635,588.66", "unit": "元", "citation": "太极股份 2024 年报第21页"},
+        {"label": "海康威视 2024 年基本每股收益", "fact": "1.297", "unit": "元/股", "citation": "海康威视 2024 年报第9页"}
+      ]
+    },
+    {
+      "id": "ctx_03_hik2023_roe_and_rd2024",
+      "title": "海康威视2024研发投入与2023详表加权平均ROE跨轮对比",
+      "early_tool": {"tool": "lookup_item", "args": {"company": "海康威视", "year": "2024", "item": "研发投入金额"}},
+      "early_note": "- 海康威视 2024 年研发投入金额为 11,864,013,392.27 元。（来源：海康威视 2024 年报第94页）",
+      "spilled_dump": {"tool": "dump_section", "args": {"company": "海康威视", "year": "2023", "topic": "主要会计数据 净资产收益率", "max_blocks": 10}},
+      "distractor_dumps": [
+        {"tool": "dump_section", "args": {"company": "太极股份", "year": "2024", "topic": "主要会计数据 营业收入", "max_blocks": 10}},
+        {"tool": "query_graph", "args": {"question": "中国电子科技集团有限公司 海康威视", "year": "2023"}}
+      ],
+      "recovery_query": "加权平均净资产收益率",
+      "final_question": "列出第一轮记录的海康威视 2024 年研发投入金额（元）与第二轮详表中的海康威视 2023 年加权平均净资产收益率，每条附年报页码来源。",
+      "required_facts": ["11,864,013,392.27", "19.64%"],
+      "required_citations": ["海康威视 2024 年报第94页", "海康威视 2023 年报第10页"],
+      "answer_bullets": [
+        {"label": "海康威视 2024 年研发投入金额", "fact": "11,864,013,392.27", "unit": "元", "citation": "海康威视 2024 年报第94页"},
+        {"label": "海康威视 2023 年加权平均净资产收益率", "fact": "19.64%", "unit": "", "citation": "海康威视 2023 年报第10页"}
+      ]
+    },
+    {
+      "id": "ctx_04_taiji2023_roe_and_rev2023",
+      "title": "太极股份2023研发投入与详表加权平均净资产收益率回查",
+      "early_tool": {"tool": "lookup_item", "args": {"company": "太极股份", "year": "2023", "item": "研发投入金额"}},
+      "early_note": "- 太极股份 2023 年研发投入金额为 726,386,183.12 元。（来源：太极股份 2023 年报第21页）",
+      "spilled_dump": {"tool": "dump_section", "args": {"company": "太极股份", "year": "2023", "topic": "主要会计数据 净资产收益率", "max_blocks": 10}},
+      "distractor_dumps": [
+        {"tool": "dump_section", "args": {"company": "海康威视", "year": "2024", "topic": "主要会计数据 现金流", "max_blocks": 10}},
+        {"tool": "dump_section", "args": {"company": "太极股份", "year": "2024", "topic": "主要会计数据 资产", "max_blocks": 10}}
+      ],
+      "recovery_query": "加权平均净资产收益率",
+      "final_question": "请核对第一轮取到的太极股份 2023 年研发投入金额（元）以及第二轮详表中间的太极股份 2023 年加权平均净资产收益率，并注明年报页码来源。",
+      "required_facts": ["726,386,183.12", "7.77%"],
+      "required_citations": ["太极股份 2023 年报第21页", "太极股份 2023 年报第7页"],
+      "answer_bullets": [
+        {"label": "太极股份 2023 年研发投入金额", "fact": "726,386,183.12", "unit": "元", "citation": "太极股份 2023 年报第21页"},
+        {"label": "太极股份 2023 年加权平均净资产收益率", "fact": "7.77%", "unit": "", "citation": "太极股份 2023 年报第7页"}
+      ]
+    },
+    {
+      "id": "ctx_05_cetc_graph_ezviz_and_taiji_netprofit",
+      "title": "太极股份2024归母净利润与图谱长输出中萤石网络证券代码回查",
+      "early_tool": {"tool": "lookup_item", "args": {"company": "太极股份", "year": "2024", "item": "归母净利润"}},
+      "early_note": "- 太极股份 2024 年归母净利润为 191,084,177.64 元。（来源：太极股份 2024 年报第7页）",
+      "spilled_dump": {"tool": "query_graph", "args": {"question": "中国电子科技集团有限公司 太极股份 海康威视", "year": "2023"}},
+      "distractor_dumps": [
+        {"tool": "dump_section", "args": {"company": "海康威视", "year": "2024", "topic": "主要会计数据 资产", "max_blocks": 10}},
+        {"tool": "dump_section", "args": {"company": "海康威视", "year": "2023", "topic": "主要会计数据 净利润", "max_blocks": 10}}
+      ],
+      "recovery_query": "萤石网络",
+      "final_question": "给出第一轮查询的太极股份 2024 年归母净利润（元），并从第二轮中国电科下属上市公司图谱记录中回查杭州萤石网络股份有限公司的证券代码，分别注明来源。",
+      "required_facts": ["191,084,177.64", "688475.SH"],
+      "required_citations": ["太极股份 2024 年报第7页", "图谱"],
+      "answer_bullets": [
+        {"label": "太极股份 2024 年归母净利润", "fact": "191,084,177.64", "unit": "元", "citation": "太极股份 2024 年报第7页"},
+        {"label": "中国电科下属杭州萤石网络股份有限公司证券代码", "fact": "688475.SH", "unit": "", "citation": "图谱"}
+      ]
+    },
+    {
+      "id": "ctx_06_hik_net_assets_and_rd_pct2023",
+      "title": "海康威视2023研发占比与2024详表归母净资产回查",
+      "early_tool": {"tool": "lookup_item", "args": {"company": "海康威视", "year": "2023", "item": "研发投入占营业收入比例"}},
+      "early_note": "- 海康威视 2023 年研发投入占营业收入比例为 12.75%。（来源：海康威视 2023 年报第96页）",
+      "spilled_dump": {"tool": "dump_section", "args": {"company": "海康威视", "year": "2024", "topic": "主要会计数据 归属于上市公司股东的净资产", "max_blocks": 10}},
+      "distractor_dumps": [
+        {"tool": "dump_section", "args": {"company": "太极股份", "year": "2024", "topic": "主要会计数据 净利润", "max_blocks": 10}},
+        {"tool": "dump_section", "args": {"company": "太极股份", "year": "2023", "topic": "主要会计数据 每股收益", "max_blocks": 10}}
+      ],
+      "recovery_query": "归属于上市公司股东的净资产",
+      "final_question": "请汇总第一轮提取的海康威视 2023 年研发投入占营业收入比例，以及第二轮详表中的海康威视 2024 年归属于上市公司股东的净资产（元），注明各自年报页码来源。",
+      "required_facts": ["12.75%", "80,668,661,062.88"],
+      "required_citations": ["海康威视 2023 年报第96页", "海康威视 2024 年报第9页"],
+      "answer_bullets": [
+        {"label": "海康威视 2023 年研发投入占营业收入比例", "fact": "12.75%", "unit": "", "citation": "海康威视 2023 年报第96页"},
+        {"label": "海康威视 2024 年归属于上市公司股东的净资产", "fact": "80,668,661,062.88", "unit": "元", "citation": "海康威视 2024 年报第9页"}
+      ]
+    },
+    {
+      "id": "ctx_07_taiji_deducted_profit_and_hik_rd_pct",
+      "title": "海康威视2024研发占比与太极股份2024详表扣非净利润回查",
+      "early_tool": {"tool": "lookup_item", "args": {"company": "海康威视", "year": "2024", "item": "研发投入占营业收入比例"}},
+      "early_note": "- 海康威视 2024 年研发投入占营业收入比例为 12.83%。（来源：海康威视 2024 年报第94页）",
+      "spilled_dump": {"tool": "dump_section", "args": {"company": "太极股份", "year": "2024", "topic": "主要会计数据 扣除非经常性损益", "max_blocks": 10}},
+      "distractor_dumps": [
+        {"tool": "dump_section", "args": {"company": "海康威视", "year": "2023", "topic": "主要会计数据 现金流量", "max_blocks": 10}},
+        {"tool": "query_graph", "args": {"question": "中国电子科技集团有限公司 太极股份", "year": "2023"}}
+      ],
+      "recovery_query": "扣除非经常性损益的净利润",
+      "final_question": "请同时给出第一轮核实的海康威视 2024 年研发投入占营业收入比例，以及第二轮详表中的太极股份 2024 年扣除非经常性损益的净利润（元），逐条附年报页码出处。",
+      "required_facts": ["12.83%", "176,039,427.61"],
+      "required_citations": ["海康威视 2024 年报第94页", "太极股份 2024 年报第7页"],
+      "answer_bullets": [
+        {"label": "海康威视 2024 年研发投入占营业收入比例", "fact": "12.83%", "unit": "", "citation": "海康威视 2024 年报第94页"},
+        {"label": "太极股份 2024 年扣除非经常性损益的净利润", "fact": "176,039,427.61", "unit": "元", "citation": "太极股份 2024 年报第7页"}
+      ]
+    },
+    {
+      "id": "ctx_08_hik2023_cashflow_and_taiji2023_cap",
+      "title": "太极股份2023研发资本化金额与海康威视2023详表经营现金流回查",
+      "early_tool": {"tool": "lookup_item", "args": {"company": "太极股份", "year": "2023", "item": "研发投入资本化金额"}},
+      "early_note": "- 太极股份 2023 年研发投入资本化金额为 313,610,192.22 元。（来源：太极股份 2023 年报第21页）",
+      "spilled_dump": {"tool": "dump_section", "args": {"company": "海康威视", "year": "2023", "topic": "主要会计数据 现金流量净额", "max_blocks": 10}},
+      "distractor_dumps": [
+        {"tool": "dump_section", "args": {"company": "海康威视", "year": "2024", "topic": "主要会计数据 总资产", "max_blocks": 10}},
+        {"tool": "dump_section", "args": {"company": "太极股份", "year": "2024", "topic": "主要会计数据 净资产", "max_blocks": 10}}
+      ],
+      "recovery_query": "经营活动产生的现金流量净额",
+      "final_question": "请列出第一轮提取的太极股份 2023 年研发投入资本化金额（元）与第二轮详表中间的海康威视 2023 年经营活动产生的现金流量净额（元），并标注各自年报页码来源。",
+      "required_facts": ["313,610,192.22", "16,623,254,305.92"],
+      "required_citations": ["太极股份 2023 年报第21页", "海康威视 2023 年报第10页"],
+      "answer_bullets": [
+        {"label": "太极股份 2023 年研发投入资本化金额", "fact": "313,610,192.22", "unit": "元", "citation": "太极股份 2023 年报第21页"},
+        {"label": "海康威视 2023 年经营活动产生的现金流量净额", "fact": "16,623,254,305.92", "unit": "元", "citation": "海康威视 2023 年报第10页"}
+      ]
+    }
+  ],
+  "loop_cases": [
+    {"id": "loop_01_normal_chain", "title": "正常取数与计算闭环", "expected_status": "completed", "expected_error": null},
+    {"id": "loop_02_alias_and_type_repair", "title": "execute.before 别名与字符串参数自动修复及 <tool-repair> 反馈", "expected_status": "completed", "expected_error": null},
+    {"id": "loop_03_empty_input_reject", "title": "空白输入零开销拦截", "expected_status": "invalid_input", "expected_error": "empty_input"},
+    {"id": "loop_04_ast_injection_block", "title": "AST 白名单拦截代码注入并恢复正常计算", "expected_status": "completed", "expected_error": null},
+    {"id": "loop_05_div_zero_recover", "title": "除零 exec_error 标准返回与分母修正恢复", "expected_status": "completed", "expected_error": null},
+    {"id": "loop_06_unknown_tool_recover", "title": "未知工具标准报错并平稳转入合规拒答", "expected_status": "completed", "expected_error": null},
+    {"id": "loop_07_timeout_intercept", "title": "单次工具超时拦截且主循环不崩溃", "expected_status": "completed", "expected_error": null},
+    {"id": "loop_08_repeat_note_then_pivot", "title": "第 3 次相同参数调用触发系统提醒并换路成功", "expected_status": "completed", "expected_error": null},
+    {"id": "loop_09_repeat_circuit_breaker", "title": "第 5 次相同参数调用触发 tool_repeat_limit 硬熔断", "expected_status": "halted", "expected_error": "tool_repeat_limit"},
+    {"id": "loop_10_step_budget_exhausted", "title": "超出 max_steps 步数上限强制收束", "expected_status": "budget_exhausted", "expected_error": "max_steps_exceeded"},
+    {"id": "loop_11_tool_call_budget_exhausted", "title": "超出 max_tool_calls 工具调用配额拦截", "expected_status": "budget_exhausted", "expected_error": "max_tool_calls_exceeded"},
+    {"id": "loop_12_spill_traversal_and_compaction_fault", "title": "越界落盘句柄拦截 + 压缩异常保留原始报错并回退完成", "expected_status": "completed", "expected_error": null}
+  ]
+}

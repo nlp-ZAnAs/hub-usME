@@ -1,0 +1,3 @@
+# 核心离线实验、源码证据校验与单元测试仅依赖 Python 3.10+ 标准库
+# 如需调用 OpenAI 兼容远程真模型接口（LLM_API_KEY / DEEPSEEK_API_KEY），安装 openai：
+openai>=1.40
